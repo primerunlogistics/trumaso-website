@@ -430,10 +430,46 @@
         .trk-toast{opacity:1;transform:none}
       }
 
+      /* ---------- AI agent calling — live call scene ---------- */
+      .ai-status-slot{position:relative;height:38px}
+      .ai-head{position:absolute;inset:0;display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--ink-soft);min-width:0}
+      .ai-head b{color:var(--navy)}
+      .ai-head-a{animation:aiheada var(--T,12s) linear infinite backwards}
+      .ai-head-b{animation:aiheadb var(--T,12s) linear infinite backwards}
+      @keyframes aiheada{0%,13%{opacity:1}19%,100%{opacity:0}}
+      @keyframes aiheadb{0%,13%{opacity:0}19%,90%{opacity:1}96%,100%{opacity:0}}
+      .call-ic{position:relative;width:34px;height:34px;flex:none;border-radius:50%;background:var(--navy);display:grid;place-items:center;color:#fff}
+      .call-ic::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--coral);animation:callring 1.8s ease-out infinite;pointer-events:none}
+      @keyframes callring{0%{transform:scale(.72);opacity:.8}70%,100%{transform:scale(1.5);opacity:0}}
+      .ai-wave-row{display:flex;align-items:center;gap:12px;margin-top:12px;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:10px 14px;height:52px}
+      .wave{display:flex;align-items:center;gap:3px;height:28px;flex:none}
+      .wave i{display:block;width:4px;border-radius:2px;background:var(--coral);transform-origin:center;animation:wavebar 1.1s ease-in-out infinite}
+      .wave i:nth-child(4n+1){height:45%;background:var(--navy)}
+      .wave i:nth-child(4n+2){height:75%}
+      .wave i:nth-child(4n+3){height:100%}
+      .wave i:nth-child(4n){height:60%}
+      .wave i:nth-child(2){animation-delay:.12s}.wave i:nth-child(3){animation-delay:.24s}.wave i:nth-child(4){animation-delay:.36s}.wave i:nth-child(5){animation-delay:.48s}.wave i:nth-child(6){animation-delay:.6s}.wave i:nth-child(7){animation-delay:.18s}.wave i:nth-child(8){animation-delay:.42s}.wave i:nth-child(9){animation-delay:.3s}.wave i:nth-child(10){animation-delay:.54s}.wave i:nth-child(11){animation-delay:.08s}.wave i:nth-child(12){animation-delay:.66s}.wave i:nth-child(13){animation-delay:.26s}.wave i:nth-child(14){animation-delay:.5s}.wave i:nth-child(15){animation-delay:.38s}.wave i:nth-child(16){animation-delay:.14s}
+      @keyframes wavebar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+      .ai-transcript{margin-top:14px;display:grid;gap:9px;min-height:158px;align-content:start}
+      .ai-line{border-radius:12px;padding:.6rem .85rem;font-size:.92rem;max-width:92%}
+      .ai-line .who{display:block;font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+      .ai-line.from-broker{justify-self:start;background:var(--pale);border:1px solid var(--line-soft);border-bottom-left-radius:4px;color:var(--ink)}
+      .ai-line.from-broker .who{color:var(--ink-mute)}
+      .ai-line.from-agent{justify-self:end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+      .ai-line.from-agent .who{color:#f0a294}
+      .ai-steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;min-height:30px;align-items:center}
+      .ai-summary-slot{margin-top:12px;min-height:38px;display:flex;align-items:center}
+      @media (prefers-reduced-motion:reduce){
+        .ai-head-a{display:none}
+        .ai-head-b{animation:none!important;opacity:1!important}
+        .wave i{animation:none!important;transform:scaleY(.65)}
+        .call-ic::after{animation:none!important;display:none}
+      }
+
       /* ---------- flicker hardening: animated graphics stay in their own box ---------- */
       /* layout+paint containment: a data update inside any looping graphic can
          never trigger repaint or reflow outside that graphic's own box */
-      #hero-board,.winpanel,.trk-map,.be-anim,.tally-box,.anim{contain:layout paint}
+      #hero-board,.winpanel,.trk-map,.be-anim,.tally-box,.anim,.ai-call-scene{contain:layout paint}
       /* hero board rows live in a fixed-height, clipped strip (height locked by JS
          to the natural 5-row height) so row swaps never change the board's size */
       .brow-list{overflow:hidden}
@@ -597,6 +633,7 @@
               <a href="#/invoicing" data-nav="invoicing"><b>Invoicing &amp; Factoring</b><span>Bill fast, factor safely</span></a>
               <a href="#/driver-app" data-nav="driver-app"><b>Driver App</b><span>Loads, pay &amp; paperwork from the cab</span></a>
               <a href="#/ifta" data-nav="ifta"><b>IFTA &amp; Compliance</b><span>Jurisdiction miles &amp; weight-distance</span></a>
+              <a href="#/ai-calling" data-nav="ai-calling"><b>AI Agent Calling</b><span>Answers every call, handles check calls 24/7</span></a>
               <a href="#/pricing" data-nav="pricing"><b>Pricing</b><span>Free up to 2 trucks · per-truck plans</span></a>
               <div class="dd-side"><b>Start with the board.</b> Every solution runs off the same profit-ranked load board — see it on the <a href="#/profitability" style="display:inline;padding:0;color:var(--blue);font-weight:700">Load Profitability</a> page.</div>
             </div>
@@ -1125,6 +1162,60 @@
     </div>
   </div>
 
+  <!-- 5g. SHOWCASE — AI AGENT CALLING -->
+  <div class="band band-white">
+    <div class="wrap">
+      <div class="split">
+        <div class="txt">
+          <span class="eyebrow blue">AI Agent Calling</span>
+          <h2 class="mt-s">Every call answered. Every check call handled.</h2>
+          <p>Phones don't stop at 6pm, and neither do brokers. Trumaso's AI agent answers your inbound calls <b>24/7</b> — brokers, drivers and shippers — and handles the routine check call end to end: it verifies the load on your live board and shares the pickup status, location and ETA the broker actually called for.</p>
+          <p>It also works outbound, making <b>driver check-in calls</b> on schedule — and anything that isn't routine gets escalated to the office with a summary of the call. One hard rule, always: <b>the agent never books a load and never quotes a rate on its own</b>. The office stays in control.</p>
+          <ul class="ticks">
+            <li><b>Answers 24/7</b> — nights, weekends, and while you're on another line</li>
+            <li><b>Check calls answered from the live board</b> — pickup, location, ETA</li>
+            <li><b>Outbound driver check-ins</b> — pickups confirmed, problems flagged early</li>
+            <li><b>Escalates with a summary</b> — the office gets the call notes, not just a missed-call log</li>
+            <li><b>Never books or quotes</b> — rates and bookings always wait for a person</li>
+          </ul>
+          <div class="cta-row mt-m"><a class="btn btn-navy btn-sm" href="#/ai-calling">AI Agent Calling →</a></div>
+        </div>
+        <div class="vis">
+          <div class="mock ai-call-scene anim" style="--T:12s" role="img" aria-label="Animated AI agent call: a broker's incoming call about Load 892, Dallas to Memphis, is answered instantly by the Trumaso AI agent, which replies that the load was picked up at 9:40 AM, is rolling on I-30 East, and has an ETA of tomorrow 8:00 AM. Steps light up in turn — call answered, load verified, ETA shared, office updated — and a summary is sent to dispatch.">
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">AI AGENT — LIVE CALL</span><span class="tagchip live">24/7</span><span class="r">Sample data</span></div>
+            <div style="padding:16px 18px 18px">
+              <div class="ai-status-slot" aria-hidden="true">
+                <div class="ai-head ai-head-a"><span class="call-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><b>Incoming call · Broker</b> — Heartland Logistics</span></div>
+                <div class="ai-head ai-head-b"><span class="call-ic" style="background:var(--coral)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Trumaso AI Agent answered</b> · 0 rings missed</span></div>
+              </div>
+              <div class="ai-wave-row" aria-hidden="true">
+                <span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span style="font-size:.85rem;color:var(--ink-soft)">Agent speaking · <b style="color:var(--navy)">Load #892</b></span>
+                <span class="num" style="margin-left:auto;font-size:.78rem;color:var(--ink-mute)">00:42</span>
+              </div>
+              <div class="ai-transcript" aria-hidden="true">
+                <div class="ai-line from-broker cyc" style="--d:1.4s"><span class="who">Broker</span>Hi, checking on Load #892, Dallas to Memphis.</div>
+                <div class="ai-line from-agent cyc" style="--d:4s"><span class="who">Trumaso AI Agent</span>Picked up 9:40 AM, rolling on I-30 East. ETA tomorrow, 8:00 AM.</div>
+                <div class="ai-line from-broker cyc" style="--d:7.2s"><span class="who">Broker</span>Perfect — thanks.</div>
+              </div>
+              <div class="ai-steps" aria-hidden="true">
+                <span class="statuschip chipon" style="--d:1.8s">Call answered</span>
+                <span class="statuschip chipon" style="--d:4s">Load verified</span>
+                <span class="statuschip chipon" style="--d:6s">ETA shared</span>
+                <span class="statuschip chipdone" style="--d:8s">Office updated</span>
+              </div>
+              <div class="ai-summary-slot" aria-hidden="true">
+                <span class="pill cycpop" style="--d:9.2s;position:relative"><span class="dot" style="background:var(--green)"></span>Summary sent to dispatch <small>· call notes attached</small></span>
+              </div>
+            </div>
+            <div class="board-foot"><span>Answers in under a second · day or night</span><span>Never books · never quotes</span></div>
+          </div>
+          <p class="small mt-s">Sample call. In Trumaso the agent answers from your company's live board and your own phone number.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 6. LOAD EVALUATOR -->
   <div class="band band-pale">
     <div class="wrap">
@@ -1259,7 +1350,7 @@
     <div class="wrap">
       <h2>Questions, answered straight</h2>
       <div class="mt-m" style="max-width:860px">
-        <details class="faq"><summary>What exactly does Trumaso do?</summary><div class="a">It's a transportation management system (TMS) for carriers running 1–500+ trucks: a profit-ranked load board, dispatch, driver app, invoicing and factoring checks, IFTA and weight-distance tracking, settlements, and a P&amp;L — in one system, fed by your own DAT, ELD, factoring, bank and QuickBooks accounts.</div></details>
+        <details class="faq"><summary>What exactly does Trumaso do?</summary><div class="a">It's a transportation management system (TMS) for carriers running 1–500+ trucks: a profit-ranked load board, dispatch, driver app, invoicing and factoring checks, IFTA and weight-distance tracking, settlements, an AI agent that answers calls and handles broker check calls 24/7, and a P&amp;L — in one system, fed by your own DAT, ELD, factoring, bank and QuickBooks accounts.</div></details>
         <details class="faq"><summary>How is the profit on a load calculated?</summary><div class="a">Gross minus the full cost of running it: fuel on total miles (loaded plus deadhead) at your price and the truck's MPG, driver pay on that driver's own basis (% of gross or per-mile), factoring at your rate, plus maintenance and insurance allocations and route tolls. The result is the net and a tier — Excellent, Good, Average, Loss, or Call for rate. Try it yourself in the evaluator above.</div></details>
         <details class="faq"><summary>What is the Break-Even Floor?</summary><div class="a">The exact gross below which a load loses money, shown in dollars and per mile on every load. Because driver pay and factoring are percentages, the floor solves for the rate where net hits exactly $0 — it's the number you negotiate with when a broker counters.</div></details>
         <details class="faq"><summary>Is the free tier actually usable, or a demo in disguise?</summary><div class="a">Usable. Up to 2 trucks you get the working core — loads, dispatch, expenses, invoicing, driver view — with no expiry date. What the free tier holds back is the intelligence layer (profit ranking, Break-Even Floor, Destination Outlook) and integrations. A 2-truck owner-operator can run on it; a growing fleet will want the rest, which is the point.</div></details>
@@ -2014,6 +2105,118 @@
   </div>
 </section>
 
+<!-- ============================= AI AGENT CALLING ============================= -->
+<section class="page" id="page-ai-calling">
+  <div class="phero">
+    <div class="wrap">
+      <span class="eyebrow">Solutions · AI Agent Calling</span>
+      <h1 style="margin-top:16px">Every call answered. <span class="u-blue">Every check call handled.</span></h1>
+      <p class="lede">Your phone is part of the operation — brokers checking loads, drivers checking in, shippers asking questions, at all hours. Trumaso's AI agent answers those calls 24/7, works from your live board, and hands anything non-routine to your office with a summary. Watch a check call happen:</p>
+    </div>
+  </div>
+  <div class="band-white" style="padding:6px 0 10px">
+    <div class="wrap">
+      <div class="mock ai-call-scene anim" style="--T:12s;max-width:760px" role="img" aria-label="Animated AI agent call: a broker's incoming call about Load 892, Dallas to Memphis, is answered instantly by the Trumaso AI agent, which replies that the load was picked up at 9:40 AM, is rolling on I-30 East, and has an ETA of tomorrow 8:00 AM. Steps light up in turn — call answered, load verified, ETA shared, office updated — and a summary is sent to dispatch.">
+        <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">AI AGENT — LIVE CALL</span><span class="tagchip live">24/7</span><span class="r">Sample data · animation loops</span></div>
+        <div style="padding:16px 18px 18px">
+          <div class="ai-status-slot" aria-hidden="true">
+            <div class="ai-head ai-head-a"><span class="call-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><b>Incoming call · Broker</b> — Heartland Logistics</span></div>
+            <div class="ai-head ai-head-b"><span class="call-ic" style="background:var(--coral)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>Trumaso AI Agent answered</b> · 0 rings missed</span></div>
+          </div>
+          <div class="ai-wave-row" aria-hidden="true">
+            <span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span style="font-size:.85rem;color:var(--ink-soft)">Agent speaking · <b style="color:var(--navy)">Load #892</b></span>
+            <span class="num" style="margin-left:auto;font-size:.78rem;color:var(--ink-mute)">00:42</span>
+          </div>
+          <div class="ai-transcript" aria-hidden="true">
+            <div class="ai-line from-broker cyc" style="--d:1.4s"><span class="who">Broker</span>Hi, checking on Load #892, Dallas to Memphis.</div>
+            <div class="ai-line from-agent cyc" style="--d:4s"><span class="who">Trumaso AI Agent</span>Picked up 9:40 AM, rolling on I-30 East. ETA tomorrow, 8:00 AM.</div>
+            <div class="ai-line from-broker cyc" style="--d:7.2s"><span class="who">Broker</span>Perfect — thanks.</div>
+          </div>
+          <div class="ai-steps" aria-hidden="true">
+            <span class="statuschip chipon" style="--d:1.8s">Call answered</span>
+            <span class="statuschip chipon" style="--d:4s">Load verified</span>
+            <span class="statuschip chipon" style="--d:6s">ETA shared</span>
+            <span class="statuschip chipdone" style="--d:8s">Office updated</span>
+          </div>
+          <div class="ai-summary-slot" aria-hidden="true">
+            <span class="pill cycpop" style="--d:9.2s;position:relative"><span class="dot" style="background:var(--green)"></span>Summary sent to dispatch <small>· call notes attached</small></span>
+          </div>
+        </div>
+        <div class="board-foot"><span>Answers in under a second · day or night</span><span>Never books · never quotes</span></div>
+      </div>
+      <p class="small" style="margin-top:14px">Sample call, on sample data. The scene then resets — the same agent also places outbound driver check-in calls, confirming pickups and flagging delays before they become surprises.</p>
+    </div>
+  </div>
+
+  <div class="band band-white">
+    <div class="wrap">
+      <h2>How AI Agent Calling works in Trumaso</h2>
+      <div class="numgrid mt-m">
+        <div class="nitem"><span class="n">01</span><h3>Answers instantly, 24/7</h3><p>Inbound calls from brokers, drivers and shippers are picked up on the first ring — nights, weekends, and while your whole office is on other calls. No voicemail black hole, no missed check call at 2 AM.</p></div>
+        <div class="nitem"><span class="n">02</span><h3>Verifies the load live</h3><p>The agent answers from the same live board your dispatchers use: pickup status, current location from ELD tracking, and the ETA on the load. A broker hears the real status, not a guess or a callback promise.</p></div>
+        <div class="nitem"><span class="n">03</span><h3>Calls out, too</h3><p>Scheduled outbound check-in calls to drivers confirm pickups and deliveries and surface problems — a late arrival, a detention clock running — while there's still time to act on them.</p></div>
+        <div class="nitem"><span class="n">04</span><h3>Escalates with a summary</h3><p>Anything outside the routine — a rate question, a problem at the dock, an angry caller — is handed to the office right away with a plain summary of the call and the notes attached to the load.</p></div>
+      </div>
+
+      <div class="split mt-l" style="align-items:center">
+        <div class="txt">
+          <span class="eyebrow blue">The guardrails</span>
+          <h2 class="mt-s">Helpful on the phone. Never freelancing.</h2>
+          <p>An agent that answers your phone has to know exactly where its authority ends. Trumaso's is drawn in hard lines, not vibes:</p>
+          <ul class="ticks">
+            <li><b>Never books a load</b> — booking decisions stay with your office, always</li>
+            <li><b>Never quotes or negotiates a rate</b> — rate talk escalates to a person, with the Break-Even Floor waiting on the load card</li>
+            <li><b>Never commits the company</b> — no promises on times, fees or exceptions it isn't authorized to make</li>
+            <li><b>Identifies itself</b> as your company's AI assistant, and every call is summarized to the office</li>
+          </ul>
+        </div>
+        <div class="vis">
+          <div class="ledger">
+            <div class="lhead"><b>What the agent handles — and what it hands off</b></div>
+            <div class="lrow"><span>Broker check calls — status, location, ETA</span><span class="num" style="color:var(--green);font-weight:600">Handles ✓</span></div>
+            <div class="lrow"><span>Driver check-in calls — pickup &amp; delivery confirmations</span><span class="num" style="color:var(--green);font-weight:600">Handles ✓</span></div>
+            <div class="lrow"><span>Appointment questions from the load record</span><span class="num" style="color:var(--green);font-weight:600">Handles ✓</span></div>
+            <div class="lrow"><span>Rate quotes &amp; negotiation</span><span class="num" style="color:var(--loss);font-weight:600">Escalates →</span></div>
+            <div class="lrow"><span>Booking or accepting a load</span><span class="num" style="color:var(--loss);font-weight:600">Escalates →</span></div>
+            <div class="lrow"><span>Problems, disputes &amp; emergencies</span><span class="num" style="color:var(--loss);font-weight:600">Escalates →</span></div>
+          </div>
+          <p class="small mt-s">Every escalation arrives with a summary — who called, about which load, and what they need.</p>
+        </div>
+      </div>
+
+      <h2 class="mt-l">Who it helps</h2>
+      <div class="aud3 mt-m">
+        <div class="aud"><h3>For owners</h3><p>Your company's phone is answered professionally around the clock without hiring a night dispatcher — and no call ever ends in a commitment you didn't approve.</p></div>
+        <div class="aud"><h3>For dispatchers</h3><p>The check-call relay race ends. Routine status calls answer themselves, and your phone time goes to the calls that actually move freight.</p></div>
+        <div class="aud"><h3>For brokers &amp; drivers</h3><p>An answer on the first ring, with the real status — instead of voicemail, hold music, or a dispatcher reading a screen while driving a conversation.</p></div>
+      </div>
+
+      <h2 class="mt-l">AI calling questions</h2>
+      <div class="mt-m" style="max-width:860px">
+        <details class="faq"><summary>Can the AI agent book a load or quote a rate?</summary><div class="a">No — by design, not by setting. The agent handles information calls: status, location, ETA, check-ins. The moment a call turns to rates, booking or commitments, it escalates to your office with a summary. Your Break-Even Floor stays on the load card for the person who takes over.</div></details>
+        <details class="faq"><summary>Where does the agent get load status?</summary><div class="a">From your live Trumaso board — the load record, its status steps, and ELD location and ETA data where connected. It can only say what your board knows, and it says so when the board doesn't know yet.</div></details>
+        <details class="faq"><summary>What happens when a call needs a person?</summary><div class="a">The agent escalates right away and sends the office a summary: who called, which load, what they asked, and what they still need. Nobody calling your company hits a dead end.</div></details>
+        <details class="faq"><summary>Do callers know they're talking to an AI?</summary><div class="a">Yes. The agent introduces itself as your company's AI assistant. Callers get a fast, accurate answer — and a person whenever the call needs one.</div></details>
+        <details class="faq"><summary>Which calls can it make outbound?</summary><div class="a">Driver check-in calls on your schedule — pickup confirmations, in-transit check-ins and delivery confirmations — to your own drivers, about your own loads. Results land on the load record with the office summary.</div></details>
+      </div>
+
+      <h2 class="mt-l">Keep exploring</h2>
+      <div class="cards3 mt-m">
+        <a class="xcard" href="#/dispatch"><h3>Dispatch</h3><p>The live board the agent reads from — loads, trucks and ETAs in one place.</p><span class="go">Learn more →</span></a>
+        <a class="xcard" href="#/driver-app"><h3>Driver App</h3><p>Check-in calls pair with the driver's own view: the load, the details, their pay.</p><span class="go">Learn more →</span></a>
+        <a class="xcard" href="#/profitability"><h3>Load Profitability</h3><p>When a rate call escalates, the floor is already on the load card.</p><span class="go">Learn more →</span></a>
+      </div>
+
+      <div class="cta-banner mt-l">
+        <h2>Let the routine calls answer themselves.</h2>
+        <p>Start the 15-day trial and hear your check calls handled from your own live board.</p>
+        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================= INTEGRATIONS ============================= -->
 <section class="page" id="page-integrations">
   <div class="phero">
@@ -2536,6 +2739,7 @@
           <li><a href="#/invoicing" data-nav="invoicing">Invoicing &amp; Factoring</a></li>
           <li><a href="#/driver-app" data-nav="driver-app">Driver App</a></li>
           <li><a href="#/ifta" data-nav="ifta">IFTA &amp; Compliance</a></li>
+          <li><a href="#/ai-calling" data-nav="ai-calling">AI Agent Calling</a></li>
         </ul>
       </div>
       <div>
@@ -2581,6 +2785,8 @@
                 desc:'The Trumaso driver view: the load, the details, the gross and the driver\u2019s own pay on their own basis — plus delivery confirmation, receipt photos and self-building settlements.' },
     'ifta':   { title:'IFTA & Weight-Distance — Miles that tally themselves | Trumaso',
                 desc:'Jurisdiction miles tracked as you run, weight-distance states (NM, NY, OR, KY, CT) included, fuel receipts matched by state, and per-truck compliance checklists with expiry countdowns.' },
+    'ai-calling':{ title:'AI Agent Calling — Every call answered, every check call handled | Trumaso',
+                desc:'Trumaso\u2019s AI agent answers inbound broker, driver and shipper calls 24/7, handles broker check calls with live load status and ETAs from your board, makes outbound driver check-in calls, and escalates to your office with a summary. It never books a load or quotes a rate.' },
     'integrations':{ title:'Integrations — DAT, Geotab, Motive, Samsara, OTR factoring, QuickBooks | Trumaso',
                 desc:'Every Trumaso company connects its own accounts: DAT load boards, Geotab, Motive and Samsara ELDs, OTR Solutions factoring, QuickBooks, bank and fuel cards, and its own mailbox. Your credentials, your data, fully isolated.' },
     'pricing':{ title:'Pricing — Free up to 2 trucks, 15-day trial, per-truck plans | Trumaso',
@@ -2658,7 +2864,7 @@
   if('IntersectionObserver' in window && !REDUCED){
     var animIO = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
-        var kids = en.target.querySelectorAll('.cyc,.cycpop,.stamp,.chkdot,.scanline');
+        var kids = en.target.querySelectorAll('.cyc,.cycpop,.stamp,.chkdot,.scanline,.chipon,.chipdone,.ai-head-a,.ai-head-b,.wave i');
         kids.forEach(function(k){ k.style.animationPlayState = en.isIntersecting ? 'running' : 'paused'; });
       });
     }, {threshold: 0.05});
