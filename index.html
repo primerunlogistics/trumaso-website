@@ -110,7 +110,11 @@
       .dd.open .dd-panel{display:grid}
       nav.main .dd.open .dd-btn{color:var(--navy);background:var(--pale)}
       .dd-panel a{display:block;text-decoration:none;padding:.7rem .75rem;border-radius:6px;min-height:0}
-      .dd-panel a:hover{background:var(--pale-3)}
+      .dd-panel a:hover,.dd-panel a:focus-visible{background:#e2eaf4;box-shadow:inset 3px 0 0 var(--coral);outline:none}
+      .dd-panel a:hover b,.dd-panel a:focus-visible b{color:var(--coral)}
+      .dd-panel a:hover span,.dd-panel a:focus-visible span{color:var(--ink-soft)}
+      .dd-panel a:hover .ic,.dd-panel a:focus-visible .ic{background:var(--blue-soft);border-color:#f2c0b5;color:var(--coral)}
+      .dd-panel .dd-side a:hover,.dd-panel .dd-side a:focus-visible{background:transparent;box-shadow:none;text-decoration:underline}
       .dd-panel a b{display:block;color:var(--navy);font-size:.95rem}
       .dd-panel a span{display:block;color:var(--ink-mute);font-size:.82rem;margin-top:1px}
       .dd-panel .dd-side{grid-column:1/-1;background:var(--pale);border-radius:8px;padding:12px 14px;font-size:.88rem;color:var(--ink-soft)}
