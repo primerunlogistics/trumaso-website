@@ -3357,7 +3357,11 @@
     var TEMPLATES = [
       {parts:['Laredo, TX','Dallas, TX'], gross:1940, net:612, tier:'tier-ex', label:'Excellent', meta:'Dry van · 467 mi incl. deadhead · lands: Dallas — Strong'},
       {parts:['Houston, TX','Tulsa, OK'], gross:1120, net:148, tier:'tier-good', label:'Good', meta:'Dry van · 402 mi incl. deadhead · lands: Tulsa — Thin'},
-      {parts:['Abilene, TX','Shreveport, LA'], gross:640, net:-38, tier:'tier-loss', label:'Loss', meta:'Dry van · 298 mi incl. deadhead · under the $678 floor'}
+      {parts:['Abilene, TX','Shreveport, LA'], gross:640, net:-38, tier:'tier-loss', label:'Loss', meta:'Dry van · 298 mi incl. deadhead · under the $678 floor'},
+      {parts:['Fort Worth, TX','San Antonio, TX'], gross:1475, net:388, tier:'tier-ex', label:'Excellent', meta:'Dry van · 269 mi incl. deadhead · lands: San Antonio — Strong'},
+      {parts:['El Paso, TX','Fort Worth, TX'], gross:1860, net:342, tier:'tier-good', label:'Good', meta:'Dry van · 612 mi incl. deadhead · lands: Fort Worth — Strong'},
+      {parts:['Midland, TX','Houston, TX'], gross:1150, net:86, tier:'tier-avg', label:'Average', meta:'Dry van · 502 mi incl. deadhead · lands: Houston — Strong'},
+      {parts:['Houston, TX','Oklahoma City, OK'], gross:1720, net:295, tier:'tier-good', label:'Good', meta:'Dry van · 512 mi incl. deadhead · lands: Oklahoma City — Thin'}
     ];
     var nextId = 895, tplIdx = 0, cycle = 0, running = false;
     var timers = [];
@@ -3388,11 +3392,24 @@
       return row;
     }
 
+    function laneOnBoard(tpl){
+      var lane = tpl.parts[0] + ' → ' + tpl.parts[1];
+      return rows().some(function(r){
+        var el = r.querySelector('.lane');
+        return el && el.textContent.replace(/\s+/g, ' ').trim() === lane;
+      });
+    }
+
     function arrive(){
       var list = rows();
       if(!list.length || !listEl) return;
       var bottom = list[list.length - 1];
-      var tpl = TEMPLATES[tplIdx % TEMPLATES.length]; tplIdx++;
+      var tpl = null;
+      for(var i = 0; i < TEMPLATES.length; i++){
+        var cand = TEMPLATES[tplIdx % TEMPLATES.length]; tplIdx++;
+        if(!laneOnBoard(cand)){ tpl = cand; break; }
+      }
+      if(!tpl) return;
       var row = makeRow(tpl, nextId++);
       var rank = RANKS[tpl.tier];
       var inserted = false;
