@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Trumaso — TMS for small trucking companies | Know which loads make you money</title>
+    <meta name="description" content="Trumaso is the transportation management system for carriers running 1–50 trucks. Every load is fully costed and ranked Excellent to Loss, with a break-even floor on every load — before you book it. 15-day free trial. Free for fleets up to 2 trucks." />
+    <meta property="og:title" content="Trumaso — Know which loads make you money" />
+    <meta property="og:description" content="The TMS for 1–50 truck carriers that ranks every load by profit before you book it. Break-Even Floor, Destination Outlook, Round-Trip Profit. 15-day free trial." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Trumaso",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Transportation management system for small and mid-size US trucking carriers (1–50 trucks). Profit-ranked loads, break-even floor, dispatch, IFTA, invoicing, factoring checks and per-company integrations.",
+      "offers": [
+        { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free tier for fleets up to 2 trucks" },
+        { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "15-day free trial, full features" }
+      ],
+      "author": { "@type": "Organization", "name": "PrimeRun Logistics LLC", "address": { "@type": "PostalAddress", "addressLocality": "Frisco", "addressRegion": "TX", "addressCountry": "US" } }
+    }
+    </script>
+    <style>
+      :root{
+        --asphalt:#1d1f22;
+        --asphalt-2:#26282c;
+        --asphalt-3:#31343a;
+        --ink:#191b1d;
+        --ink-soft:#3c4043;
+        --ink-mute:#6a6f75;
+        --paper:#f4f1ea;
+        --paper-2:#ece7db;
+        --sheet:#fbfaf6;
+        --line:#d8d2c4;
+        --line-dark:#3a3d42;
+        --amber:#f5a623;
+        --amber-deep:#c77f0a;
+        --amber-ink:#8a5a00;
+        --green:#1e7b34;
+        --green-soft:#e3efe2;
+        --good:#4c8c2b;
+        --avg:#b97e0c;
+        --loss:#b23a2a;
+        --loss-soft:#f6e3de;
+        --call:#5a6672;
+        --mono:'IBM Plex Mono',ui-monospace,monospace;
+        --sans:'Libre Franklin',-apple-system,'Segoe UI',sans-serif;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+      ::selection{background:var(--amber);color:var(--ink)}
+      a{color:var(--amber-ink)}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      .num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+      .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+      h1,h2,h3{line-height:1.12;margin:0;font-weight:800;letter-spacing:-.015em}
+      h2{font-size:clamp(1.65rem,3.4vw,2.35rem)}
+      h3{font-size:1.18rem;font-weight:700}
+      p{margin:0}
+      .lede{font-size:1.13rem;color:var(--ink-soft);max-width:62ch}
+      .small{font-size:.86rem;color:var(--ink-mute)}
+      .dark .small{color:#a7adb5}
+      .tag{display:inline-block;font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.28rem .55rem;border:1px solid var(--line-dark);color:#c9cdd2;border-radius:2px}
+      .tag.on-paper{border-color:var(--line);color:var(--ink-soft)}
+
+      /* ---------- header ---------- */
+      header.site{position:sticky;top:0;z-index:60;background:var(--asphalt);border-bottom:3px solid var(--amber)}
+      .head-in{display:flex;align-items:center;gap:26px;min-height:64px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+      .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;flex:none}
+      .brand svg{display:block}
+      .brand .word{font-weight:900;font-size:1.42rem;letter-spacing:.015em;color:#fff;line-height:1}
+      .brand .word b{color:var(--amber);font-weight:900}
+      .brand .sub{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;color:#9aa0a7;font-weight:500;margin-top:3px}
+      nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto;align-items:center}
+      nav.main a{color:#d7dade;text-decoration:none;font-weight:600;font-size:.94rem;padding:.55rem .7rem;border-radius:2px;min-height:2.25rem;display:inline-flex;align-items:center}
+      nav.main a:hover{color:#fff;background:var(--asphalt-3)}
+      nav.main a.active{color:var(--amber)}
+      .head-cta{display:flex;gap:9px;flex:none}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-weight:700;font-size:.97rem;text-decoration:none;border-radius:3px;padding:.62rem 1.15rem;border:1px solid transparent;cursor:pointer;min-height:2.75rem;line-height:1.15;text-align:center}
+      .btn-amber{background:var(--amber);color:var(--ink);border-color:var(--amber-deep)}
+      .btn-amber:hover{background:#ffb63e}
+      .btn-ghost{background:transparent;color:#fff;border-color:#5a5e64}
+      .btn-ghost:hover{border-color:#fff}
+      .btn-dark{background:var(--asphalt);color:#fff;border-color:var(--asphalt)}
+      .btn-dark:hover{background:var(--asphalt-3)}
+      .btn-line{background:transparent;color:var(--ink);border-color:var(--ink)}
+      .btn-line:hover{background:var(--ink);color:#fff}
+      .btn-sm{padding:.45rem .85rem;min-height:2.4rem;font-size:.9rem}
+
+      /* ---------- bands ---------- */
+      .band{padding:74px 0}
+      .band-sm{padding:48px 0}
+      .band-dark{background:var(--asphalt);color:#eceef0}
+      .band-dark h1,.band-dark h2,.band-dark h3{color:#fff}
+      .band-paper{background:var(--paper)}
+      .band-sheet{background:var(--sheet)}
+      .band-paper2{background:var(--paper-2)}
+      .band-amber{background:var(--amber);color:var(--ink)}
+      .rule{border:0;border-top:1px solid var(--line);margin:0}
+      .rule-dark{border-top-color:var(--line-dark)}
+
+      /* ---------- hero ---------- */
+      .hero{padding:64px 0 0;overflow:hidden}
+      .hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start}
+      .hero-grid>*,.split>*,.eval>*,.price-grid>*{min-width:0}
+      .hero h1{font-size:clamp(2.15rem,4.6vw,3.35rem);font-weight:900}
+      .hero h1 .hl{color:var(--amber)}
+      .hero .lede{color:#c3c8cd;margin-top:20px}
+      .hero-ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+      .hero-facts{margin-top:30px;border-top:1px solid var(--line-dark);padding-top:18px;display:grid;grid-template-columns:repeat(3,auto);gap:8px 30px;justify-content:start}
+      .hero-facts div b{display:block;font-family:var(--mono);font-size:1.06rem;color:#fff;font-weight:600}
+      .hero-facts div span{font-size:.8rem;color:#9aa0a7}
+
+      /* load board (product graphic) */
+      .board{background:#141518;border:1px solid #3a3d42;border-radius:4px;box-shadow:14px 14px 0 rgba(0,0,0,.28)}
+      .board-head{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #33363b;background:#1d1f22;border-radius:4px 4px 0 0;flex-wrap:wrap}
+      .board-head .t{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.1em;color:#e8eaec}
+      .board-head .r{margin-left:auto;font-family:var(--mono);font-size:.72rem;color:#8b9096}
+      .chip{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.05em;padding:.24rem .5rem;border-radius:2px;border:1px solid #43464c;color:#aeb4ba}
+      .chip.on{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+      .brow{display:grid;grid-template-columns:64px 1fr auto auto;gap:6px 14px;align-items:center;padding:13px 16px;border-bottom:1px solid #26282c}
+      .brow:last-child{border-bottom:0}
+      .brow .lid{font-family:var(--mono);font-size:.8rem;color:#8b9096}
+      .brow .lane{font-weight:700;color:#f2f3f4;font-size:1rem}
+      .brow .lane .arr{color:var(--amber);font-weight:800;padding:0 2px}
+      .brow .meta{grid-column:2;font-size:.78rem;color:#8b9096;font-family:var(--mono)}
+      .brow .gross{font-family:var(--mono);text-align:right;color:#f2f3f4;font-weight:600;font-size:.98rem}
+      .brow .gross small{display:block;font-weight:400;color:#8b9096;font-size:.72rem}
+      .brow .gross small.pos{color:#7fc98a}
+      .brow .gross small.neg{color:#e08a7a}
+      .tier{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.34rem .55rem;border-radius:2px;text-align:center;min-width:92px}
+      .tier-ex{background:var(--green);color:#fff}
+      .tier-good{background:#3f7a24;color:#fff}
+      .tier-avg{background:#e9b23c;color:var(--ink)}
+      .tier-loss{background:var(--loss);color:#fff}
+      .tier-call{background:#454a51;color:#dfe3e7}
+      .board-foot{padding:10px 16px;border-top:1px solid #33363b;font-size:.76rem;color:#8b9096;font-family:var(--mono);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+      /* ledger / worksheet tables */
+      .ledger{background:var(--sheet);border:1px solid var(--line);border-radius:3px}
+      .ledger .lrow{display:flex;justify-content:space-between;gap:18px;padding:.62rem 1.1rem;border-bottom:1px dashed var(--line);align-items:baseline}
+      .ledger .lrow:last-child{border-bottom:0}
+      .ledger .lrow span:first-child{color:var(--ink-soft)}
+      .ledger .lrow.total{border-top:2px solid var(--ink);border-bottom:0;background:var(--paper);font-weight:700}
+      .ledger .lrow.total span:first-child{color:var(--ink)}
+      .ledger .lhead{padding:.8rem 1.1rem;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+      .ledger .lhead b{font-size:1.02rem}
+      table.sheet{width:100%;border-collapse:collapse;background:var(--sheet);border:1px solid var(--line);font-size:.95rem}
+      table.sheet th,table.sheet td{padding:.72rem .9rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+      table.sheet thead th{background:var(--asphalt);color:#fff;font-weight:700;border-bottom:3px solid var(--amber);font-size:.9rem}
+      table.sheet tbody th{font-weight:700;background:var(--paper)}
+      table.sheet tr:last-child td,table.sheet tr:last-child th{border-bottom:0}
+      table.sheet td.c,table.sheet th.c{text-align:center}
+      table.sheet td.r,table.sheet th.r{text-align:right}
+      .yes{color:var(--green);font-weight:700}
+      .no{color:var(--loss);font-weight:600}
+      .mid{color:var(--avg);font-weight:600}
+      .scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+      /* feature layouts */
+      .split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+      .split.flip>.txt{order:2}
+      .split.flip>.vis{order:1}
+      .split .txt p{color:var(--ink-soft);margin-top:14px}
+      .split .txt p b{color:var(--ink)}
+      .vis{background:var(--sheet);border:1px solid var(--line);border-radius:3px;padding:22px;box-shadow:8px 8px 0 var(--paper-2)}
+      .band-dark .vis{background:var(--asphalt-2);border-color:var(--line-dark);box-shadow:8px 8px 0 rgba(0,0,0,.3);color:#e8eaec}
+      .vis .vtitle{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:14px}
+      .band-dark .vis .vtitle{color:#9aa0a7}
+      ul.ticks{list-style:none;margin:18px 0 0;padding:0}
+      ul.ticks li{padding:.42rem 0 .42rem 1.7rem;position:relative;color:var(--ink-soft);border-bottom:1px dashed var(--line)}
+      ul.ticks li:last-child{border-bottom:0}
+      ul.ticks li::before{content:"";position:absolute;left:0;top:.72rem;width:.85rem;height:.5rem;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+      ul.ticks li b{color:var(--ink)}
+      .band-dark ul.ticks li{border-bottom-color:var(--line-dark);color:#c3c8cd}
+      .band-dark ul.ticks li b{color:#fff}
+
+      /* plain list rows (not cards) */
+      .rows{border-top:2px solid var(--ink)}
+      .rowitem{display:grid;grid-template-columns:220px 1fr auto;gap:8px 28px;padding:20px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+      .rowitem h3{font-size:1.05rem}
+      .rowitem p{color:var(--ink-soft);max-width:64ch}
+      .rowitem .go{font-weight:700;text-decoration:none;white-space:nowrap}
+      .band-dark .rows{border-top-color:var(--amber)}
+      .band-dark .rowitem{border-bottom-color:var(--line-dark)}
+      .band-dark .rowitem p{color:#c3c8cd}
+
+      /* evaluator */
+      .eval{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:var(--sheet);border-radius:3px;overflow:hidden}
+      .eval .inputs{padding:24px;border-right:1px solid var(--line)}
+      .eval .outputs{padding:24px;background:var(--asphalt);color:#e8eaec}
+      .field{margin-bottom:15px}
+      .field label{display:flex;justify-content:space-between;font-size:.86rem;font-weight:600;margin-bottom:5px;color:var(--ink-soft)}
+      .field label output{font-family:var(--mono);color:var(--ink);font-weight:600}
+      .field input[type=range]{width:100%;accent-color:var(--amber-deep);min-height:1.6rem;padding:0}
+      .field input[type=number]{width:100%;font-family:var(--mono);font-size:1rem;padding:.5rem .6rem;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink)}
+      .oline{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px dashed var(--line-dark);font-size:.95rem;gap:14px}
+      .oline span:first-child{color:#aeb4ba}
+      .oline.total{border-top:2px solid var(--amber);border-bottom:0;margin-top:6px;padding-top:.8rem;font-size:1.06rem}
+      .oline.total span:first-child{color:#fff;font-weight:700}
+      .oline.total b{font-family:var(--mono)}
+
+      /* pricing */
+      .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--sheet);border-radius:3px;overflow:hidden}
+      .pcol{padding:26px 24px 30px;border-right:1px solid var(--line)}
+      .pcol:last-child{border-right:0}
+      .pcol.hot{background:var(--asphalt);color:#e8eaec}
+      .pcol.hot h3{color:#fff}
+      .pcol .pname{font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute)}
+      .pcol.hot .pname{color:var(--amber)}
+      .pcol .price{font-family:var(--mono);font-size:2rem;font-weight:600;margin:10px 0 2px}
+      .pcol .per{font-size:.85rem;color:var(--ink-mute)}
+      .pcol.hot .per{color:#9aa0a7}
+      .pcol ul{list-style:none;margin:18px 0 22px;padding:0;font-size:.93rem}
+      .pcol ul li{padding:.34rem 0 .34rem 1.35rem;position:relative;color:var(--ink-soft)}
+      .pcol.hot ul li{color:#c3c8cd}
+      .pcol ul li::before{content:"—";position:absolute;left:0;color:var(--amber-deep);font-weight:700}
+      .pcol.hot ul li::before{color:var(--amber)}
+
+      /* faq */
+      details.faq{border-bottom:1px solid var(--line)}
+      details.faq summary{cursor:pointer;font-weight:700;padding:16px 4px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+      details.faq summary::-webkit-details-marker{display:none}
+      details.faq summary::after{content:"+";font-family:var(--mono);font-size:1.3rem;color:var(--amber-deep);flex:none}
+      details.faq[open ] summary::after{content:"–"}
+      details.faq .a{padding:0 4px 18px;color:var(--ink-soft);max-width:72ch}
+
+      /* compare banners */
+      .vs-banner{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+      .vs-side{display:flex;align-items:center;gap:14px}
+      .vs-mark{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:3px;font-weight:900;font-size:1.5rem}
+      .vs-x{font-family:var(--mono);font-weight:600;color:var(--ink-mute);font-size:1.1rem}
+      .subnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+      .subnav a{font-family:var(--mono);font-size:.8rem;font-weight:600;text-decoration:none;border:1px solid var(--line);padding:.5rem .8rem;border-radius:2px;color:var(--ink);background:var(--sheet);min-height:2.25rem;display:inline-flex;align-items:center}
+      .subnav a.on{background:var(--asphalt);color:var(--amber);border-color:var(--asphalt)}
+      .verdict{border-left:4px solid var(--amber);background:var(--sheet);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 22px}
+      .verdict b.t{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink);display:block;margin-bottom:6px}
+
+      /* steps */
+      .steps{counter-reset:step;border-top:2px solid var(--ink)}
+      .step{display:grid;grid-template-columns:86px 240px 1fr;gap:6px 26px;padding:22px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+      .step .n{font-family:var(--mono);font-size:1.7rem;font-weight:600;color:var(--amber-deep)}
+      .step p{color:var(--ink-soft);max-width:66ch}
+
+      /* footer */
+      footer.site{background:var(--asphalt);color:#c3c8cd;border-top:3px solid var(--amber);padding:56px 0 34px}
+      footer.site a{color:#e8eaec;text-decoration:none}
+      footer.site a:hover{color:var(--amber)}
+      .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px}
+      .foot-grid h4{color:#fff;font-size:.92rem;margin:0 0 12px;font-weight:700}
+      .foot-grid ul{list-style:none;margin:0;padding:0}
+      .foot-grid li{margin-bottom:4px}
+      .foot-grid li a{display:inline-flex;align-items:center;min-height:2rem;font-size:.93rem}
+      .foot-base{border-top:1px solid var(--line-dark);margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.83rem;color:#8b9096}
+
+      .page{display:none}
+      .page.active{display:block}
+      .mt-s{margin-top:14px}.mt-m{margin-top:26px}.mt-l{margin-top:44px}
+      .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+      .note-strip{border:1px solid var(--line);background:var(--paper);padding:14px 18px;font-size:.92rem;color:var(--ink-soft);border-radius:3px}
+      .dark .note-strip,.band-dark .note-strip{background:var(--asphalt-2);border-color:var(--line-dark);color:#c3c8cd}
+
+      @media (max-width:960px){
+        .hero-grid,.split,.eval{grid-template-columns:1fr}
+        .split.flip>.txt{order:1}.split.flip>.vis{order:2}
+        .eval .inputs{border-right:0;border-bottom:1px solid var(--line)}
+        .price-grid{grid-template-columns:1fr}
+        .pcol{border-right:0;border-bottom:1px solid var(--line)}
+        .pcol:last-child{border-bottom:0}
+        .foot-grid{grid-template-columns:1fr 1fr}
+        .rowitem{grid-template-columns:1fr}
+        .rowitem .go{justify-self:start}
+        .step{grid-template-columns:56px 1fr}
+        .step p{grid-column:2}
+        .hero-facts{grid-template-columns:repeat(3,1fr)}
+        .band{padding:54px 0}
+      }
+      @media (max-width:560px){
+        .brow{grid-template-columns:auto 1fr auto;grid-template-areas:"lid lane gross" "meta meta meta" "tier tier tier";row-gap:7px}
+        .brow .lid{grid-area:lid}
+        .brow .lane{grid-area:lane}
+        .brow .gross{grid-area:gross}
+        .brow .meta{grid-area:meta}
+        .brow .tier{grid-area:tier;justify-self:start;min-width:0}
+        .hero-facts{grid-template-columns:1fr 1fr}
+        .foot-grid{grid-template-columns:1fr}
+        nav.main{margin-left:0}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap head-in">
+        <a class="brand" href="#/home" data-nav="home" aria-label="Trumaso home">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="3" fill="#f5a623"/><path d="M7 25.5 L17 8 L27 25.5" fill="none" stroke="#1d1f22" stroke-width="3.4" stroke-linecap="square"/><path d="M17 15.5 L17 25.5" stroke="#1d1f22" stroke-width="3.4"/></svg>
+          <span><span class="word">TRUMA<b>SO</b></span><span class="sub">TRUCKING SOFTWARE</span></span>
+        </a>
+        <nav class="main" aria-label="Main">
+          <a href="#/features" data-nav="features">Features</a>
+          <a href="#/pricing" data-nav="pricing">Pricing</a>
+          <a href="#/integrations" data-nav="integrations">Integrations</a>
+          <a href="#/compare" data-nav="compare">Compare</a>
+          <a href="#/switch" data-nav="switch">Switch</a>
+          <a href="#/about" data-nav="about">About</a>
+        </nav>
+        <div class="head-cta">
+          <a class="btn btn-ghost btn-sm" href="#/demo" data-nav="demo">Book a demo</a>
+          <a class="btn btn-amber btn-sm" href="#/demo" data-nav="demo">Start free trial</a>
+        </div>
+      </div>
+    </header>
+    <main id="top">
+
+<!-- ============================= HOME ============================= -->
+<section class="page" id="page-home">
+  <div class="band-dark hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <h1>Know which loads make you money. <span class="hl">Before you book them.</span></h1>
+          <p class="lede">Trumaso is the TMS for carriers running 1–50 trucks. Every load is costed the way your money actually moves — fuel on every mile including deadhead, driver pay on the driver's own basis, factoring at your rate — then ranked <b style="color:#fff">Excellent to Loss</b>, with the break-even rate printed right on the load.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-amber" href="#/demo">Start the 15-day free trial</a>
+            <a class="btn btn-ghost" href="#/features">See how it works</a>
+          </div>
+          <div class="hero-facts">
+            <div><b>15 days</b><span>free trial, full features</span></div>
+            <div><b>$0</b><span>for fleets up to 2 trucks</span></div>
+            <div><b>1–50</b><span>trucks — built for your size</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="board" role="img" aria-label="Trumaso load board showing loads ranked by profit tier: Dallas to Houston rated Excellent, Fort Worth to San Antonio Good, Dallas to Memphis Average, Irving to Oklahoma City a Loss, and Plano to Little Rock marked call for rate.">
+            <div class="board-head">
+              <span class="t">LOADS — RANKED BY PROFIT</span>
+              <span class="chip on">All tiers</span>
+              <span class="chip">Dry van</span>
+              <span class="r">Demo Carrier LLC · sample data</span>
+            </div>
+            <div class="brow">
+              <span class="lid">#890</span>
+              <span class="lane">Dallas, TX <span class="arr">→</span> Houston, TX</span>
+              <span class="gross">$2,850<small class="pos">net +$1,582</small></span>
+              <span class="tier tier-ex">Excellent</span>
+              <span class="meta">Dry van · 302 mi incl. deadhead · lands: Houston — Strong</span>
+            </div>
+            <div class="brow">
+              <span class="lid">#891</span>
+              <span class="lane">Fort Worth, TX <span class="arr">→</span> San Antonio, TX</span>
+              <span class="gross">$890<small class="pos">net +$258</small></span>
+              <span class="tier tier-good">Good</span>
+              <span class="meta">Dry van · 312 mi incl. deadhead · lands: San Antonio — Strong</span>
+            </div>
+            <div class="brow">
+              <span class="lid">#892</span>
+              <span class="lane">Dallas, TX <span class="arr">→</span> Memphis, TN</span>
+              <span class="gross">$915<small class="pos">net +$92</small></span>
+              <span class="tier tier-avg">Average</span>
+              <span class="meta">Dry van · 481 mi incl. deadhead · lands: Memphis — Thin</span>
+            </div>
+            <div class="brow">
+              <span class="lid">#893</span>
+              <span class="lane">Irving, TX <span class="arr">→</span> Oklahoma City, OK</span>
+              <span class="gross">$310<small class="neg">net −$24</small></span>
+              <span class="tier tier-loss">Loss</span>
+              <span class="meta">Dry van · 214 mi incl. deadhead · under the $346 floor</span>
+            </div>
+            <div class="brow">
+              <span class="lid">#894</span>
+              <span class="lane">Plano, TX <span class="arr">→</span> Little Rock, AR</span>
+              <span class="gross">—<small>no rate posted</small></span>
+              <span class="tier tier-call">Call for rate</span>
+              <span class="meta">Dry van · floor $521 — know it before you quote</span>
+            </div>
+            <div class="board-foot"><span>Sorted by profit inside each tier — biggest money first.</span><span>Floor = break-even rate</span></div>
+          </div>
+          <p class="small" style="margin-top:14px;color:#8b9096">This is the actual board layout, running on sample data from our demo company. Your board shows your trucks, your fuel price, your drivers' pay basis.</p>
+        </div>
+      </div>
+    </div>
+    <div style="height:64px"></div>
+  </div>
+
+  <!-- worked example ledger -->
+  <div class="band band-paper">
+    <div class="wrap">
+      <div class="split">
+        <div class="txt">
+          <h2>One load, costed all the way down</h2>
+          <p>Most systems show you the gross and wish you luck. Trumaso shows you the whole ticket. Load #890 — Dallas to Houston, $2,850 gross — is costed line by line the moment it hits your board: fuel on <b>all 302 miles including the 63 deadhead</b>, the driver's pay at his own 30%-of-gross basis, factoring at 3%.</p>
+          <p>What's left is the number that matters: <b>+$1,582 net</b>. And underneath it, the <b>Break-Even Floor — $489</b>. That floor is lower than the load's total cost, on purpose: driver pay and factoring are percentages, so they shrink as the rate drops, and the floor solves for the exact rate where net hits zero. If the broker counters at $1,400, you still net about $611. At $450, you're paying to haul his freight — and the load turns red before you find out the hard way.</p>
+          <ul class="ticks">
+            <li><b>Break-Even Floor on every load</b> — the lowest rate that doesn't lose money</li>
+            <li><b>Driver pay costed pre-booking</b> — % of gross or per-mile, on each driver's own basis</li>
+            <li><b>Profit stays office-only</b> — drivers see gross and their own pay, never your margin</li>
+          </ul>
+        </div>
+        <div class="vis" style="padding:0;overflow:hidden">
+          <div class="ledger" style="border:0">
+            <div class="lhead"><b>Load #890 — Dallas, TX → Houston, TX</b><span class="tier tier-ex">Excellent</span></div>
+            <div class="lrow"><span>Gross (linehaul)</span><span class="num">$2,850.00</span></div>
+            <div class="lrow"><span>Fuel — 302 mi incl. 63 mi deadhead</span><span class="num">−$214.00</span></div>
+            <div class="lrow"><span>Driver pay — 30% of gross</span><span class="num">−$855.00</span></div>
+            <div class="lrow"><span>Factoring — 3% (OTR Solutions)</span><span class="num">−$85.50</span></div>
+            <div class="lrow"><span>Maintenance reserve</span><span class="num">−$51.50</span></div>
+            <div class="lrow"><span>Insurance allocation</span><span class="num">−$38.00</span></div>
+            <div class="lrow"><span>Tolls &amp; other</span><span class="num">−$24.00</span></div>
+            <div class="lrow"><span>Total cost at this rate</span><span class="num">$1,268.00</span></div>
+            <div class="lrow total"><span>Net on this load</span><span class="num" style="color:var(--green)">+$1,582.00</span></div>
+            <div class="lrow"><span>Break-Even Floor</span><span class="num"><b>$489</b> · $1.62/mi</span></div>
+            <div class="lrow"><span>Destination Outlook — Houston</span><span class="num" style="color:var(--green);font-weight:600">STRONG</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- evaluator -->
+  <div class="band band-sheet" style="padding-top:0">
+    <div class="wrap">
+      <h2>Try the math yourself</h2>
+      <p class="lede mt-s">This is a simplified version of the Load Evaluator inside Trumaso. Move the numbers and watch the tier change — this is the calculation your dispatcher runs before anyone says yes to a broker.</p>
+      <div class="eval mt-m">
+        <div class="inputs">
+          <div class="field"><label>Gross pay <output id="o-gross">$2,850</output></label><input type="range" id="i-gross" min="400" max="6000" step="25" value="2850" /></div>
+          <div class="field"><label>Loaded miles <output id="o-loaded">239 mi</output></label><input type="range" id="i-loaded" min="50" max="1500" step="1" value="239" /></div>
+          <div class="field"><label>Deadhead miles <output id="o-dead">63 mi</output></label><input type="range" id="i-dead" min="0" max="600" step="1" value="63" /></div>
+          <div class="field"><label>Fuel price <output id="o-fuel">$3.89/gal</output></label><input type="range" id="i-fuel" min="2.50" max="6.00" step="0.01" value="3.89" /></div>
+          <div class="field"><label>Driver pay <output id="o-pay">30% of gross</output></label><input type="range" id="i-pay" min="0" max="45" step="1" value="30" /></div>
+          <div class="field" style="margin-bottom:0"><label>Factoring <output id="o-fact">3.0%</output></label><input type="range" id="i-fact" min="0" max="6" step="0.25" value="3" /></div>
+          <p class="small" style="margin-top:16px">Assumes 5.5 MPG, and maintenance, insurance, tolls &amp; other at $0.377/mi combined — the same model behind Load #890 above, so the defaults land on its exact numbers: net +$1,582, floor $489. In Trumaso these come from your real trucks, fuel cards and settlements.</p>
+        </div>
+        <div class="outputs" aria-live="polite">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <span class="tag">Load evaluator</span>
+            <span class="tier tier-ex" id="ev-tier">Excellent</span>
+          </div>
+          <div class="oline" style="margin-top:14px"><span>Total miles (incl. deadhead)</span><span class="num" id="ev-miles">302</span></div>
+          <div class="oline"><span>Fuel</span><span class="num" id="ev-fuelcost">−$214</span></div>
+          <div class="oline"><span>Driver pay</span><span class="num" id="ev-paycost">−$855</span></div>
+          <div class="oline"><span>Factoring</span><span class="num" id="ev-factcost">−$86</span></div>
+          <div class="oline"><span>Maintenance, insurance, other</span><span class="num" id="ev-othercost">−$114</span></div>
+          <div class="oline total"><span>Net</span><b id="ev-net">+$1,582</b></div>
+          <div class="oline"><span>Break-Even Floor</span><span class="num" id="ev-floor">$489 · $1.62/mi</span></div>
+          <div class="oline" style="border-bottom:0"><span>Rate per total mile</span><span class="num" id="ev-rpm">$9.44/mi</span></div>
+          <p style="font-size:.86rem;color:#9aa0a7;margin-top:14px" id="ev-note">Well above the floor. Book it before someone else does.</p>
+          <p style="font-size:.76rem;color:#767c83;margin-top:8px">The floor solves for the rate where net hits $0 — percentage costs (driver pay, factoring) shrink as the rate drops. Lines rounded to whole dollars; totals use exact values.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- destination outlook / round trip -->
+  <div class="band band-dark">
+    <div class="wrap">
+      <div class="split flip">
+        <div class="txt">
+          <span class="tag">Backhaul planning</span>
+          <h2 class="mt-s">A good rate into a dead market is a bad load</h2>
+          <p style="color:#c3c8cd">Every load in Trumaso carries a <b style="color:#fff">Destination Outlook</b> — Strong, Thin, or Dead End — based on what freight is actually moving out of the city it lands in. A $3.00/mile load into a Dead End is a one-way ticket to two days of sitting or 200 empty miles home.</p>
+          <p style="color:#c3c8cd">So Trumaso also prices the <b style="color:#fff">Round Trip</b>: the load out plus the realistic load back, judged as one decision. And when a truck empties, it gets its <b style="color:#fff">own next-best-load suggestion</b> — picked only from loads that clear its floor, never shared with another truck.</p>
+          <div class="cta-row mt-m">
+            <a class="btn btn-amber" href="#/features">All features</a>
+            <a class="btn btn-ghost" href="#/compare">Compare Trumaso</a>
+          </div>
+        </div>
+        <div class="vis">
+          <div class="vtitle">Round-trip view — Truck 101</div>
+          <svg viewBox="0 0 460 210" width="100%" role="img" aria-label="Lane diagram: Dallas to Houston rated Excellent with a Strong outlook, returning Houston to Dallas, round-trip net $2,243. A second option into El Paso is marked Dead End.">
+            <line x1="70" y1="60" x2="330" y2="60" stroke="#f5a623" stroke-width="3"/>
+            <line x1="330" y1="118" x2="70" y2="118" stroke="#7fc98a" stroke-width="3" stroke-dasharray="7 5"/>
+            <line x1="70" y1="60" x2="330" y2="178" stroke="#5a5e64" stroke-width="2" stroke-dasharray="3 5"/>
+            <circle cx="70" cy="60" r="7" fill="#f5a623"/>
+            <circle cx="330" cy="60" r="7" fill="#f5a623"/>
+            <circle cx="70" cy="118" r="5" fill="#7fc98a"/>
+            <circle cx="330" cy="178" r="6" fill="#b23a2a"/>
+            <text x="70" y="36" fill="#fff" font-family="IBM Plex Mono" font-size="13" font-weight="600" text-anchor="middle">DALLAS</text>
+            <text x="330" y="36" fill="#fff" font-family="IBM Plex Mono" font-size="13" font-weight="600" text-anchor="middle">HOUSTON</text>
+            <text x="200" y="48" fill="#c3c8cd" font-family="IBM Plex Mono" font-size="11.5" text-anchor="middle">#890 · $2,850 · net +$1,582</text>
+            <text x="200" y="140" fill="#c3c8cd" font-family="IBM Plex Mono" font-size="11.5" text-anchor="middle">return #905 · $1,475 · net +$661</text>
+            <text x="330" y="200" fill="#e08a7a" font-family="IBM Plex Mono" font-size="11.5" text-anchor="middle">EL PASO — DEAD END</text>
+            <text x="392" y="52" fill="#7fc98a" font-family="IBM Plex Mono" font-size="11.5" font-weight="600">STRONG</text>
+          </svg>
+          <div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line-dark);padding-top:14px;flex-wrap:wrap">
+            <span style="font-size:.9rem;color:#c3c8cd">Round-trip net, DAL ⇄ HOU</span>
+            <span class="num" style="color:#7fc98a;font-weight:600;font-size:1.05rem">+$2,243</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- the rest of the operation -->
+  <div class="band band-paper">
+    <div class="wrap">
+      <h2>The rest of the operation is in here too</h2>
+      <p class="lede mt-s">Profit ranking gets the headlines, but Trumaso runs the whole office. No second system for dispatch, no spreadsheet for IFTA, no shoebox for receipts.</p>
+      <div class="rows mt-l">
+        <div class="rowitem"><h3>Dispatch board</h3><p>Every truck, driver and load on one board. DAT loads pulled in and costed automatically; each truck sees its own next-best-load suggestion.</p><a class="go" href="#/features">Dispatch →</a></div>
+        <div class="rowitem"><h3>IFTA + weight-distance</h3><p>Jurisdiction miles tracked as you run, plus the weight-distance states — NM, NY, OR, KY, CT — that most small-fleet software forgets until the bill arrives.</p><a class="go" href="#/features">IFTA →</a></div>
+        <div class="rowitem"><h3>P&amp;L that keeps CapEx out</h3><p>Truck purchases, shipping and get-ready repairs sit in a capital block — they never pollute a month's operating profit. No formula depreciation games.</p><a class="go" href="#/features">P&amp;L →</a></div>
+        <div class="rowitem"><h3>Broker checks before you book</h3><p>Your broker database carries factoring-approval flags (OTR Solutions) — approved, or "unverified, check before booking" — plus never-book warnings.</p><a class="go" href="#/features">Factoring →</a></div>
+        <div class="rowitem"><h3>Receipts, scanned and filed</h3><p>Fuel, tolls and repair receipts photographed in the cab and scanned into expense records. Compliance checklists per truck, so nothing lapses quietly.</p><a class="go" href="#/features">Expenses →</a></div>
+        <div class="rowitem"><h3>Your accounts, your data</h3><p>Each company connects its own ELD, factoring, bank, QuickBooks and load boards. Your data is yours alone — companies are fully isolated from each other.</p><a class="go" href="#/integrations">Integrations →</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- origin strip -->
+  <div class="band band-paper2 band-sm">
+    <div class="wrap">
+      <div class="split" style="gap:40px">
+        <div class="txt">
+          <h3 style="font-size:1.35rem">Built inside a working trucking company, not a design studio</h3>
+          <p class="mt-s" style="color:var(--ink-soft)">Trumaso runs a real fleet's operation every day — four trucks out of Frisco, Texas — before it was ever offered to anyone else. Every feature on this page exists because a dispatcher, a driver or an owner needed it on a Tuesday. <a href="#/about">Our story →</a></p>
+        </div>
+        <div class="cta-row" style="justify-content:flex-end;align-self:center">
+          <a class="btn btn-dark" href="#/pricing">See pricing</a>
+          <a class="btn btn-line" href="#/demo">Book a demo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FEATURES ============================= -->
+<section class="page" id="page-features">
+  <div class="band-dark band-sm">
+    <div class="wrap">
+      <span class="tag">Features</span>
+      <h1 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-top:14px">Software that answers one question first:<br/>did this load make money?</h1>
+      <p class="lede" style="color:#c3c8cd;margin-top:16px;max-width:68ch">Everything else a TMS does — dispatch, invoicing, IFTA — Trumaso does too. But it starts where the money is decided: the moment a load is offered.</p>
+    </div>
+  </div>
+
+  <div class="band band-paper">
+    <div class="wrap">
+      <div class="split">
+        <div class="txt">
+          <h2>The cost model, in plain English</h2>
+          <p>When a load lands on your board — pulled from DAT or entered from a rate con — Trumaso costs it with the same model every time. No gut feel, no "$2 a mile is fine" rule of thumb that was true in 2019.</p>
+          <p>The result is a tier — <b>Excellent, Good, Average, Loss, or Call for rate</b> — and the board sorts biggest profit first inside each tier. A dispatcher scanning fifty loads sees the five worth taking at the top.</p>
+          <ul class="ticks">
+            <li><b>Fuel on total miles</b> — loaded plus deadhead, at your price and your truck's MPG</li>
+            <li><b>Driver pay on the driver's own basis</b> — % of gross or per-mile × total miles</li>
+            <li><b>Factoring at your rate</b>, maintenance and insurance allocated per load</li>
+          </ul>
+        </div>
+        <div class="scroll-x">
+          <table class="sheet" aria-label="Trumaso load cost model">
+            <thead><tr><th>Cost line</th><th>How it's figured</th></tr></thead>
+            <tbody>
+              <tr><td><b>Fuel</b></td><td>Total miles (incl. deadhead) ÷ truck MPG × your fuel price</td></tr>
+              <tr><td><b>Driver pay</b></td><td>% of gross, or per-mile × total miles — per driver</td></tr>
+              <tr><td><b>Factoring</b></td><td>Your factor's rate on the gross (e.g. 3% OTR)</td></tr>
+              <tr><td><b>Maintenance</b></td><td>Your per-mile reserve, set per truck</td></tr>
+              <tr><td><b>Insurance</b></td><td>Policy cost allocated across running miles</td></tr>
+              <tr><td><b>Tolls &amp; other</b></td><td>Route tolls and load-specific costs</td></tr>
+              <tr><td><b>= Net + tier</b></td><td>Gross minus all of it. Ranked against your other loads</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band band-sheet">
+    <div class="wrap">
+      <div class="split flip">
+        <div class="txt">
+          <h2>Break-Even Floor: the number you negotiate with</h2>
+          <p>Every load carries its floor — the exact gross below which the load loses money. It's on the load card, in the evaluator, and next to the broker's name when he's "doing you a favor" at $150 under it.</p>
+          <p>Brokers negotiate for a living. The floor is how you negotiate back: not with hope, with arithmetic. Counter at floor + your margin and let him do the math for once.</p>
+          <ul class="ticks">
+            <li><b>Floor in dollars and $/mile</b>, on total miles including deadhead</li>
+            <li><b>"Call for rate" loads show the floor too</b> — so you know what to ask for</li>
+            <li><b>Loads under the floor turn Loss-red</b> before anyone books them</li>
+          </ul>
+        </div>
+        <div class="vis">
+          <div class="vtitle">Negotiation — Load #892, Dallas → Memphis</div>
+          <svg viewBox="0 0 460 150" width="100%" role="img" aria-label="Rate scale showing the break-even floor at $778, a broker offer of $700 below it marked Loss, an offer of $915 marked Average, and a target of $1,150.">
+            <line x1="20" y1="86" x2="440" y2="86" stroke="#191b1d" stroke-width="2"/>
+            <line x1="166" y1="66" x2="166" y2="106" stroke="#b23a2a" stroke-width="3"/>
+            <circle cx="125" cy="86" r="6" fill="#b23a2a"/>
+            <circle cx="238" cy="86" r="6" fill="#b97e0c"/>
+            <circle cx="361" cy="86" r="6" fill="#1e7b34"/>
+            <text x="166" y="52" fill="#b23a2a" font-family="IBM Plex Mono" font-size="12" font-weight="600" text-anchor="middle">FLOOR $778</text>
+            <text x="125" y="122" fill="#3c4043" font-family="IBM Plex Mono" font-size="11.5" text-anchor="middle">$700 — LOSS</text>
+            <text x="238" y="122" fill="#3c4043" font-family="IBM Plex Mono" font-size="11.5" text-anchor="middle">$915 — AVG</text>
+            <text x="361" y="70" fill="#1e7b34" font-family="IBM Plex Mono" font-size="11.5" font-weight="600" text-anchor="middle">$1,150 TARGET</text>
+            <text x="20" y="30" fill="#6a6f75" font-family="IBM Plex Mono" font-size="11">481 total miles · floor $1.62/mi</text>
+          </svg>
+          <p class="small">The broker's first offer sits under the floor. In Trumaso you'd see that in red before the phone call ends.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band band-paper">
+    <div class="wrap">
+      <h2>Everything else, in one place</h2>
+      <p class="lede mt-s">The full working list — what the office, the drivers and the books actually use day to day.</p>
+      <div class="scroll-x mt-m">
+        <table class="sheet" aria-label="Full feature list">
+          <thead><tr><th style="width:26%">Area</th><th>What's in it</th></tr></thead>
+          <tbody>
+            <tr><th>Loads</th><td>Profit-tiered board (Excellent → Loss → Call for rate), Load Evaluator, Break-Even Floor, Destination Outlook, Round-Trip Profit, per-truck next-best-load suggestions, DAT load pulls</td></tr>
+            <tr><th>Dispatch</th><td>Dispatch board across trucks and drivers, live truck locations from Geotab ELD sync, team chat with voice messages</td></tr>
+            <tr><th>Drivers</th><td>Driver view shows the load, the gross, and <b>their own pay</b> — never your profit. Delivery confirmation and receipt photos from the cab</td></tr>
+            <tr><th>Brokers</th><td>Broker database with rate history, factoring-approval flags (approved / unverified — check before booking), never-book flags, facility notes</td></tr>
+            <tr><th>Money out</th><td>Expenses, fuel, tolls and repairs with receipt scanning; per-load expenses; fuel-card discounts tracked</td></tr>
+            <tr><th>Money in</th><td>Invoicing, factoring submission, payment tracking</td></tr>
+            <tr><th>P&amp;L</th><td>Profit &amp; loss per company and per truck, with purchases, shipping and get-ready repairs held in a separate <b>Capital (CapEx)</b> block — never in operating costs, no formula depreciation</td></tr>
+            <tr><th>Compliance</th><td>IFTA jurisdiction miles plus weight-distance states (NM, NY, OR, KY, CT); per-truck compliance checklists with expiry tracking</td></tr>
+            <tr><th>Company</th><td>Per-company settings, users and roles, your own mailbox sending from your own domain, full data isolation between companies</td></tr>
+            <tr><th>Switching</th><td>CSV import wizard with ready mappings for Truckbase, ezLoads, TruckLogics, Tailwind and McLeod exports</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-strip mt-m">Don't see a feature your operation depends on? Ask us at <a href="mailto:sales@trumaso.com">sales@trumaso.com</a> — if it's real, we'll tell you straight whether it's in, coming, or not planned. We'd rather lose a sale than fake a roadmap.</div>
+      <div class="cta-row mt-m">
+        <a class="btn btn-amber" href="#/demo" style="background:var(--amber);color:var(--ink);border-color:var(--amber-deep)">Start the 15-day trial</a>
+        <a class="btn btn-line" href="#/pricing">See pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PRICING ============================= -->
+<section class="page" id="page-pricing">
+  <div class="band-dark band-sm">
+    <div class="wrap">
+      <span class="tag">Pricing</span>
+      <h1 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-top:14px">Priced by the truck. Printed on the page.</h1>
+      <p class="lede" style="color:#c3c8cd;margin-top:16px;max-width:68ch">Most TMS vendors make you sit through a demo to learn what they cost. We think that's backwards. Here's the whole model: a real free tier, a real trial, and paid plans that scale with your truck count — your bill changes when you buy a truck, not when freight gets good.</p>
+    </div>
+  </div>
+
+  <div class="band band-paper">
+    <div class="wrap">
+      <div class="price-grid">
+        <div class="pcol">
+          <span class="pname">Starter — free</span>
+          <div class="price">$0</div>
+          <div class="per">1–2 trucks · no time limit · no card</div>
+          <ul>
+            <li>Loads &amp; dispatch board</li>
+            <li>Expenses, fuel &amp; tolls</li>
+            <li>Invoicing</li>
+            <li>Driver view (gross + own pay)</li>
+            <li>Broker database</li>
+          </ul>
+          <a class="btn btn-line" href="#/demo" style="width:100%">Start free</a>
+        </div>
+        <div class="pcol hot">
+          <span class="pname">Trial — everything on</span>
+          <div class="price">15 days</div>
+          <div class="per">Any fleet size up to 50 trucks · full features</div>
+          <ul>
+            <li>Profit-tiered load ranking</li>
+            <li>Break-Even Floor &amp; Load Evaluator</li>
+            <li>Destination Outlook &amp; Round-Trip Profit</li>
+            <li>All integrations connected</li>
+            <li>IFTA + weight-distance, P&amp;L with CapEx</li>
+          </ul>
+          <a class="btn btn-amber" href="#/demo" style="width:100%">Start the trial</a>
+        </div>
+        <div class="pcol">
+          <span class="pname">Paid — by truck count</span>
+          <div class="price" style="font-size:1.35rem;padding-top:.55rem">Per-truck / month</div>
+          <div class="per">Brackets: 3–10 · 11–25 · 26–50 trucks</div>
+          <ul>
+            <li>Everything in the trial, kept on</li>
+            <li>Unlimited users — dispatch, office, owners</li>
+            <li>Per-company integrations &amp; mailbox</li>
+            <li>Migration import included</li>
+            <li>Rate card published here at launch</li>
+          </ul>
+          <a class="btn btn-dark" href="#/demo" style="width:100%">Get your bracket price</a>
+        </div>
+      </div>
+
+      <div class="note-strip mt-m"><b>About the paid rate card:</b> we're not doing the "book a demo to see a number" dance. The full per-truck bracket table posts on this page at public launch. Until then, start a trial and your exact price for your truck count is confirmed in writing before you pay anything — no surprises, no per-load creep, no per-user fees. Questions: <a href="mailto:sales@trumaso.com">sales@trumaso.com</a>.</div>
+
+      <h2 class="mt-l">Why per-truck, not per-load</h2>
+      <div class="split mt-m" style="align-items:start">
+        <div class="txt">
+          <p style="color:var(--ink-soft)">Per-load pricing sounds cheap until you run the math on a good month: the better your dispatchers do, the bigger the bill. That's a tax on doing your job well. Per-truck pricing is dumber and fairer — you know the number on the first of the month, and it only moves when your fleet does.</p>
+          <p style="color:var(--ink-soft);margin-top:12px">It's also the honest comparison to ask any vendor: <b style="color:var(--ink)">what does month three cost, at my real load count?</b> We put our answer on this page. Ask the others for theirs in writing.</p>
+        </div>
+        <div class="scroll-x">
+          <table class="sheet" aria-label="How Trumaso pricing compares with common models">
+            <thead><tr><th>Model</th><th>Who uses it</th><th>The catch</th></tr></thead>
+            <tbody>
+              <tr><td><b>Per truck</b> (Trumaso)</td><td>Us, TruckLogics</td><td>None we've found — it scales with your fleet, not your hustle</td></tr>
+              <tr><td>Per load</td><td>Alvys (from $3.95/load, quoted)</td><td>Your best month is your most expensive month</td></tr>
+              <tr><td>Quote-only</td><td>Truckbase ($290/mo minimum, billed annually), enterprise TMS</td><td>You can't budget what you can't see</td></tr>
+              <tr><td>Per user</td><td>ezLoads ($99/mo for 3 users)</td><td>Adding a dispatcher raises the bill</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2 class="mt-l">Pricing questions, answered straight</h2>
+      <div class="mt-m">
+        <details class="faq"><summary>Is the free tier actually usable, or a demo in disguise?</summary><div class="a">Usable. Up to 2 trucks you get the working core — loads, dispatch, expenses, invoicing, driver view — with no expiry date. What the free tier holds back is the intelligence layer (profit ranking, Break-Even Floor, Destination Outlook) and integrations. A 2-truck owner-operator can run on it; a growing fleet will want the rest, which is the point.</div></details>
+        <details class="faq"><summary>What happens when my trial ends?</summary><div class="a">Your data stays put. Fleets of 1–2 trucks drop to the free tier; larger fleets pick a paid bracket by truck count. Nothing is deleted for not paying, and nobody calls you at 9pm to "check in."</div></details>
+        <details class="faq"><summary>Do you charge per user or per dispatcher?</summary><div class="a">No. Owners, dispatchers, office staff and drivers are all included. Per-user pricing punishes you for hiring; we'd rather you hire.</div></details>
+        <details class="faq"><summary>Are integrations extra?</summary><div class="a">No. DAT, Geotab, factoring, QuickBooks, bank connections — they're part of the product, connected with your own accounts. Some partners charge their own fees (your ELD subscription is yours), but Trumaso doesn't mark them up.</div></details>
+        <details class="faq"><summary>Can I get my data out if I leave?</summary><div class="a">Yes — export your loads, brokers, trucks and history to CSV any time. It's your data; holding it hostage is how vendors with a weak product keep customers.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= INTEGRATIONS ============================= -->
+<section class="page" id="page-integrations">
+  <div class="band-dark band-sm">
+    <div class="wrap">
+      <span class="tag">Integrations</span>
+      <h1 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-top:14px">Your accounts. Your connections. Nobody else's.</h1>
+      <p class="lede" style="color:#c3c8cd;margin-top:16px;max-width:68ch">Every company on Trumaso connects its <b style="color:#fff">own</b> ELD, factoring, bank, accounting and load-board accounts. Your DAT login pulls your loads. Your factor sees your invoices. Your mail sends from your domain. Nothing is shared, pooled or resold — companies are isolated from each other by design.</p>
+    </div>
+  </div>
+
+  <div class="band band-paper">
+    <div class="wrap">
+      <svg viewBox="0 0 900 120" width="100%" style="max-width:900px" role="img" aria-label="Diagram: DAT, Geotab, OTR Solutions, QuickBooks, your bank and your mailbox all connect into Trumaso in the center.">
+        <g font-family="IBM Plex Mono" font-size="12.5" font-weight="600">
+          <rect x="330" y="34" width="240" height="52" fill="#1d1f22" rx="3"/>
+          <text x="450" y="66" fill="#f5a623" text-anchor="middle" font-size="16">TRUMASO</text>
+          <g fill="#fbfaf6" stroke="#d8d2c4">
+            <rect x="6" y="8" width="128" height="34" rx="3"/><rect x="6" y="78" width="128" height="34" rx="3"/>
+            <rect x="766" y="8" width="128" height="34" rx="3"/><rect x="766" y="78" width="128" height="34" rx="3"/>
+            <rect x="386" y="96" width="128" height="34" rx="3" transform="translate(0,-8)"/>
+          </g>
+          <g fill="#191b1d" text-anchor="middle">
+            <text x="70" y="29">DAT</text><text x="70" y="99">GEOTAB ELD</text>
+            <text x="830" y="29">OTR FACTORING</text><text x="830" y="99">QUICKBOOKS</text>
+            <text x="450" y="115">YOUR BANK · YOUR MAILBOX</text>
+          </g>
+          <g stroke="#c77f0a" stroke-width="1.6">
+            <line x1="134" y1="25" x2="330" y2="52"/><line x1="134" y1="95" x2="330" y2="68"/>
+            <line x1="766" y1="25" x2="570" y2="52"/><line x1="766" y1="95" x2="570" y2="68"/>
+            <line x1="450" y1="102" x2="450" y2="86"/>
+          </g>
+        </g>
+      </svg>
+
+      <div class="rows mt-l">
+        <div class="rowitem"><h3>DAT — load boards</h3><p>Pull DAT loads straight onto your board, where they're costed and tiered like everything else. Post your trucks back. Your DAT account, your credentials.</p><span class="tag on-paper">Live</span></div>
+        <div class="rowitem"><h3>Geotab — ELD &amp; telematics</h3><p>Live truck locations on the dispatch board, mileage feeding IFTA, and ELD sync from your own MyGeotab database. Other ELDs (Motive, Samsara and more) connect per company as well.</p><span class="tag on-paper">Live</span></div>
+        <div class="rowitem"><h3>OTR Solutions — factoring</h3><p>Broker approval flags checked against your factor before you book, invoices submitted for factoring, payment status tracked. Other factors connect the same way.</p><span class="tag on-paper">Live</span></div>
+        <div class="rowitem"><h3>QuickBooks — accounting</h3><p>Invoices and contacts sync to your QuickBooks, so the books match the board without double entry at month-end.</p><span class="tag on-paper">Connect yours</span></div>
+        <div class="rowitem"><h3>Bank &amp; fuel cards</h3><p>Bank connections (via Plaid) and fuel-card imports keep expenses, fuel discounts and settlements reconciled against what actually hit the account.</p><span class="tag on-paper">Connect yours</span></div>
+        <div class="rowitem"><h3>Your own mailbox</h3><p>Rate confirmations, invoices and alerts send from <b>your</b> company domain — never a shared platform address your brokers don't recognize.</p><span class="tag on-paper">Connect yours</span></div>
+        <div class="rowitem"><h3>More load boards</h3><p>Truckstop, 123Loadboard, C.H. Robinson, Uber Freight and Amazon Relay connect per company, API-first, as your accounts allow.</p><span class="tag on-paper">Connect yours</span></div>
+      </div>
+
+      <div class="note-strip mt-l">Integration rule we hold ourselves to: <b>we never ask you to hand us a password to "share."</b> You connect your own accounts inside your own company, and you can disconnect them the same way. If a partner doesn't offer a proper connection, we'll tell you that instead of faking one.</div>
+      <div class="cta-row mt-m">
+        <a class="btn btn-dark" href="#/demo">Start the trial and connect yours</a>
+        <a class="btn btn-line" href="#/features">Back to features</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= COMPARE HUB ============================= -->
+<section class="page" id="page-compare">
+  <div class="band-dark band-sm">
+    <div class="wrap">
+      <span class="tag">Compare</span>
+      <h1 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-top:14px">Honest comparisons, written by us</h1>
+      <p class="lede" style="color:#c3c8cd;margin-top:16px;max-width:68ch">Most "alternatives" pages are written by whoever ranks first on Google. These are written by the people who'd have to win your business — with the competitors' real published numbers, including the places they're ahead of us. If another system fits you better, we'd rather you find out here.</p>
+      <div class="subnav">
+        <a href="#/compare" class="on">All comparisons</a>
+        <a href="#/compare-truckbase">vs Truckbase</a>
+        <a href="#/compare-trucklogics">vs TruckLogics</a>
+        <a href="#/compare-ezloads">vs ezLoads</a>
+      </div>
+    </div>
+  </div>
+  <div class="band band-paper">
+    <div class="wrap">
+      <div class="scroll-x">
+        <table class="sheet" aria-label="Trumaso compared with Truckbase, TruckLogics and ezLoads at a glance">
+          <thead><tr><th></th><th>Trumaso</th><th>Truckbase</th><th>TruckLogics</th><th>ezLoads</th></tr></thead>
+          <tbody>
+            <tr><th>Built for</th><td>Carriers, 1–50 trucks</td><td>Carriers, ~5–50 trucks</td><td>Owner-operators &amp; small fleets</td><td>Carriers, brokers, dispatchers</td></tr>
+            <tr><th>Price published?</th><td class="yes">Model + free tier on the page; full rate card at launch</td><td class="mid">$290/mo minimum only</td><td class="yes">Yes — full brackets</td><td class="mid">Via directories</td></tr>
+            <tr><th>Free tier</th><td class="yes">Yes — up to 2 trucks</td><td class="no">No</td><td class="no">No</td><td class="mid">Free version listed</td></tr>
+            <tr><th>Free trial</th><td><b>15 days, full features</b></td><td class="no">None — demo-led</td><td>7 days</td><td>15 days</td></tr>
+            <tr><th>Loads ranked by profit</th><td class="yes">Yes — the whole board</td><td class="no">No</td><td class="no">No (profit estimator only)</td></tr>
+            <tr><th>Break-even rate per load</th><td class="yes">Yes — Break-Even Floor</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+            <tr><th>Destination / backhaul view</th><td class="yes">Destination Outlook + Round-Trip Profit</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small mt-s">Competitor facts from their public sites and listings, November 2026. Prices change — check their pages, and ours, before you decide. Spotted an error? <a href="mailto:sales@trumaso.com">sales@trumaso.com</a> and we'll fix it.</p>
+
+      <div class="rows mt-l">
+        <div class="rowitem"><h3>Trumaso vs Truckbase</h3><p>Truckbase is a solid, dispatch-first TMS with a $290/month minimum and no trial — you buy it off a demo. Trumaso's answer: try everything for 15 days, free under 3 trucks, and a board that ranks loads by profit instead of just listing them.</p><a class="go" href="#/compare-truckbase">Full comparison →</a></div>
+        <div class="rowitem"><h3>Trumaso vs TruckLogics</h3><p>TruckLogics publishes the clearest rate card in the business — $39.95/mo for 1–2 trucks — and its IFTA heritage is real. Where we differ: their trial is 7 days, there's no free tier, and loads aren't ranked by profit.</p><a class="go" href="#/compare-trucklogics">Full comparison →</a></div>
+        <div class="rowitem"><h3>Trumaso vs ezLoads</h3><p>ezLoads is a modern TMS at $99/mo with deep factoring integrations and a 15-day trial. Our edge: factoring <i>approval checks before you book</i>, per-truck pricing with unlimited users, and the profit-first board.</p><a class="go" href="#/compare-ezloads">Full comparison →</a></div>
+        <div class="rowitem"><h3>Trumaso vs a spreadsheet</h3><p>The real incumbent. A spreadsheet is free and flexible — and it can't cost a load with your real fuel, driver pay and factoring while the broker is still on the phone. When the notebook starts costing you loads, that's the switch point.</p><a class="go" href="#/switch">How switching works →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= VS TRUCKBASE ============================= -->
+<section class="page" id="page-compare-truckbase">
+  <div class="band-dark band-sm">
+    <div class="wrap">
+      <div class="vs-banner">
+        <div class="vs-side"><span class="vs-mark" style="background:var(--amber);color:var(--ink)">T</span><div><b style="color:#fff;font-size:1.15rem">Trumaso</b><br/><span class="small">Per-truck · trial-first</span></div></div>
+        <span class="vs-x">VS</span>
+        <div class="vs-side"><span class="vs-mark" style="background:#3a3d42;color:#e8eaec">Tb</span><div><b style="color:#fff;font-size:1.15rem">Truckbase</b><br/><span class="small">Per their published minimum · demo-led</span></div></div>
+      </div>
+      <div class="subnav">
+        <a href="#/compare">All comparisons</a>
+        <a href="#/compare-truckbase" class="on">vs Truckbase</a>
+        <a href="#/compare-trucklogics">vs TruckLogics</a>
+        <a href="#/compare-ezloads">vs ezLoads</a>
+      </div>
+    </div>
+  </div>
+  <div class="band band-paper">
+    <div class="wrap">
+      <h2>The short version</h2>
+      <p class="lede mt-s">Truckbase is a well-reviewed, dispatch-centric TMS for carriers in roughly the 5–50 truck range. It's a good product with one structural problem for a small carrier: <b>you can't try it, and you can't see what it costs</b> — a $290/month minimum, billed annually, learned in full on a sales demo. Trumaso is built the other way around.</p>
+      <div class="scroll-x mt-m">
+        <table class="sheet" aria-label="Trumaso versus Truckbase">
+          <thead><tr><th></th><th>Trumaso</th><th>Truckbase</th></tr></thead>
+          <tbody>
+            <tr><th>Pricing</th><td>Free ≤2 trucks; paid per-truck brackets (rate card at launch); exact price in writing before you pay</td><td>$290/mo minimum, billed annually; full price via demo/quote</td></tr>
+            <tr><th>Try before you buy</th><td class="yes">15-day free trial, full features</td><td class="no">No trial — book a demo</td></tr>
+            <tr><th>Load ranking</th><td class="yes">Every load costed &amp; ranked Excellent → Loss</td><td>Loads managed &amp; dispatched; no profit tiering</td></tr>
+            <tr><th>Break-even per load</th><td class="yes">Break-Even Floor on every load</td><td class="no">Not offered</td></tr>
+            <tr><th>Backhaul intelligence</th><td class="yes">Destination Outlook + Round-Trip Profit</td><td class="no">Not offered</td></tr>
+            <tr><th>Load creation</th><td>DAT pulls + rate-con entry, costed on arrival</td><td class="yes">Strong — AI rate-con/PDF importer</td></tr>
+            <tr><th>Driver contact</th><td>Driver app view (gross + own pay)</td><td class="yes">Text-based dispatch, no app required</td></tr>
+            <tr><th>IFTA</th><td class="yes">Yes, incl. weight-distance states</td><td class="yes">Yes</td></tr>
+            <tr><th>QuickBooks</th><td class="yes">Yes — your own account</td><td class="yes">Yes — QuickBooks Online sync</td></tr>
+            <tr><th>Factoring safety</th><td class="yes">Broker approval flags before booking</td><td>Not a headline feature</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="verdict mt-m"><b class="t">Where Truckbase might fit you better</b>If your operation runs fine on text-message dispatch with no driver app at all, and you'd rather pay for white-glove onboarding than click around a trial, Truckbase's model is built for that. Their review scores (4.8★ on Capterra) are earned. Where we win: you can verify everything we claim in a 15-day trial before a dollar changes hands — and your board tells you which loads make money, not just where they are.</div>
+      <div class="cta-row mt-m">
+        <a class="btn btn-dark" href="#/demo">Try Trumaso for 15 days</a>
+        <a class="btn btn-line" href="#/switch">Switching from Truckbase →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= VS TRUCKLOGICS ============================= -->
+<section class="page" id="page-compare-trucklogics">
+  <div class="band-dark band-sm">
+    <div class="wrap">
+      <div class="vs-banner">
+        <div class="vs-side"><span class="vs-mark" style="background:var(--amber);color:var(--ink)">T</span><div><b style="color:#fff;font-size:1.15rem">Trumaso</b><br/><span class="small">Free ≤2 trucks · 15-day trial</span></div></div>
+        <span class="vs-x">VS</span>
+        <div class="vs-side"><span class="vs-mark" style="background:#3a3d42;color:#e8eaec">TL</span><div><b style="color:#fff;font-size:1.15rem">TruckLogics</b><br/><span class="small">From $39.95/mo · 7-day trial</span></div></div>
+      </div>
+      <div class="subnav">
+        <a href="#/compare">All comparisons</a>
+        <a href="#/compare-truckbase">vs Truckbase</a>
+        <a href="#/compare-trucklogics" class="on">vs TruckLogics</a>
+        <a href="#/compare-ezloads">vs ezLoads</a>
+      </div>
+    </div>
+  </div>
+  <div class="band band-paper">
+    <div class="wrap">
+      <h2>The short version</h2>
+      <p class="lede mt-s">Credit where it's due: TruckLogics publishes the clearest rate card in small-fleet software — $39.95/mo for 1–2 trucks, stepping up by fleet size — and it comes from the ExpressTruckTax family, so its IFTA work is seasoned. We compete on three things: <b>a free tier instead of a 7-day clock, a longer full-feature trial, and a load board ranked by profit</b>.</p>
+      <div class="scroll-x mt-m">
+        <table class="sheet" aria-label="Trumaso versus TruckLogics">
+          <thead><tr><th></th><th>Trumaso</th><th>TruckLogics</th></tr></thead>
+          <tbody>
+            <tr><th>Published pricing</th><td>Free tier + per-truck model; full rate card at launch</td><td class="yes">$39.95/mo (1–2 trucks) → $249.95 (15–24); 25+ is a quote</td></tr>
+            <tr><th>Free tier</th><td class="yes">Yes — 1–2 trucks, core features, no expiry</td><td class="no">No free plan</td></tr>
+            <tr><th>Trial</th><td class="yes">15 days, full features</td><td>7 days</td></tr>
+            <tr><th>Load ranking</th><td class="yes">Whole board ranked by profit tier</td><td>Profit estimator per load; board not profit-ranked</td></tr>
+            <tr><th>Break-even per load</th><td class="yes">Break-Even Floor</td><td class="no">Not offered</td></tr>
+            <tr><th>Backhaul intelligence</th><td class="yes">Destination Outlook + Round-Trip Profit</td><td class="no">Not offered</td></tr>
+            <tr><th>IFTA</th><td class="yes">Yes, incl. weight-distance states</td><td class="yes">Yes — deep heritage, prior-year reports</td></tr>
+            <tr><th>Factoring safety</th><td class="yes">Broker approval flags before booking</td><td>Not a headline feature</td></tr>
+            <tr><th>Above 24 trucks</th><td class="yes">Same product to 50 trucks</td><td>Enterprise tier — quote/demo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="verdict mt-m"><b class="t">Where TruckLogics might fit you better</b>If all you need is solid dispatch + IFTA at the lowest published price and you're a 1–2 truck operation happy to pay $39.95/mo for it, TruckLogics is a fair buy — and their standalone IFTA reports are genuinely handy at tax time. Where we win: at 2 trucks Trumaso's core is free, the trial is twice as long with the profit tools switched on, and the board answers "which load?" instead of just "what loads?"</div>
+      <div class="cta-row mt-m">
+        <a class="btn btn-dark" href="#/demo">Start free — up to 2 trucks</a>
+        <a class="btn btn-line" href="#/switch">Switching from TruckLogics →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= VS EZLOADS ============================= -->
+<section class="page" id="page-compare-ezloads">
+  <div class="band-dark band-sm">
+    <div class="wrap">
+      <div class="vs-banner">
+        <div class="vs-side"><span class="vs-mark" style="background:var(--amber);color:var(--ink)">T</span><div><b style="color:#fff;font-size:1.15rem">Trumaso</b><br/><span class="small">Per-truck · unlimited users</span></div></div>
+        <span class="vs-x">VS</span>
+        <div class="vs-side"><span class="vs-mark" style="background:#3a3d42;color:#e8eaec">ez</span><div><b style="color:#fff;font-size:1.15rem">ezLoads</b><br/><span class="small">$99/mo for 3 users · 15-day trial</span></div></div>
+      </div>
+      <div class="subnav">
+        <a href="#/compare">All comparisons</a>
+        <a href="#/compare-truckbase">vs Truckbase</a>
+        <a href="#/compare-trucklogics">vs TruckLogics</a>
+        <a href="#/compare-ezloads" class="on">vs ezLoads</a>
+      </div>
+    </div>
+  </div>
+  <div class="band band-paper">
+    <div class="wrap">
+      <h2>The short version</h2>
+      <p class="lede mt-s">ezLoads is the closest thing to a modern peer: clean product, AI rate-con parsing, a 15-day trial, and factoring integrations with 65+ factors — a real strength. The differences that matter: they price <b>per user</b>, and their factoring story starts <i>after</i> you've booked the load. Ours starts before.</p>
+      <div class="scroll-x mt-m">
+        <table class="sheet" aria-label="Trumaso versus ezLoads">
+          <thead><tr><th></th><th>Trumaso</th><th>ezLoads</th></tr></thead>
+          <tbody>
+            <tr><th>Pricing model</th><td class="yes">Per truck — unlimited users included</td><td>Per user: $99/mo (3 users), $139, $199 unlimited (directory-listed)</td></tr>
+            <tr><th>Free tier</th><td class="yes">Yes — up to 2 trucks</td><td class="mid">Free version listed</td></tr>
+            <tr><th>Trial</th><td>15 days, full features</td><td>15 days</td></tr>
+            <tr><th>Load ranking</th><td class="yes">Whole board ranked by profit tier</td><td class="no">No profit tiering</td></tr>
+            <tr><th>Break-even per load</th><td class="yes">Break-Even Floor</td><td class="no">Not offered</td></tr>
+            <tr><th>Backhaul intelligence</th><td class="yes">Destination Outlook + Round-Trip Profit</td><td class="no">Not offered</td></tr>
+            <tr><th>Factoring</th><td class="yes">Approval flags <b>before</b> booking + submission</td><td class="yes">65+ factor integrations for submission</td></tr>
+            <tr><th>Load entry</th><td>DAT pulls + rate-con entry</td><td class="yes">AI rate-con parser</td></tr>
+            <tr><th>P&amp;L honesty</th><td class="yes">CapEx held out of operating profit</td><td>Standard financial reports</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="verdict mt-m"><b class="t">Where ezLoads might fit you better</b>If your factoring workflow is the center of your office and you want the widest bench of factor integrations for submitting paperwork, ezLoads has a head start there — they've built their name on it. Where we win: your second dispatcher doesn't raise your bill, a broker your factor won't approve gets flagged <i>before</i> the truck rolls, and every load is ranked by what it actually pays you.</div>
+      <div class="cta-row mt-m">
+        <a class="btn btn-dark" href="#/demo">Try Trumaso for 15 days</a>
+        <a class="btn btn-line" href="#/switch">Switching from ezLoads →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= SWITCH ============================= -->
+<section class="page" id="page-switch">
+  <div class="band-dark band-sm">
+    <div class="wrap">
+      <span class="tag">Switch to Trumaso</span>
+      <h1 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-top:14px">Your history comes with you</h1>
+      <p class="lede" style="color:#c3c8cd;margin-top:16px;max-width:68ch">The thing that keeps carriers on software they've outgrown isn't love — it's the years of trucks, drivers, brokers and load history locked inside it. Trumaso's import wizard was built for exactly that fear. Export from what you run today, map it once, and your operation lands intact.</p>
+    </div>
+  </div>
+  <div class="band band-paper">
+    <div class="wrap">
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h3>Export from your current system</h3><p>Every TMS on the market exports CSV — trucks, trailers, drivers, brokers, load history. If yours hides the export button, that's information about the vendor, and we'll help you find it anyway.</p></div>
+        <div class="step"><span class="n">02</span><h3>Run the import wizard</h3><p>Ready-made column mappings for <b>Truckbase, ezLoads, TruckLogics, Tailwind and McLeod</b> exports mean most fleets map in minutes, not a weekend. Anything unmapped, you match by hand — once.</p></div>
+        <div class="step"><span class="n">03</span><h3>Check the preview before anything saves</h3><p>The wizard shows you exactly what will land — counts, sample rows, anything it couldn't read — before a single record is written. Bad rows are flagged, not silently dropped.</p></div>
+        <div class="step"><span class="n">04</span><h3>Run both for a week, then cut over</h3><p>Your 15-day trial is long enough to dispatch real loads in Trumaso while the old system winds down. Most small fleets cut over inside the trial. Your old data exports back out any time — leaving should be as easy as joining.</p></div>
+      </div>
+
+      <h2 class="mt-l">What imports, from where</h2>
+      <div class="scroll-x mt-m">
+        <table class="sheet" aria-label="Migration sources and what imports">
+          <thead><tr><th>Coming from</th><th>Trucks &amp; trailers</th><th>Drivers</th><th>Brokers</th><th>Load history</th></tr></thead>
+          <tbody>
+            <tr><th>Truckbase</th><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+            <tr><th>ezLoads</th><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+            <tr><th>TruckLogics</th><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+            <tr><th>Tailwind</th><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+            <tr><th>McLeod</th><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+            <tr><th>Spreadsheets</th><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small mt-s">Coming from something not on the list? Send us a sample export at <a href="mailto:sales@trumaso.com">sales@trumaso.com</a> — if it's a CSV, we can almost certainly map it, and we'll tell you before you commit to anything.</p>
+      <div class="cta-row mt-m">
+        <a class="btn btn-dark" href="#/demo">Start the trial, bring your data</a>
+        <a class="btn btn-line" href="#/compare">Compare first</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= DEMO / TRIAL ============================= -->
+<section class="page" id="page-demo">
+  <div class="band-dark band-sm">
+    <div class="wrap">
+      <span class="tag">Trial &amp; demo</span>
+      <h1 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-top:14px">Fifteen days. Everything on. Your real loads.</h1>
+      <p class="lede" style="color:#c3c8cd;margin-top:16px;max-width:68ch">No feature-locked sandbox, no sample company you're not allowed to touch. Start the trial, import your trucks and brokers, and dispatch your actual freight in Trumaso for fifteen days. If the profit board doesn't change how you book loads, don't pay us — it's that simple.</p>
+      <div class="cta-row mt-m">
+        <a class="btn btn-amber" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0AWhat%20I%20run%20today%20(TMS%20or%20spreadsheets)%3A%0A">Start my trial — email us</a>
+        <a class="btn btn-ghost" href="mailto:sales@trumaso.com?subject=Trumaso%20demo%20—%2030%20minutes&body=I%27d%20like%20a%20walkthrough.%20Company%3A%0ATrucks%3A%0AGood%20times%20(Central)%3A%0A">Book a 30-min demo instead</a>
+      </div>
+      <p class="small mt-s" style="color:#9aa0a7">Both go to a real inbox — <b style="color:#e8eaec">sales@trumaso.com</b> — read by the people who built the product. Tell us your truck count and what you run today; we'll set up your company and reply with your login.</p>
+    </div>
+  </div>
+  <div class="band band-paper">
+    <div class="wrap">
+      <div class="split" style="align-items:start">
+        <div class="txt">
+          <h2>What the fifteen days look like</h2>
+          <div class="steps" style="border-top:0">
+            <div class="step" style="grid-template-columns:52px 1fr;padding:16px 4px"><span class="n" style="font-size:1.3rem">D1</span><p style="grid-column:2"><b style="color:var(--ink)">Your company is created.</b> Import trucks, trailers, drivers and brokers with the CSV wizard — or type in a small fleet by hand in twenty minutes.</p></div>
+            <div class="step" style="grid-template-columns:52px 1fr;padding:16px 4px"><span class="n" style="font-size:1.3rem">D2</span><p style="grid-column:2"><b style="color:var(--ink)">Connect your accounts.</b> DAT, Geotab, your factor, QuickBooks, your mailbox — your credentials, your connections.</p></div>
+            <div class="step" style="grid-template-columns:52px 1fr;padding:16px 4px"><span class="n" style="font-size:1.3rem">D3+</span><p style="grid-column:2"><b style="color:var(--ink)">Dispatch real freight.</b> Watch the board rank your loads. Check a floor before your next negotiation. Run one IFTA quarter's miles.</p></div>
+            <div class="step" style="grid-template-columns:52px 1fr;padding:16px 4px"><span class="n" style="font-size:1.3rem">D15</span><p style="grid-column:2"><b style="color:var(--ink)">Decide with your own numbers.</b> Fleets of 1–2 trucks continue free. Bigger fleets pick a per-truck bracket — quoted in writing before you pay.</p></div>
+          </div>
+        </div>
+        <div class="vis" style="padding:0;overflow:hidden">
+          <div class="ledger" style="border:0">
+            <div class="lhead"><b>Prefer to look before you leap?</b></div>
+            <div class="lrow"><span>Ask for the demo company tour</span><span class="num">30 min</span></div>
+            <div class="lrow"><span>See the profit board on sample loads</span><span class="num">DAL → HOU</span></div>
+            <div class="lrow"><span>Worked example you'll walk through</span><span class="num">$2,850 gross</span></div>
+            <div class="lrow"><span>Net on that load, costed live</span><span class="num" style="color:var(--green);font-weight:600">+$1,582</span></div>
+            <div class="lrow"><span>Bring your own load — we'll cost it with you</span><span class="num">Free</span></div>
+            <div class="lrow total"><span>Email</span><span class="num">sales@trumaso.com</span></div>
+          </div>
+          <p class="small" style="padding:14px 18px">The demo runs on a sample company (Demo Carrier LLC) with sample freight — the same numbers you see on this site. No staged screenshots, no vaporware features: if it's in the demo, it's in the product.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= ABOUT ============================= -->
+<section class="page" id="page-about">
+  <div class="band-dark band-sm">
+    <div class="wrap">
+      <span class="tag">About</span>
+      <h1 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-top:14px">Built by people who answer to a P&amp;L, not a pitch deck</h1>
+    </div>
+  </div>
+  <div class="band band-paper">
+    <div class="wrap">
+      <div class="split" style="align-items:start">
+        <div class="txt">
+          <p style="color:var(--ink-soft);font-size:1.08rem">Trumaso started as the internal system of <b style="color:var(--ink)">PrimeRun Logistics</b>, a working motor carrier based in Frisco, Texas. We couldn't find software for a small fleet that answered the only question that decides whether a trucking company survives: <b style="color:var(--ink)">is this load worth taking?</b></p>
+          <p style="color:var(--ink-soft);margin-top:14px">The big systems were built for 500-truck fleets and priced like it. The small-fleet tools dispatched loads fine — then left the profit question to a spreadsheet and a prayer. So we built the board we wanted to dispatch from: every load costed honestly, ranked by what it pays, with the break-even rate printed where a dispatcher can use it mid-negotiation.</p>
+          <p style="color:var(--ink-soft);margin-top:14px">It ran our own operation first — real trucks, real brokers, real IFTA quarters. Only once it was carrying a live fleet did we rebuild it so other carriers could run on it too, each with their own data, their own accounts, their own books. That's Trumaso.</p>
+          <p style="color:var(--ink-soft);margin-top:14px">We're a small team and we intend to stay close to the work. When you email us, you reach the people who dispatch with this software — not a tier-one script.</p>
+        </div>
+        <div>
+          <div class="ledger">
+            <div class="lhead"><b>The short facts</b></div>
+            <div class="lrow"><span>Product</span><span class="num">Trumaso TMS</span></div>
+            <div class="lrow"><span>Built by</span><span class="num">PrimeRun Logistics LLC</span></div>
+            <div class="lrow"><span>Based in</span><span class="num">Frisco, Texas</span></div>
+            <div class="lrow"><span>Built for</span><span class="num">Carriers, 1–50 trucks</span></div>
+            <div class="lrow"><span>First fleet on it</span><span class="num">Our own — 4 trucks</span></div>
+            <div class="lrow"><span>Contact</span><span class="num">sales@trumaso.com</span></div>
+          </div>
+          <div class="note-strip mt-m">One thing you won't find on this page: customer logos and testimonials. Trumaso is newly launched, and we'd rather show you the product than rent you some borrowed credibility. Run the trial and write the first review yourself.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= CONTACT ============================= -->
+<section class="page" id="page-contact">
+  <div class="band-dark band-sm">
+    <div class="wrap">
+      <span class="tag">Contact</span>
+      <h1 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-top:14px">Talk to a person</h1>
+      <p class="lede" style="color:#c3c8cd;margin-top:16px;max-width:60ch">Sales, demos, migration questions, "does it do X" — one inbox, read by the team that built Trumaso.</p>
+    </div>
+  </div>
+  <div class="band band-paper">
+    <div class="wrap">
+      <div class="split" style="align-items:start">
+        <div class="txt">
+          <div class="ledger">
+            <div class="lrow"><span>Email</span><span class="num"><a href="mailto:sales@trumaso.com">sales@trumaso.com</a></span></div>
+            <div class="lrow"><span>Company</span><span class="num">PrimeRun Logistics LLC</span></div>
+            <div class="lrow"><span>Location</span><span class="num">Frisco, Texas, USA</span></div>
+            <div class="lrow"><span>Hours</span><span class="num">Mon–Sat, Central Time</span></div>
+          </div>
+          <p class="small mt-m">We answer email within one business day, usually much faster. If your question is "how much for my fleet," include your truck count and we'll answer with the number, not a meeting invite.</p>
+        </div>
+        <div class="vis">
+          <div class="vtitle">Quick emails — tap one, fill in the blanks</div>
+          <div class="rows" style="border-top:0">
+            <div class="rowitem" style="grid-template-columns:1fr auto;padding:14px 0"><p><b style="color:var(--ink)">Start a trial</b> — company name + truck count</p><a class="go" href="mailto:sales@trumaso.com?subject=Trumaso%20trial&body=Company%3A%0ATrucks%3A%0A">Write →</a></div>
+            <div class="rowitem" style="grid-template-columns:1fr auto;padding:14px 0"><p><b style="color:var(--ink)">Book a demo</b> — 30 minutes, your questions</p><a class="go" href="mailto:sales@trumaso.com?subject=Trumaso%20demo&body=Company%3A%0ATrucks%3A%0AGood%20times%20(Central)%3A%0A">Write →</a></div>
+            <div class="rowitem" style="grid-template-columns:1fr auto;padding:14px 0"><p><b style="color:var(--ink)">Migration help</b> — tell us what you run today</p><a class="go" href="mailto:sales@trumaso.com?subject=Trumaso%20migration&body=I%20currently%20run%3A%0ATrucks%3A%0A">Write →</a></div>
+            <div class="rowitem" style="grid-template-columns:1fr auto;padding:14px 0"><p><b style="color:var(--ink)">Pricing question</b> — get the number in writing</p><a class="go" href="mailto:sales@trumaso.com?subject=Trumaso%20pricing&body=Trucks%3A%0AQuestion%3A%0A">Write →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="site">
+  <div class="wrap">
+    <!-- OG-style share banner, drawn in code -->
+    <svg viewBox="0 0 1180 150" width="100%" style="display:block;margin-bottom:44px" role="img" aria-label="Trumaso banner: Know which loads make you money, before you book them. Dallas to Houston, $2,850 gross, net plus $1,582, rated Excellent.">
+      <rect width="1180" height="150" fill="#26282c"/>
+      <rect width="1180" height="5" fill="#f5a623"/>
+      <rect x="34" y="42" width="46" height="46" rx="3" fill="#f5a623"/>
+      <path d="M44 76 L57 54 L70 76" fill="none" stroke="#1d1f22" stroke-width="4"/><path d="M57 64 L57 76" stroke="#1d1f22" stroke-width="4"/>
+      <text x="98" y="66" fill="#ffffff" font-family="Libre Franklin, sans-serif" font-weight="800" font-size="27">Know which loads make you money.</text>
+      <text x="98" y="98" fill="#f5a623" font-family="Libre Franklin, sans-serif" font-weight="700" font-size="19">Before you book them.</text>
+      <g font-family="IBM Plex Mono, monospace" font-size="14">
+        <text x="760" y="58" fill="#c3c8cd">DAL → HOU · $2,850 GROSS</text>
+        <text x="760" y="84" fill="#7fc98a" font-weight="600">NET +$1,582 · EXCELLENT</text>
+        <text x="760" y="110" fill="#c3c8cd">BREAK-EVEN FLOOR $489</text>
+      </g>
+    </svg>
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#/home" data-nav="home" style="margin-bottom:14px">
+          <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="3" fill="#f5a623"/><path d="M7 25.5 L17 8 L27 25.5" fill="none" stroke="#1d1f22" stroke-width="3.4"/><path d="M17 15.5 L17 25.5" stroke="#1d1f22" stroke-width="3.4"/></svg>
+          <span><span class="word" style="font-size:1.25rem">TRUMA<b>SO</b></span></span>
+        </a>
+        <p style="font-size:.93rem;max-width:36ch;margin-top:12px">The TMS for carriers running 1–50 trucks. Every load costed, ranked by profit, with its break-even floor on the card.</p>
+        <p style="font-size:.93rem;margin-top:12px"><a href="mailto:sales@trumaso.com">sales@trumaso.com</a></p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#/features" data-nav="features">Features</a></li>
+          <li><a href="#/pricing" data-nav="pricing">Pricing</a></li>
+          <li><a href="#/integrations" data-nav="integrations">Integrations</a></li>
+          <li><a href="#/demo" data-nav="demo">Free trial</a></li>
+          <li><a href="#/demo" data-nav="demo">Book a demo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compare</h4>
+        <ul>
+          <li><a href="#/compare-truckbase">vs Truckbase</a></li>
+          <li><a href="#/compare-trucklogics">vs TruckLogics</a></li>
+          <li><a href="#/compare-ezloads">vs ezLoads</a></li>
+          <li><a href="#/compare">All comparisons</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#/about" data-nav="about">About</a></li>
+          <li><a href="#/switch" data-nav="switch">Switch to Trumaso</a></li>
+          <li><a href="#/contact" data-nav="contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Trumaso · Built by PrimeRun Logistics LLC, Frisco, Texas</span>
+      <span>Competitor prices shown from public pages, Nov 2026 — verify before you buy (theirs or ours).</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var PAGES = {
+    'home':   { title:'Trumaso — TMS for small trucking companies | Know which loads make you money',
+                desc:'Trumaso is the transportation management system for carriers running 1–50 trucks. Every load is fully costed and ranked Excellent to Loss, with a break-even floor on every load — before you book it. 15-day free trial. Free for fleets up to 2 trucks.' },
+    'features':{ title:'Features — Profit-ranked loads, Break-Even Floor, IFTA, P&L | Trumaso',
+                desc:'Trumaso features: profit-tiered load ranking with a full cost model, Break-Even Floor per load, Destination Outlook, Round-Trip Profit, dispatch, driver app view, IFTA plus weight-distance states, factoring approval checks, and CapEx-separated P&L.' },
+    'pricing':{ title:'Pricing — Free up to 2 trucks, 15-day trial, per-truck plans | Trumaso',
+                desc:'Trumaso pricing, printed on the page: free tier for fleets up to 2 trucks, a 15-day full-feature trial, and paid plans priced per truck — never per load, never per user. See how the model compares with per-load and quote-only TMS pricing.' },
+    'integrations':{ title:'Integrations — DAT, Geotab, OTR factoring, QuickBooks, your bank | Trumaso',
+                desc:'Every Trumaso company connects its own accounts: DAT load boards, Geotab ELD, OTR Solutions factoring, QuickBooks, bank and fuel cards via Plaid, and its own mailbox. Your credentials, your data, fully isolated.' },
+    'compare':{ title:'Compare Trumaso — Truckbase, TruckLogics & ezLoads alternatives | Trumaso',
+                desc:'Honest TMS comparisons written by Trumaso: pricing, trials, free tiers, profit-ranked loads and break-even rates vs Truckbase, TruckLogics and ezLoads — with the places each competitor is ahead of us, in writing.' },
+    'compare-truckbase':{ title:'Trumaso vs Truckbase — Truckbase alternative for small carriers | Trumaso',
+                desc:'Truckbase: $290/mo minimum, demo-led, no trial. Trumaso: free up to 2 trucks, 15-day full trial, and a load board ranked by profit with a break-even floor on every load. Full side-by-side comparison.' },
+    'compare-trucklogics':{ title:'Trumaso vs TruckLogics — TruckLogics alternative | Trumaso',
+                desc:'TruckLogics publishes $39.95/mo for 1–2 trucks with a 7-day trial. Trumaso answers with a free 2-truck tier, a 15-day full-feature trial, profit-ranked loads and Destination Outlook. Full side-by-side comparison.' },
+    'compare-ezloads':{ title:'Trumaso vs ezLoads — ezLoads alternative | Trumaso',
+                desc:'ezLoads prices per user ($99/mo for 3 users) with 65+ factoring integrations. Trumaso prices per truck with unlimited users, and flags broker factoring approval before you book. Full side-by-side comparison.' },
+    'switch': { title:'Switch to Trumaso — CSV migration from Truckbase, ezLoads, TruckLogics, McLeod | Trumaso',
+                desc:'Move to Trumaso without losing your history. CSV import wizard with ready mappings for Truckbase, ezLoads, TruckLogics, Tailwind and McLeod exports — trucks, trailers, drivers, brokers and load history, previewed before anything saves.' },
+    'demo':   { title:'Start the 15-day free trial or book a demo | Trumaso',
+                desc:'Fifteen days, everything on, your real loads. Start the Trumaso trial or book a 30-minute demo on a sample company — bring one of your own loads and we will cost it with you, free.' },
+    'about':  { title:'About Trumaso — Built inside a working trucking company | Trumaso',
+                desc:'Trumaso was built by PrimeRun Logistics, a working carrier in Frisco, Texas, because no small-fleet TMS answered the question that matters: is this load worth taking? Our story, in plain terms.' },
+    'contact':{ title:'Contact Trumaso — sales@trumaso.com | Trumaso',
+                desc:'Talk to a person at Trumaso. Sales, demos, migration help and pricing answers from the team that built it: sales@trumaso.com, Frisco, Texas.' }
+  };
+  var NAVMAP = { 'compare-truckbase':'compare', 'compare-trucklogics':'compare', 'compare-ezloads':'compare', 'contact':'contact' };
+  var metaDesc = document.querySelector('meta[name="description"]');
+
+  function route(){
+    var h = (location.hash || '#/home').replace(/^#\//,'').replace(/\/$/,'');
+    if(!PAGES[h]) h = 'home';
+    var pages = document.querySelectorAll('.page');
+    for(var i=0;i<pages.length;i++){ pages[i].classList.toggle('active', pages[i].id === 'page-'+h); }
+    document.title = PAGES[h].title;
+    if(metaDesc) metaDesc.setAttribute('content', PAGES[h].desc);
+    var navKey = NAVMAP[h] || h;
+    var links = document.querySelectorAll('nav.main a');
+    for(var j=0;j<links.length;j++){ links[j].classList.toggle('active', links[j].getAttribute('data-nav') === navKey); }
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  /* ---------- Load Evaluator ---------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt$ = function(n){ return (n<0?'−$':'+$') + Math.abs(Math.round(n)).toLocaleString('en-US'); };
+  var fmtPlain = function(n){ return '$' + Math.round(n).toLocaleString('en-US'); };
+  function runEval(){
+    var gross = +$('i-gross').value, loaded = +$('i-loaded').value, dead = +$('i-dead').value,
+        fuelP = +$('i-fuel').value, payPct = +$('i-pay').value, factPct = +$('i-fact').value;
+    var miles = loaded + dead;
+    var fuel = miles / 5.5 * fuelP;
+    var pay = gross * payPct / 100;
+    var fact = gross * factPct / 100;
+    var other = miles * 0.377;
+    var costs = fuel + pay + fact + other;
+    var net = gross - costs;
+    var margin = gross > 0 ? net / gross : 0;
+    var tier, cls, note;
+    if(net < 0){ tier='Loss'; cls='tier-loss'; note='Under the floor. Booking this load means paying to haul it — counter at the floor plus your margin, or walk.'; }
+    else if(margin >= 0.30){ tier='Excellent'; cls='tier-ex'; note='Well above the floor. Book it before someone else does.'; }
+    else if(margin >= 0.18){ tier='Good'; cls='tier-good'; note='Solidly profitable. A good load — check the destination outlook before you commit the truck.'; }
+    else { tier='Average'; cls='tier-avg'; note='It makes money, but thin. Worth it if the destination is Strong or it positions the truck for better freight.'; }
+    $('o-gross').textContent = fmtPlain(gross);
+    $('o-loaded').textContent = loaded + ' mi';
+    $('o-dead').textContent = dead + ' mi';
+    $('o-fuel').textContent = '$' + fuelP.toFixed(2) + '/gal';
+    $('o-pay').textContent = payPct + '% of gross';
+    $('o-fact').textContent = factPct.toFixed(2).replace(/0$/,'') + '%';
+    $('ev-miles').textContent = miles.toLocaleString('en-US');
+    $('ev-fuelcost').textContent = '−' + fmtPlain(fuel);
+    $('ev-paycost').textContent = '−' + fmtPlain(pay);
+    $('ev-factcost').textContent = '−' + fmtPlain(fact);
+    $('ev-othercost').textContent = '−' + fmtPlain(other);
+    var netEl = $('ev-net');
+    netEl.textContent = fmt$(net);
+    netEl.style.color = net < 0 ? '#e08a7a' : '#7fc98a';
+    $('ev-floor').textContent = (function(){ var fixed = fuel + other; var pct = (payPct + factPct) / 100; var fl = pct < 1 ? fixed / (1 - pct) : fixed; return fmtPlain(fl) + ' · $' + (miles>0 ? (fl/miles).toFixed(2) : '0.00') + '/mi'; })();
+    $('ev-rpm').textContent = '$' + (miles>0 ? (gross/miles).toFixed(2) : '0.00') + '/mi';
+    var t = $('ev-tier');
+    t.textContent = tier;
+    t.className = 'tier ' + cls;
+    $('ev-note').textContent = note;
+  }
+  var ids = ['i-gross','i-loaded','i-dead','i-fuel','i-pay','i-fact'];
+  for(var k=0;k<ids.length;k++){ var el = $(ids[k]); if(el) el.addEventListener('input', runEval); }
+  if($('i-gross')) runEval();
+})();
+</script>
+</body>
+</html>
