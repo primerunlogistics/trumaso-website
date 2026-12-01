@@ -459,6 +459,29 @@
       .ai-line.from-agent .who{color:#f0a294}
       .ai-steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;min-height:30px;align-items:center}
       .ai-summary-slot{margin-top:12px;min-height:38px;display:flex;align-items:center}
+      /* waveform bars stay settled until the sample call is actually playing */
+      .ai-call-scene .wave i{animation-play-state:paused!important}
+      .ai-call-scene.audio-playing .wave i{animation-play-state:running!important}
+
+      /* ---------- sample call audio player ---------- */
+      .call-player{display:flex;align-items:center;gap:12px;height:56px;margin-top:12px;padding:8px 16px 8px 8px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);contain:layout paint}
+      .call-play{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--coral-deep);background:var(--coral);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;min-height:0}
+      .call-play:hover{background:#e0442c}
+      .call-play:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+      .call-play svg{display:block}
+      .call-play .ic-pause{display:none}
+      .call-player.is-playing .call-play .ic-play{display:none}
+      .call-player.is-playing .call-play .ic-pause{display:block}
+      .call-player-main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}
+      .call-player-label{font-size:.86rem;font-weight:700;color:var(--navy);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .call-player-label .dur{color:var(--ink-mute);font-weight:500}
+      .call-track{display:flex;align-items:center;height:16px;cursor:pointer;border-radius:4px}
+      .call-track:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+      .call-track-bar{display:block;position:relative;flex:1;height:4px;border-radius:99px;background:var(--pale-2)}
+      .call-fill{display:block;position:absolute;left:0;top:0;bottom:0;width:0;background:var(--coral);border-radius:99px}
+      .call-time{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--ink-soft);white-space:nowrap;flex:none}
+      .call-audio{display:none}
+      @media (max-width:560px){.call-player-label{font-size:.8rem}.call-time{font-size:.74rem}}
       @media (prefers-reduced-motion:reduce){
         .ai-head-a{display:none}
         .ai-head-b{animation:none!important;opacity:1!important}
@@ -1229,6 +1252,15 @@
               </div>
             </div>
             <div class="board-foot"><span>Answers in under a second · day or night</span><span>Never books · never quotes</span></div>
+          </div>
+          <div class="call-player" data-call-player>
+            <button class="call-play" type="button" aria-label="Play sample call" aria-pressed="false"><svg class="ic-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="ic-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+            <div class="call-player-main">
+              <span class="call-player-label">Listen to a sample call <span class="dur">· 0:26</span></span>
+              <div class="call-track" role="slider" tabindex="0" aria-label="Seek in sample call" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="call-track-bar"><span class="call-fill"></span></span></div>
+            </div>
+            <span class="call-time"><span class="call-elapsed">0:00</span> / <span class="call-total">0:26</span></span>
+            <audio class="call-audio" src="sample-call.mp3" preload="none"></audio>
           </div>
           <p class="small mt-s">Sample call. In Trumaso the agent answers from your company's live board and your own phone number.</p>
         </div>
@@ -2209,6 +2241,15 @@
           </div>
         </div>
         <div class="board-foot"><span>Answers in under a second · day or night</span><span>Never books · never quotes</span></div>
+      </div>
+      <div class="call-player" data-call-player style="max-width:760px">
+        <button class="call-play" type="button" aria-label="Play sample call" aria-pressed="false"><svg class="ic-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="ic-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+        <div class="call-player-main">
+          <span class="call-player-label">Listen to a sample call <span class="dur">· 0:26</span></span>
+          <div class="call-track" role="slider" tabindex="0" aria-label="Seek in sample call" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="call-track-bar"><span class="call-fill"></span></span></div>
+        </div>
+        <span class="call-time"><span class="call-elapsed">0:00</span> / <span class="call-total">0:26</span></span>
+        <audio class="call-audio" src="sample-call.mp3" preload="none"></audio>
       </div>
       <p class="small" style="margin-top:14px">Sample call, on sample data. The scene then resets — the same agent also places outbound driver check-in calls, confirming pickups and flagging delays before they become surprises.</p>
     </div>
@@ -3330,6 +3371,72 @@
       }, {threshold: 0.15}).observe(board);
     } else { running = true; runCycle(); }
   })();
+
+  /* ---------- Sample call audio players ---------- */
+  document.querySelectorAll('[data-call-player]').forEach(function(player){
+    var audio = player.querySelector('.call-audio');
+    var btn = player.querySelector('.call-play');
+    var fill = player.querySelector('.call-fill');
+    var track = player.querySelector('.call-track');
+    var elapsedEl = player.querySelector('.call-elapsed');
+    var totalEl = player.querySelector('.call-total');
+    var scene = player.parentElement ? player.parentElement.querySelector('.ai-call-scene') : null;
+    if(!audio || !btn) return;
+    function fmtT(s){
+      if(!isFinite(s) || s < 0) s = 0;
+      s = Math.floor(s);
+      return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    }
+    function render(){
+      var d = audio.duration, c = audio.currentTime || 0;
+      var pct = (isFinite(d) && d > 0) ? (c / d) * 100 : 0;
+      if(fill) fill.style.width = pct + '%';
+      if(elapsedEl) elapsedEl.textContent = fmtT(c);
+      if(track) track.setAttribute('aria-valuenow', Math.round(pct));
+    }
+    function setPlaying(on){
+      player.classList.toggle('is-playing', on);
+      if(scene) scene.classList.toggle('audio-playing', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Pause sample call' : 'Play sample call');
+    }
+    btn.addEventListener('click', function(){
+      if(audio.paused){ audio.play(); } else { audio.pause(); }
+    });
+    audio.addEventListener('play', function(){
+      document.querySelectorAll('[data-call-player] .call-audio').forEach(function(other){
+        if(other !== audio && !other.paused) other.pause();
+      });
+      setPlaying(true);
+    });
+    audio.addEventListener('pause', function(){ setPlaying(false); });
+    audio.addEventListener('ended', function(){ setPlaying(false); audio.currentTime = 0; render(); });
+    audio.addEventListener('timeupdate', render);
+    audio.addEventListener('seeked', render);
+    audio.addEventListener('loadedmetadata', function(){
+      if(totalEl) totalEl.textContent = fmtT(audio.duration);
+      render();
+    });
+    if(track){
+      track.addEventListener('click', function(e){
+        var bar = track.querySelector('.call-track-bar') || track;
+        var r = bar.getBoundingClientRect();
+        if(!r.width) return;
+        var ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        if(isFinite(audio.duration) && audio.duration > 0){ audio.currentTime = ratio * audio.duration; render(); }
+        else { audio.play(); }
+      });
+      track.addEventListener('keydown', function(e){
+        if(!isFinite(audio.duration) || audio.duration <= 0) return;
+        if(e.key === 'ArrowRight'){ audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); e.preventDefault(); }
+        if(e.key === 'ArrowLeft'){ audio.currentTime = Math.max(0, audio.currentTime - 5); e.preventDefault(); }
+      });
+    }
+    render();
+  });
+  window.addEventListener('hashchange', function(){
+    document.querySelectorAll('[data-call-player] .call-audio').forEach(function(a){ if(!a.paused) a.pause(); });
+  });
 
   /* ---------- Load Evaluator ---------- */
   var $ = function(id){ return document.getElementById(id); };
