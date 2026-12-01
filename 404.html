@@ -60,7 +60,7 @@
         --sans:'Libre Franklin',-apple-system,'Segoe UI',sans-serif;
       }
       *{box-sizing:border-box}
-      html{scroll-behavior:smooth}
+      html{scroll-behavior:smooth;scrollbar-gutter:stable}
       body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
       ::selection{background:var(--coral);color:#fff}
       a{color:var(--blue)}
@@ -430,6 +430,24 @@
         .trk-toast{opacity:1;transform:none}
       }
 
+      /* ---------- flicker hardening: animated graphics stay in their own box ---------- */
+      /* layout+paint containment: a data update inside any looping graphic can
+         never trigger repaint or reflow outside that graphic's own box */
+      #hero-board,.winpanel,.trk-map,.be-anim,.tally-box,.anim{contain:layout paint}
+      /* hero board rows live in a fixed-height, clipped strip (height locked by JS
+         to the natural 5-row height) so row swaps never change the board's size */
+      .brow-list{overflow:hidden}
+      /* cycling content keeps reserved geometry, so its box never resizes mid-cycle */
+      .impbar{height:32px}
+      .imp-status{white-space:nowrap;min-width:24ch}
+      .brow .gross{font-variant-numeric:tabular-nums;min-width:3.5rem}
+      .brow .gross small{font-variant-numeric:tabular-nums}
+      .js-floorval{display:inline-block;min-width:2.1rem}
+      .be-offer{display:inline-block;min-width:6.35rem}
+      .be-net{display:inline-block;min-width:2.85rem;text-align:right}
+      .rt-num{display:inline-block;min-width:5.5rem}
+      .tally-num{display:inline-block;min-width:2.8rem;text-align:right;font-variant-numeric:tabular-nums}
+      .trk-toast{white-space:nowrap}
 
       /* ---------- active-work dispatch window ---------- */
       .winpanel{position:relative;background:var(--navy);border-radius:18px;padding:30px 30px 34px;box-shadow:var(--shadow-lg)}
@@ -652,6 +670,7 @@
                 <span class="r">Sample data</span>
               </div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Auto-import on · DAT One connected</span></div>
+              <div class="brow-list">
               <div class="brow">
                 <span class="lid">#890</span>
                 <span class="lane">Dallas, TX <span class="arr">→</span> Houston, TX</span>
@@ -686,6 +705,7 @@
                 <span class="gross">—<small>no rate posted</small></span>
                 <span class="tier tier-call">Call for rate</span>
                 <span class="meta">Dry van · floor $521 — know it before you quote</span>
+              </div>
               </div>
               <div class="board-foot"><span>Sorted by profit inside each tier — biggest money first.</span><span>Floor = break-even rate</span></div>
             </div>
@@ -2788,6 +2808,19 @@
     var bar = board.querySelector('.impbar');
     var netPill = document.querySelector('.js-netpill');
     var floorEl = document.querySelector('.js-floorval');
+    var listEl = board.querySelector('.brow-list');
+    /* Lock the rows strip to its natural 5-row height so a row swap can never
+       change the board's height (and nothing outside the board repaints). */
+    function lockHeight(){
+      if(!listEl) return;
+      listEl.style.height = '';
+      var h = listEl.offsetHeight;
+      if(h > 0) listEl.style.height = h + 'px';
+    }
+    lockHeight();
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(lockHeight);
+    var rszT = null;
+    window.addEventListener('resize', function(){ clearTimeout(rszT); rszT = setTimeout(lockHeight, 150); });
     if(REDUCED || !statusEl) return; /* reduced motion: board stays fully static */
 
     var RANKS = {'tier-ex':0, 'tier-good':1, 'tier-avg':2, 'tier-loss':3, 'tier-call':4};
@@ -2837,19 +2870,19 @@
 
     function arrive(){
       var list = rows();
-      if(!list.length) return;
+      if(!list.length || !listEl) return;
       var bottom = list[list.length - 1];
-      bottom.classList.add('brow-out');
-      setTimeout(function(){ if(bottom.parentNode) bottom.parentNode.removeChild(bottom); }, 470);
       var tpl = TEMPLATES[tplIdx % TEMPLATES.length]; tplIdx++;
       var row = makeRow(tpl, nextId++);
       var rank = RANKS[tpl.tier];
-      var foot = board.querySelector('.board-foot');
       var inserted = false;
-      rows().forEach(function(r){
-        if(!inserted && r !== bottom && rankOf(r) > rank){ board.insertBefore(row, r); inserted = true; }
+      list.forEach(function(r){
+        if(!inserted && r !== bottom && rankOf(r) > rank){ listEl.insertBefore(row, r); inserted = true; }
       });
-      if(!inserted) board.insertBefore(row, foot);
+      if(!inserted) listEl.appendChild(row);
+      /* insert + remove in the same synchronous block: no intermediate
+         4-row or 6-row state ever paints */
+      if(bottom.parentNode) bottom.parentNode.removeChild(bottom);
       setTimeout(function(){ row.classList.remove('brow-new'); }, 2600);
     }
 
@@ -2914,7 +2947,7 @@
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(entries){
         entries.forEach(function(en){
-          if(en.isIntersecting && !running){ running = true; runCycle(); }
+          if(en.isIntersecting){ lockHeight(); if(!running){ running = true; runCycle(); } }
           else if(!en.isIntersecting && running){ running = false; clearTimers(); if(bar) bar.classList.remove('importing'); }
         });
       }, {threshold: 0.15}).observe(board);
