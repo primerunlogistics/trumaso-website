@@ -169,6 +169,27 @@
       .tier-call{background:var(--call-bg);color:var(--call)}
       .board-foot{padding:10px 16px;border-top:1px solid var(--line-soft);font-size:.76rem;color:var(--ink-mute);font-family:var(--mono);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--pale-3);border-radius:0 0 12px 12px}
 
+      /* hero board — live import simulation */
+      .impbar{position:relative;display:flex;align-items:center;gap:8px;padding:7px 16px;border-bottom:1px solid var(--line-soft);background:var(--pale-3);font-family:var(--mono);font-size:.72rem;font-weight:500;color:var(--ink-soft);overflow:hidden}
+      .impdot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--blue);animation:impblink 1.6s ease-in-out infinite}
+      @keyframes impblink{0%,100%{opacity:1}50%{opacity:.25}}
+      .impbar::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,rgba(37,99,235,0),rgba(37,99,235,.14),rgba(37,99,235,0));transform:translateX(-110%);opacity:0;pointer-events:none}
+      .impbar.importing::after{opacity:1;animation:impsweep 1.1s linear infinite}
+      @keyframes impsweep{from{transform:translateX(-110%)}to{transform:translateX(230%)}}
+      .brow{transition:opacity .45s ease,transform .45s ease}
+      .brow-new{animation:browin .55s ease both,browflash 2.4s ease .1s both}
+      @keyframes browin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+      @keyframes browflash{0%{background:#dbe9fd}100%{background:transparent}}
+      .brow-out{opacity:0;transform:translateY(8px)}
+      .tickflash{animation:tickflash .8s ease}
+      @keyframes tickflash{0%{background:#dbe9fd}100%{background:transparent}}
+      .pill-pulse{animation:pillpulse 1.2s ease}
+      @keyframes pillpulse{0%{box-shadow:var(--shadow)}35%{box-shadow:0 0 0 6px rgba(30,123,52,.18),var(--shadow)}100%{box-shadow:var(--shadow)}}
+      @media (prefers-reduced-motion:reduce){
+        .impdot,.impbar.importing::after,.brow-new,.tickflash,.pill-pulse{animation:none!important}
+        .brow,.brow-out{transition:none!important}
+      }
+
       /* ledger / worksheet */
       .ledger{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
       .ledger .lrow{display:flex;justify-content:space-between;gap:18px;padding:.62rem 1.1rem;border-bottom:1px dashed var(--line);align-items:baseline}
@@ -622,7 +643,7 @@
         </div>
         <div>
           <div class="stack">
-            <div class="mock" role="img" aria-label="Trumaso load board showing loads ranked by profit tier: Dallas to Houston rated Excellent with net plus $1,582, Fort Worth to San Antonio Good, Dallas to Memphis Average, Irving to Oklahoma City a Loss, and Plano to Little Rock marked call for rate. Floating callouts show the Break-Even Floor of $489 and a Houston Destination Outlook of Strong.">
+            <div class="mock" id="hero-board" role="img" aria-label="Trumaso load board showing loads ranked by profit tier: Dallas to Houston rated Excellent with net plus $1,582, Fort Worth to San Antonio Good, Dallas to Memphis Average, Irving to Oklahoma City a Loss, and Plano to Little Rock marked call for rate. Floating callouts show the Break-Even Floor of $489 and a Houston Destination Outlook of Strong.">
               <div class="mock-head">
                 <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="t">LOADS — RANKED BY PROFIT</span>
@@ -630,6 +651,7 @@
                 <span class="chip">Dry van</span>
                 <span class="r">Sample data</span>
               </div>
+              <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Auto-import on · DAT One connected</span></div>
               <div class="brow">
                 <span class="lid">#890</span>
                 <span class="lane">Dallas, TX <span class="arr">→</span> Houston, TX</span>
@@ -667,8 +689,8 @@
               </div>
               <div class="board-foot"><span>Sorted by profit inside each tier — biggest money first.</span><span>Floor = break-even rate</span></div>
             </div>
-            <span class="pill" style="top:-18px;right:22px"><span class="dot" style="background:var(--green)"></span>Load #890 net <span class="num" style="color:var(--green)">+$1,582</span></span>
-            <span class="pill" style="bottom:52px;left:-20px">Break-Even Floor <span class="num">$489</span> <small>· $1.62/mi</small></span>
+            <span class="pill js-netpill" style="top:-18px;right:22px"><span class="dot" style="background:var(--green)"></span>Load #890 net <span class="num" style="color:var(--green)">+$1,582</span></span>
+            <span class="pill" style="bottom:52px;left:-20px">Break-Even Floor <span class="num js-floorval">$489</span> <small>· $1.62/mi</small></span>
             <span class="pill" style="bottom:-18px;right:34px"><span class="dot" style="background:var(--coral)"></span>Destination Outlook — Houston <span class="num" style="color:var(--green)">STRONG</span></span>
           </div>
           <p class="small" style="margin-top:30px">The board above runs on clearly-labelled sample data. Your board shows your trucks, your fuel price, your drivers' pay basis.</p>
@@ -2757,6 +2779,147 @@
       }, {threshold: 0.15}).observe(el);
     } else { setFinal(); }
   });
+
+  /* ---------- Hero board: live import simulation ---------- */
+  (function(){
+    var board = document.getElementById('hero-board');
+    if(!board) return;
+    var statusEl = board.querySelector('.imp-status');
+    var bar = board.querySelector('.impbar');
+    var netPill = document.querySelector('.js-netpill');
+    var floorEl = document.querySelector('.js-floorval');
+    if(REDUCED || !statusEl) return; /* reduced motion: board stays fully static */
+
+    var RANKS = {'tier-ex':0, 'tier-good':1, 'tier-avg':2, 'tier-loss':3, 'tier-call':4};
+    function rankOf(row){
+      var t = row.querySelector('.tier');
+      if(!t) return 4;
+      for(var k in RANKS){ if(t.classList.contains(k)) return RANKS[k]; }
+      return 4;
+    }
+    function rows(){ return Array.prototype.slice.call(board.querySelectorAll('.brow')); }
+    function fmt(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+    function fmtNet(n){ return 'net ' + (n < 0 ? '−$' : '+$') + Math.abs(Math.round(n)).toLocaleString('en-US'); }
+
+    var TEMPLATES = [
+      {parts:['Laredo, TX','Dallas, TX'], gross:1940, net:612, tier:'tier-ex', label:'Excellent', meta:'Dry van · 467 mi incl. deadhead · lands: Dallas — Strong'},
+      {parts:['Houston, TX','Tulsa, OK'], gross:1120, net:148, tier:'tier-good', label:'Good', meta:'Dry van · 402 mi incl. deadhead · lands: Tulsa — Thin'},
+      {parts:['Abilene, TX','Shreveport, LA'], gross:640, net:-38, tier:'tier-loss', label:'Loss', meta:'Dry van · 298 mi incl. deadhead · under the $678 floor'}
+    ];
+    var nextId = 895, tplIdx = 0, cycle = 0, running = false;
+    var timers = [];
+    function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+    function clearTimers(){ for(var i=0;i<timers.length;i++) clearTimeout(timers[i]); timers = []; }
+
+    function countTo(node, from, to, format, dur){
+      var start = null;
+      function step(ts){
+        if(!running) return;
+        if(!start) start = ts;
+        var p = Math.min(1, (ts - start) / dur);
+        var e = 1 - (1 - p) * (1 - p);
+        node.textContent = format(from + (to - from) * e);
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function makeRow(tpl, id){
+      var row = document.createElement('div');
+      row.className = 'brow brow-new';
+      row.innerHTML = '<span class="lid">#' + id + '</span>' +
+        '<span class="lane">' + tpl.parts[0] + ' <span class="arr">→</span> ' + tpl.parts[1] + '</span>' +
+        '<span class="gross">' + fmt(tpl.gross) + '<small class="' + (tpl.net < 0 ? 'neg' : 'pos') + '">' + fmtNet(tpl.net) + '</small></span>' +
+        '<span class="tier ' + tpl.tier + '">' + tpl.label + '</span>' +
+        '<span class="meta">' + tpl.meta + '</span>';
+      return row;
+    }
+
+    function arrive(){
+      var list = rows();
+      if(!list.length) return;
+      var bottom = list[list.length - 1];
+      bottom.classList.add('brow-out');
+      setTimeout(function(){ if(bottom.parentNode) bottom.parentNode.removeChild(bottom); }, 470);
+      var tpl = TEMPLATES[tplIdx % TEMPLATES.length]; tplIdx++;
+      var row = makeRow(tpl, nextId++);
+      var rank = RANKS[tpl.tier];
+      var foot = board.querySelector('.board-foot');
+      var inserted = false;
+      rows().forEach(function(r){
+        if(!inserted && r !== bottom && rankOf(r) > rank){ board.insertBefore(row, r); inserted = true; }
+      });
+      if(!inserted) board.insertBefore(row, foot);
+      setTimeout(function(){ row.classList.remove('brow-new'); }, 2600);
+    }
+
+    function costing(){
+      if(netPill){
+        netPill.classList.remove('pill-pulse');
+        void netPill.offsetWidth;
+        netPill.classList.add('pill-pulse');
+      }
+      if(floorEl){
+        var cur = parseInt(floorEl.textContent.replace(/[^0-9]/g, ''), 10) || 489;
+        countTo(floorEl, cur, cycle % 2 === 0 ? 492 : 489, fmt, 600);
+      }
+    }
+
+    function parseNet(txt){
+      var v = parseInt(txt.replace(/[^0-9]/g, ''), 10) || 0;
+      return (txt.indexOf('−') > -1 || txt.indexOf('-') > -1) ? -v : v;
+    }
+    function tickRow(up){
+      var target = null;
+      rows().forEach(function(r){
+        var lid = r.querySelector('.lid');
+        if(lid && lid.textContent === '#891') target = r;
+      });
+      if(!target){ var l = rows(); target = l[1] || l[0]; }
+      if(!target) return;
+      var g = target.querySelector('.gross');
+      if(!g || !g.firstChild) return;
+      var small = g.querySelector('small');
+      if(!target.getAttribute('data-base-gross')){
+        target.setAttribute('data-base-gross', parseInt(g.firstChild.textContent.replace(/[^0-9]/g, ''), 10) || 0);
+        target.setAttribute('data-base-net', small ? parseNet(small.textContent) : 0);
+      }
+      var bg = +target.getAttribute('data-base-gross'), bn = +target.getAttribute('data-base-net');
+      var cg = parseInt(g.firstChild.textContent.replace(/[^0-9]/g, ''), 10) || bg;
+      var cn = small ? parseNet(small.textContent) : bn;
+      g.classList.remove('tickflash');
+      void g.offsetWidth;
+      g.classList.add('tickflash');
+      countTo(g.firstChild, cg, up ? bg + 15 : bg, fmt, 550);
+      if(small) countTo(small, cn, up ? bn + 13 : bn, fmtNet, 550);
+    }
+
+    function setStatus(txt, importing){
+      statusEl.textContent = txt;
+      if(bar) bar.classList.toggle('importing', !!importing);
+    }
+
+    function runCycle(){
+      if(!running) return;
+      setStatus('Importing · DAT One…', true);
+      later(function(){ arrive(); }, 1500);
+      later(function(){ setStatus('3 new loads imported', false); }, 2500);
+      later(function(){ setStatus('Costing loads…', false); costing(); }, 4200);
+      later(function(){ tickRow(true); }, 6000);
+      later(function(){ setStatus('Board updated · just now', false); }, 7600);
+      later(function(){ tickRow(false); }, 9800);
+      later(function(){ cycle++; runCycle(); }, 12000);
+    }
+
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting && !running){ running = true; runCycle(); }
+          else if(!en.isIntersecting && running){ running = false; clearTimers(); if(bar) bar.classList.remove('importing'); }
+        });
+      }, {threshold: 0.15}).observe(board);
+    } else { running = true; runCycle(); }
+  })();
 
   /* ---------- Load Evaluator ---------- */
   var $ = function(id){ return document.getElementById(id); };
