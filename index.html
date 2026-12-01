@@ -258,7 +258,7 @@
 
       /* benefit cards */
       .cards5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-      .bcard{background:var(--pale);border:1px solid var(--line-soft);border-radius:10px;padding:18px 16px}
+      .bcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 16px;box-shadow:var(--shadow)}
       .bcard h3{font-size:.98rem;margin-top:10px}
       .bcard p{font-size:.88rem;color:var(--ink-soft);margin-top:6px}
       .bcard .ic{width:38px;height:38px;border-radius:8px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
@@ -278,7 +278,7 @@
 
       /* audience blocks */
       .aud3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-      .aud{background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:22px}
+      .aud{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:var(--shadow)}
       .aud h3{font-size:1rem}
       .aud p{font-size:.92rem;color:var(--ink-soft);margin-top:7px}
 
@@ -330,7 +330,7 @@
       .pcol ul li{padding:.34rem 0 .34rem 1.35rem;position:relative;color:var(--ink-soft)}
       .pcol ul li::before{content:"—";position:absolute;left:0;color:var(--coral);font-weight:700}
       .gets{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-      .get{background:#fff;border:1px solid var(--line-soft);border-radius:10px;padding:16px;text-align:left}
+      .get{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-align:left;box-shadow:var(--shadow)}
       .get b{display:block;color:var(--navy);font-size:.95rem}
       .get span{font-size:.85rem;color:var(--ink-soft)}
 
@@ -662,6 +662,12 @@
         .cta-banner{padding:34px 22px}
         .pill{position:static;margin-top:10px}
         .pillrow{display:flex;flex-wrap:wrap;gap:4px}
+        /* hero stack on phones: the decorative pale backing must never cover the
+           stacked callout pills or bleed past the viewport — drop it entirely at
+           this width (desktop keeps the offset backing) and stack the pills as
+           full rows in normal flow, above everything in the stack */
+        .stack::before{display:none}
+        .stack .pill{display:flex;width:fit-content;max-width:100%}
       }
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto}
@@ -971,7 +977,7 @@
               <span class="num" style="font-weight:600;color:var(--green);font-size:1.05rem">net +$661</span>
             </div>
           </div>
-          <div class="mock cyc" style="--d:3.9s;border-color:var(--coral);background:var(--pale)">
+          <div class="mock cyc" style="--d:3.9s;border-color:var(--coral);background:#fff">
             <div style="padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
               <span style="font-weight:800;color:var(--navy)">Round-trip net · DAL ⇄ HOU</span>
               <span class="num rt-num" data-target="2243" style="font-weight:600;color:var(--green);font-size:1.3rem">+$2,243</span>
