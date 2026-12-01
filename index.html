@@ -462,6 +462,8 @@
       /* waveform bars stay settled until the sample call is actually playing */
       .ai-call-scene .wave i{animation-play-state:paused!important}
       .ai-call-scene.audio-playing .wave i{animation-play-state:running!important}
+      /* brief card gets a coral edge while its sample brief is playing */
+      .brief-scene.audio-playing{border-color:var(--coral)}
 
       /* ---------- sample call audio player ---------- */
       .call-player{display:flex;align-items:center;gap:12px;height:56px;margin-top:12px;padding:8px 16px 8px 8px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);contain:layout paint}
@@ -1306,6 +1308,15 @@
               </div>
             </div>
             <div class="board-foot"><span>Assembled overnight · in app + email</span><span>Read in under a minute</span></div>
+          </div>
+          <div class="call-player" data-call-player data-kind="sample brief">
+            <button class="call-play" type="button" aria-label="Play sample brief" aria-pressed="false"><svg class="ic-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="ic-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+            <div class="call-player-main">
+              <span class="call-player-label">Listen to a sample brief <span class="dur">· 0:30</span></span>
+              <div class="call-track" role="slider" tabindex="0" aria-label="Seek in sample brief" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="call-track-bar"><span class="call-fill"></span></span></div>
+            </div>
+            <span class="call-time"><span class="call-elapsed">0:00</span> / <span class="call-total">0:30</span></span>
+            <audio class="call-audio" src="morning-brief.mp3" preload="none"></audio>
           </div>
           <p class="small mt-s">Sample brief. Yours is assembled from your company's live board, trucks and books.</p>
         </div>
@@ -2354,6 +2365,15 @@
         </div>
         <div class="board-foot"><span>Assembled overnight · in app + email</span><span>Read in under a minute</span></div>
       </div>
+      <div class="call-player" data-call-player data-kind="sample brief" style="max-width:760px">
+        <button class="call-play" type="button" aria-label="Play sample brief" aria-pressed="false"><svg class="ic-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="ic-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+        <div class="call-player-main">
+          <span class="call-player-label">Listen to a sample brief <span class="dur">· 0:30</span></span>
+          <div class="call-track" role="slider" tabindex="0" aria-label="Seek in sample brief" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="call-track-bar"><span class="call-fill"></span></span></div>
+        </div>
+        <span class="call-time"><span class="call-elapsed">0:00</span> / <span class="call-total">0:30</span></span>
+        <audio class="call-audio" src="morning-brief.mp3" preload="none"></audio>
+      </div>
       <p class="small" style="margin-top:14px">Sample brief, on sample data. The scene then resets — yours is assembled from your company's live board, trucks and books, and it changes every morning because your operation does.</p>
     </div>
   </div>
@@ -3372,7 +3392,7 @@
     } else { running = true; runCycle(); }
   })();
 
-  /* ---------- Sample call audio players ---------- */
+  /* ---------- Sample audio players (call + brief) — one plays at a time ---------- */
   document.querySelectorAll('[data-call-player]').forEach(function(player){
     var audio = player.querySelector('.call-audio');
     var btn = player.querySelector('.call-play');
@@ -3380,7 +3400,8 @@
     var track = player.querySelector('.call-track');
     var elapsedEl = player.querySelector('.call-elapsed');
     var totalEl = player.querySelector('.call-total');
-    var scene = player.parentElement ? player.parentElement.querySelector('.ai-call-scene') : null;
+    var kind = player.getAttribute('data-kind') || 'sample call';
+    var scene = player.parentElement ? player.parentElement.querySelector('.ai-call-scene, .brief-scene') : null;
     if(!audio || !btn) return;
     function fmtT(s){
       if(!isFinite(s) || s < 0) s = 0;
@@ -3398,7 +3419,7 @@
       player.classList.toggle('is-playing', on);
       if(scene) scene.classList.toggle('audio-playing', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      btn.setAttribute('aria-label', on ? 'Pause sample call' : 'Play sample call');
+      btn.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + kind);
     }
     btn.addEventListener('click', function(){
       if(audio.paused){ audio.play(); } else { audio.pause(); }
