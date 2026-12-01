@@ -104,8 +104,12 @@
       .car{font-size:.62rem;color:var(--ink-mute)}
       .dd{position:relative}
       .dd-panel{display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg);padding:18px;grid-template-columns:1fr 1fr;gap:6px 26px;min-width:430px;z-index:90}
-      .dd:hover .dd-panel,.dd:focus-within .dd-panel,.dd.open .dd-panel{display:grid}
-      .dd-panel a{display:block;text-decoration:none;padding:.45rem .5rem;border-radius:6px;min-height:0}
+      /* invisible hover bridge: fills the 8px gap (plus overlap) between the
+         nav trigger and the panel so the pointer never crosses dead space */
+      .dd-panel::before{content:"";position:absolute;left:-10px;right:-10px;top:-16px;height:16px}
+      .dd.open .dd-panel{display:grid}
+      nav.main .dd.open .dd-btn{color:var(--navy);background:var(--pale)}
+      .dd-panel a{display:block;text-decoration:none;padding:.7rem .75rem;border-radius:6px;min-height:0}
       .dd-panel a:hover{background:var(--pale-3)}
       .dd-panel a b{display:block;color:var(--navy);font-size:.95rem}
       .dd-panel a span{display:block;color:var(--ink-mute);font-size:.82rem;margin-top:1px}
@@ -636,7 +640,7 @@
         nav.main.open{display:flex}
         nav.main>a,nav.main .dd-btn{width:100%;justify-content:space-between}
         .dd-panel{position:static;transform:none;box-shadow:none;border:0;border-radius:0;min-width:0;padding:6px 0 10px 14px;grid-template-columns:1fr;background:transparent}
-        .dd:hover .dd-panel{display:none}
+        .dd-panel::before{display:none}
         .dd.open .dd-panel{display:grid}
         .menu-btn{display:inline-flex}
         .head-cta{margin-left:auto}
@@ -3073,22 +3077,90 @@
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
-  var ddBtns = document.querySelectorAll('.dd-btn');
-  for(var d=0; d<ddBtns.length; d++){
-    ddBtns[d].addEventListener('click', function(e){
-      var dd = e.currentTarget.parentElement;
-      var wasOpen = dd.classList.contains('open');
-      var all = document.querySelectorAll('.dd.open');
-      for(var q=0;q<all.length;q++) all[q].classList.remove('open');
-      if(!wasOpen) dd.classList.add('open');
-    });
+  /* Header dropdowns — hover intent (desktop) + click-to-pin (all pointers).
+     - The panel is shown only via .open, driven from here (no CSS :hover),
+       so closing is deliberate, never instant.
+     - Leaving the trigger+panel starts a ~320ms close timer; re-entering
+       either part (or crossing to another menu) cancels it, so diagonal
+       pointer movement toward the panel keeps the menu.
+     - A click pins the menu open until an outside click, Escape, a panel
+       link, or another menu opening. Only one menu is ever open. */
+  var DD_CLOSE_DELAY = 320;
+  var ddList = Array.prototype.slice.call(document.querySelectorAll('.dd'));
+  var ddCloseTimer = null;
+  var ddPinned = null;
+  function ddIsDesktop(){ return !window.matchMedia || window.matchMedia('(min-width: 961px)').matches; }
+  function ddCancelClose(){ if(ddCloseTimer){ clearTimeout(ddCloseTimer); ddCloseTimer = null; } }
+  function ddSetExpanded(dd, on){
+    var b = dd.querySelector('.dd-btn');
+    if(b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
   }
-  document.addEventListener('click', function(e){
-    if(!e.target.closest || !e.target.closest('.dd')){
-      var all = document.querySelectorAll('.dd.open');
-      for(var q=0;q<all.length;q++) all[q].classList.remove('open');
+  function ddClose(dd){
+    dd.classList.remove('open');
+    ddSetExpanded(dd, false);
+    if(ddPinned === dd) ddPinned = null;
+  }
+  function ddCloseAll(){
+    ddCancelClose();
+    for(var i=0;i<ddList.length;i++) ddClose(ddList[i]);
+    ddPinned = null;
+  }
+  function ddOpen(dd, pinned){
+    ddCancelClose();
+    for(var i=0;i<ddList.length;i++){ if(ddList[i] !== dd) ddClose(ddList[i]); }
+    dd.classList.add('open');
+    ddSetExpanded(dd, true);
+    ddPinned = pinned ? dd : null;
+  }
+  ddList.forEach(function(dd){
+    var btn = dd.querySelector('.dd-btn');
+    if(btn){ btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false'); }
+    /* hover intent — desktop only; touch/small screens use click below */
+    dd.addEventListener('mouseenter', function(){
+      if(!ddIsDesktop()) return;
+      ddCancelClose();
+      if(ddPinned === dd) return; /* already pinned open: nothing to do */
+      if(!dd.classList.contains('open')) ddOpen(dd, false);
+      else { /* another menu was open: switch to this one immediately */
+        for(var i=0;i<ddList.length;i++){ if(ddList[i] !== dd) ddClose(ddList[i]); }
+        ddPinned = null;
+      }
+    });
+    dd.addEventListener('mouseleave', function(){
+      if(!ddIsDesktop()) return;
+      if(ddPinned === dd) return; /* pinned menus ignore pointer exit */
+      ddCancelClose();
+      ddCloseTimer = setTimeout(function(){ ddClose(dd); }, DD_CLOSE_DELAY);
+    });
+    /* click / tap toggles and pins */
+    if(btn){
+      btn.addEventListener('click', function(){
+        var isOpen = dd.classList.contains('open');
+        if(isOpen && ddPinned === dd){ ddClose(dd); }
+        else if(isOpen){ ddCancelClose(); ddPinned = dd; ddSetExpanded(dd, true); }
+        else { ddOpen(dd, true); }
+      });
+    }
+    /* choosing a panel link navigates normally, then closes the menu */
+    var panelLinks = dd.querySelectorAll('.dd-panel a');
+    for(var p=0;p<panelLinks.length;p++){
+      panelLinks[p].addEventListener('click', function(){ ddCloseAll(); });
     }
   });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest || !e.target.closest('.dd')) ddCloseAll();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape' && e.key !== 'Esc') return;
+    var openDd = null;
+    for(var i=0;i<ddList.length;i++){ if(ddList[i].classList.contains('open')) openDd = ddList[i]; }
+    if(openDd){
+      ddCloseAll();
+      var b = openDd.querySelector('.dd-btn');
+      if(b) b.focus();
+    }
+  });
+  window.addEventListener('hashchange', ddCloseAll);
 
   var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
