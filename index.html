@@ -264,7 +264,7 @@
       .bcard .ic{width:38px;height:38px;border-radius:8px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
       .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
       .xcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:var(--shadow);text-decoration:none;display:block}
-      .xcard:hover{border-color:var(--blue)}
+      .xcard:hover{border-color:var(--navy)}
       .xcard h3{font-size:1.05rem}
       .xcard p{font-size:.92rem;color:var(--ink-soft);margin-top:7px}
       .xcard .go{font-weight:700;color:var(--blue);display:inline-block;margin-top:12px;font-size:.92rem}
@@ -341,8 +341,10 @@
 
       /* ---------- tile hover effects (site-wide) ---------- */
       /* Every card/tile on the site responds to hover with an unmissable
-         change: a 10px lift + slight grow, a solid coral ring, a warm tinted
-         background, a deep shadow, a filled icon chip and a coral title.
+         change: a 10px lift + slight grow, a solid navy ring, a warm tinted
+         background, a deep shadow and a coral title. Icon/number chips get
+         NO fill on hover (just a navy border + slight grow) so the icons
+         keep their own colors.
          Deliberately NOT wrapped in @media (hover:hover)/(pointer:fine):
          that gate silently disabled hover on touch-capable laptops and any
          browser reporting a coarse pointer, even with a mouse attached.
@@ -360,30 +362,30 @@
       .prefoot div span{transition:color .18s ease}
       details.acc summary,details.faq summary{transition:background-color .18s ease}
       table.sheet tbody tr{transition:background-color .18s ease}
-      .bcard:hover,.bcard.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;border-color:var(--coral);box-shadow:0 0 0 2px var(--coral),inset 0 4px 0 var(--coral),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);z-index:2}
-      .bcard:hover .ic,.bcard.is-hover .ic{background:var(--coral);border-color:var(--coral-deep);transform:scale(1.14)}
+      .bcard:hover,.bcard.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;border-color:var(--navy);box-shadow:0 0 0 2px var(--navy),inset 0 4px 0 var(--navy),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);z-index:2}
+      .bcard:hover .ic,.bcard.is-hover .ic{border-color:var(--navy);transform:scale(1.14)}
       .bcard:hover h3,.bcard.is-hover h3{color:var(--coral-deep)}
       .bcard:hover p,.bcard.is-hover p{color:var(--ink)}
-      .xcard:hover,.xcard.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--coral),inset 0 4px 0 var(--coral),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--coral);z-index:2}
+      .xcard:hover,.xcard.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--navy),inset 0 4px 0 var(--navy),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--navy);z-index:2}
       .xcard:hover h3,.xcard.is-hover h3{color:var(--coral-deep)}
       .xcard:hover p,.xcard.is-hover p{color:var(--ink)}
       .xcard:hover .go,.xcard.is-hover .go{transform:translateX(6px);text-decoration:underline}
-      .xcard:focus-visible{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--coral),0 24px 44px rgba(15,42,74,.24);border-color:var(--coral);outline:2px solid var(--navy);outline-offset:2px}
-      .nitem:hover,.nitem.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--coral),inset 0 4px 0 var(--coral),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--coral);z-index:2}
-      .nitem:hover .n,.nitem.is-hover .n{background:var(--coral);border-color:var(--coral-deep);color:#fff;transform:scale(1.1)}
+      .xcard:focus-visible{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--navy),0 24px 44px rgba(15,42,74,.24);border-color:var(--navy);outline:2px solid var(--navy);outline-offset:2px}
+      .nitem:hover,.nitem.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--navy),inset 0 4px 0 var(--navy),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--navy);z-index:2}
+      .nitem:hover .n,.nitem.is-hover .n{border-color:var(--navy);transform:scale(1.1)}
       .nitem:hover h3,.nitem.is-hover h3{color:var(--coral-deep)}
       .nitem:hover p,.nitem.is-hover p{color:var(--ink)}
-      .aud:hover,.aud.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--coral),inset 0 4px 0 var(--coral),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--coral);z-index:2}
+      .aud:hover,.aud.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--navy),inset 0 4px 0 var(--navy),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--navy);z-index:2}
       .aud:hover h3,.aud.is-hover h3{color:var(--coral-deep)}
       .aud:hover p,.aud.is-hover p{color:var(--ink)}
-      .get:hover,.get.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--coral),inset 0 4px 0 var(--coral),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--coral);z-index:2}
+      .get:hover,.get.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--navy),inset 0 4px 0 var(--navy),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--navy);z-index:2}
       .get:hover b,.get.is-hover b{color:var(--coral-deep)}
       .get:hover span,.get.is-hover span{color:var(--ink)}
-      .pcol:hover,.pcol.is-hover{transform:translateY(-8px) scale(1.015);background:#fff3ef;box-shadow:0 0 0 2px var(--coral),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--coral);z-index:2}
+      .pcol:hover,.pcol.is-hover{transform:translateY(-8px) scale(1.015);background:#fff3ef;box-shadow:0 0 0 2px var(--navy),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--navy);z-index:2}
       .pcol:hover .pname,.pcol.is-hover .pname{color:var(--coral-deep)}
-      .pcol.hot:hover,.pcol.hot.is-hover{border-color:var(--coral-deep)}
-      .vscol:hover,.vscol.is-hover{transform:translateY(-8px) scale(1.015);background:#fff3ef;box-shadow:0 0 0 2px var(--coral),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--coral);z-index:2}
-      .vscol.hot:hover,.vscol.hot.is-hover{transform:translateY(-16px) scale(1.015);border-color:var(--coral-deep)}
+      .pcol.hot:hover,.pcol.hot.is-hover{border-color:var(--navy)}
+      .vscol:hover,.vscol.is-hover{transform:translateY(-8px) scale(1.015);background:#fff3ef;box-shadow:0 0 0 2px var(--navy),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--navy);z-index:2}
+      .vscol.hot:hover,.vscol.hot.is-hover{transform:translateY(-16px) scale(1.015);border-color:var(--navy)}
       .stat:hover,.stat.is-hover{background:var(--blue-soft)}
       .stat:hover b em,.stat.is-hover b em{color:var(--coral-deep)}
       .rowitem:hover{background:#e8eef6}
