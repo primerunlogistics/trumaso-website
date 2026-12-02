@@ -289,6 +289,10 @@
       .rowitem p{color:var(--ink-soft);max-width:64ch}
       .rowitem .go{font-weight:700;text-decoration:none;white-space:nowrap}
       .rowitem[id^="int-"]{scroll-margin-top:96px}
+      .intsec{border-top:2px solid var(--navy);padding:44px 0 10px;margin-top:44px;scroll-margin-top:96px}
+      .intsec .txt>p{color:var(--ink-soft);margin-top:14px}
+      .intsec .txt>p b{color:var(--navy)}
+      .intsec h2 .tagchip{vertical-align:middle;margin-left:10px}
       .tagchip{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.32rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft);background:var(--pale-3);white-space:nowrap}
       .tagchip.live{color:var(--green);border-color:#bcd8ba;background:var(--green-soft)}
 
@@ -2800,14 +2804,188 @@
         </g>
       </svg>
 
+      <div class="intsec" id="int-dat">
+        <div class="split" style="align-items:start">
+          <div class="txt">
+            <span class="eyebrow blue">Load boards</span>
+            <h2 class="mt-s">DAT — load boards <span class="tagchip live">Live</span></h2>
+            <p>Your DAT board, already costed. Loads land on your Trumaso board with the profit worked out — not just the gross.</p>
+            <ul class="ticks">
+              <li><b>Loads pulled in</b> — postings from your own DAT account arrive straight onto your board</li>
+              <li><b>Costed on arrival</b> — fuel, driver pay, factoring, maintenance and insurance, on all miles including deadhead</li>
+              <li><b>Ranked by profit tier</b> — Excellent down to Loss, with the Break-Even Floor on every load</li>
+              <li><b>Backhaul checked</b> — deadhead and the destination's outbound market are judged before you book, so a strong rate into a dead market gets flagged</li>
+            </ul>
+            <p><b>What flows:</b> Load postings flow one way — from DAT into Trumaso. Your DAT login stays inside your own company; nothing is pooled or shared with other carriers.</p>
+            <p><b>What you'll need:</b> Your own DAT account, connected inside your company in Trumaso.</p>
+          </div>
+          <div class="vis">
+            <div class="mock">
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">DAT — LOAD IMPORT</span><span class="r">Sample data</span></div>
+              <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Pulling loads from your DAT account…</span></div>
+              <div class="ledger" style="border:0;box-shadow:none">
+                <div class="lhead"><b>Latest arrivals</b><span class="tier tier-ex">Excellent</span></div>
+                <div class="lrow"><span>Load #890 — Dallas, TX → Houston, TX</span><span class="num">$2,850</span></div>
+                <div class="lrow"><span>Net after full costing</span><span class="num">+$1,582</span></div>
+                <div class="lrow total"><span>Break-Even Floor</span><span class="num">$489</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="intsec" id="int-eld">
+        <div class="split" style="align-items:start">
+          <div class="txt">
+            <span class="eyebrow blue">ELD &amp; telematics</span>
+            <h2 class="mt-s">Geotab · Motive · Samsara <span class="tagchip live">Live · Geotab</span></h2>
+            <p>Live locations and mileage from your own ELD account — feeding the dispatch board, the customer tracking page and your IFTA numbers.</p>
+            <ul class="ticks">
+              <li><b>Locations on the board</b> — every truck's live position on the dispatch board and on the customer tracking link</li>
+              <li><b>Miles &amp; hours synced</b> — odometer miles and engine hours land on each truck's record automatically</li>
+              <li><b>Jurisdiction miles captured</b> — state-by-state miles feed IFTA and weight-distance reporting as you run</li>
+              <li><b>Geotab live today</b> — Geotab is the live connection; Motive and Samsara connect through the same per-company ELD setup</li>
+            </ul>
+            <p><b>What flows:</b> Location, odometer and engine-hour data flows from your ELD into Trumaso.</p>
+            <p><b>What you'll need:</b> Your own ELD account — Geotab today — connected per company.</p>
+          </div>
+          <div class="vis">
+            <div class="mock">
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">ELD — LIVE TRUCKS</span><span class="r">Sample data</span></div>
+              <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Syncing locations from your ELD…</span></div>
+              <div class="ledger" style="border:0;box-shadow:none">
+                <div class="lhead"><b>On the board now</b><span class="tagchip live">Live</span></div>
+                <div class="lrow"><span>Unit 101 — Dallas, TX</span><span class="num">Odometer synced</span></div>
+                <div class="lrow"><span>Unit 102 — Fort Worth, TX</span><span class="num">Engine hours synced</span></div>
+                <div class="lrow total"><span>Jurisdiction miles</span><span class="num">Feeding IFTA</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="intsec" id="int-factoring">
+        <div class="split" style="align-items:start">
+          <div class="txt">
+            <span class="eyebrow blue">Factoring</span>
+            <h2 class="mt-s">OTR Solutions — factoring <span class="tagchip live">Live</span></h2>
+            <p>Your factor in the loop before you book — and the packet assembled and sent when you deliver.</p>
+            <ul class="ticks">
+              <li><b>Approval checked first</b> — the broker is checked against your factor's approved list before a load is booked; unapproved brokers are flagged</li>
+              <li><b>Packet assembled on delivery</b> — invoice, rate confirmation, bill of lading and proof of delivery, pulled from the load's own filed documents</li>
+              <li><b>Sent from Trumaso</b> — the packet goes to your factor straight from the load, sent through your own mailbox</li>
+              <li><b>Submission tracked</b> — the load shows what's with the factor, so the office isn't guessing what's been sent</li>
+            </ul>
+            <p><b>What flows:</b> Broker approval is checked against your factor's list before booking; on delivery, the packet — invoice, rate confirmation, BOL and POD — flows from Trumaso to your factor.</p>
+            <p><b>What you'll need:</b> Your factoring account — OTR Solutions, or your own factor connected the same way.</p>
+          </div>
+          <div class="vis">
+            <div class="mock">
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">FACTORING PACKET — LOAD #890</span><span class="r">Sample data</span></div>
+              <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Assembling from the load's filed documents…</span></div>
+              <div class="ledger" style="border:0;box-shadow:none">
+                <div class="lhead"><b>Packet contents</b><span class="tier tier-ex">Complete</span></div>
+                <div class="lrow"><span>Invoice #1042</span><span class="num">$2,850</span></div>
+                <div class="lrow"><span>Rate confirmation · BOL · POD</span><span class="num">Filed</span></div>
+                <div class="lrow total"><span>Status</span><span class="num">Submitted to factor</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="intsec" id="int-quickbooks">
+        <div class="split" style="align-items:start">
+          <div class="txt">
+            <span class="eyebrow blue">Accounting</span>
+            <h2 class="mt-s">QuickBooks — accounting <span class="tagchip">Connect yours</span></h2>
+            <p>The books and the board as one set of numbers — set up once, with your own QuickBooks Online account.</p>
+            <ul class="ticks">
+              <li><b>Invoices carried over</b> — invoices raised in Trumaso are carried into QuickBooks, entered once instead of twice</li>
+              <li><b>Contacts matched</b> — broker and customer contacts stay the same records on both sides</li>
+              <li><b>Payments lined up</b> — payment status against an invoice lines up on both sides, so dispatch and the books agree</li>
+              <li><b>Month-end without re-typing</b> — the board is the source of the work; QuickBooks stays the ledger of record</li>
+            </ul>
+            <p><b>What flows:</b> When it's set up: invoices and contacts flow from Trumaso into QuickBooks, and payment status flows back the other way.</p>
+            <p><b>What you'll need:</b> Your own QuickBooks Online account. Setup is guided in Trumaso — you sign in with your own Intuit credentials and connect your company.</p>
+          </div>
+          <div class="vis">
+            <div class="mock">
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">QUICKBOOKS — CONNECTION</span><span class="r">Sample data</span></div>
+              <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Guided setup — connect your QuickBooks Online…</span></div>
+              <div class="ledger" style="border:0;box-shadow:none">
+                <div class="lhead"><b>What connects</b><span class="tagchip">Connect yours</span></div>
+                <div class="lrow"><span>Invoices</span><span class="num">Trumaso → QuickBooks</span></div>
+                <div class="lrow"><span>Contacts</span><span class="num">Trumaso → QuickBooks</span></div>
+                <div class="lrow total"><span>Payment status</span><span class="num">QuickBooks → Trumaso</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="intsec" id="int-bank-fuel">
+        <div class="split" style="align-items:start">
+          <div class="txt">
+            <span class="eyebrow blue">Banking &amp; fuel</span>
+            <h2 class="mt-s">Bank &amp; fuel cards <span class="tagchip">Connect yours</span></h2>
+            <p>What actually hit the account, matched against what the board says — so reconciliation is a review, not a hunt.</p>
+            <ul class="ticks">
+              <li><b>Transactions imported</b> — bank activity comes in automatically through Plaid; no statement uploads, no manual entry</li>
+              <li><b>Matched for reconciliation</b> — deposits and payments are matched against loads, invoices, fuel and expenses</li>
+              <li><b>Fuel per truck</b> — fuel-card purchases land as per-truck expenses, with the card discount tracked on each purchase</li>
+              <li><b>Exceptions stay visible</b> — anything that doesn't match sits in a review list until the office clears it</li>
+            </ul>
+            <p><b>What flows:</b> Transactions flow from your bank into Trumaso through Plaid's read-only connection; fuel-card purchases flow in from your card program as per-truck expenses.</p>
+            <p><b>What you'll need:</b> Your company bank login, connected through Plaid, and your fuel-card account.</p>
+          </div>
+          <div class="vis">
+            <div class="mock">
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">RECONCILIATION — THIS WEEK</span><span class="r">Sample data</span></div>
+              <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Importing bank activity via Plaid…</span></div>
+              <div class="ledger" style="border:0;box-shadow:none">
+                <div class="lhead"><b>Matched automatically</b><span class="tagchip live">Live</span></div>
+                <div class="lrow"><span>Deposit — Invoice #1042</span><span class="num">$2,850</span></div>
+                <div class="lrow"><span>Fuel — Unit 101, discount tracked</span><span class="num">Matched</span></div>
+                <div class="lrow total"><span>Waiting for review</span><span class="num">0 lines</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="intsec" id="int-mailbox">
+        <div class="split" style="align-items:start">
+          <div class="txt">
+            <span class="eyebrow blue">Email</span>
+            <h2 class="mt-s">Your own mailbox <span class="tagchip">Connect yours</span></h2>
+            <p>Every email Trumaso sends goes out as your company — from your domain, and replies come back to your inbox.</p>
+            <ul class="ticks">
+              <li><b>Sent from your domain</b> — invoices, rate confirmations and alerts carry your company address, never a Trumaso one</li>
+              <li><b>Tracking updates</b> — broker tracking updates send from the same mailbox your brokers already know</li>
+              <li><b>Factoring packets</b> — packets go to your factor from your mailbox, like everything else you send them</li>
+              <li><b>Replies come home</b> — brokers and customers reply to you; answers land in your inbox, not a platform one</li>
+            </ul>
+            <p><b>What flows:</b> Outbound platform mail is sent through your own connected mailbox; replies return to your inbox.</p>
+            <p><b>What you'll need:</b> Your company mailbox — Microsoft 365 or any SMTP mailbox — connected in Settings.</p>
+          </div>
+          <div class="vis">
+            <div class="mock">
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">SENT — FROM YOUR DOMAIN</span><span class="r">Sample data</span></div>
+              <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Sending through your company mailbox…</span></div>
+              <div class="ledger" style="border:0;box-shadow:none">
+                <div class="lhead"><b>Recent sends</b><span class="tagchip">Your domain</span></div>
+                <div class="lrow"><span>Invoice #1042 → broker</span><span class="num">From your domain</span></div>
+                <div class="lrow"><span>Tracking update — Load #890</span><span class="num">From your domain</span></div>
+                <div class="lrow total"><span>Sent as Trumaso</span><span class="num">Never</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="rows mt-l">
-        <div class="rowitem" id="int-dat"><h3>DAT — load boards</h3><p>Pull DAT loads straight onto your board, where they're costed and tiered like everything else. Post your trucks back. Your DAT account, your credentials.</p><span class="tagchip live">Live</span></div>
-        <div class="rowitem" id="int-eld"><h3>Geotab — ELD &amp; telematics</h3><p>Live truck locations on the dispatch board, mileage feeding IFTA, and ELD sync from your own MyGeotab database.</p><span class="tagchip live">Live</span></div>
         <div class="rowitem"><h3>Motive &amp; Samsara — ELD</h3><p>The same live locations, mileage and HOS context from your Motive or Samsara account, connected per company.</p><span class="tagchip">Connect yours</span></div>
-        <div class="rowitem" id="int-factoring"><h3>OTR Solutions — factoring</h3><p>Broker approval flags checked against your factor before you book, invoices submitted for factoring, payment status tracked. Other factors connect the same way.</p><span class="tagchip live">Live</span></div>
-        <div class="rowitem" id="int-quickbooks"><h3>QuickBooks — accounting</h3><p>Invoices and contacts sync to your QuickBooks, so the books match the board without double entry at month-end.</p><span class="tagchip">Connect yours</span></div>
-        <div class="rowitem" id="int-bank-fuel"><h3>Bank &amp; fuel cards</h3><p>Bank connections (via Plaid) and fuel-card imports keep expenses, fuel discounts and settlements reconciled against what actually hit the account.</p><span class="tagchip">Connect yours</span></div>
-        <div class="rowitem" id="int-mailbox"><h3>Your own mailbox</h3><p>Rate confirmations, invoices and alerts send from <b>your</b> company domain — never a shared platform address your brokers don't recognize.</p><span class="tagchip">Connect yours</span></div>
         <div class="rowitem"><h3>More load boards</h3><p>Truckstop, 123Loadboard, C.H. Robinson, Uber Freight and Amazon Relay connect per company, API-first, as your accounts allow.</p><span class="tagchip">Connect yours</span></div>
       </div>
 
