@@ -440,7 +440,7 @@
       .prefoot div span{display:block;font-weight:500;color:#93a9c4;font-size:.82rem;margin-top:3px}
       footer.site a{color:#dbe5f1;text-decoration:none}
       footer.site a:hover{color:#fff;text-decoration:underline}
-      .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;gap:32px;padding-top:38px}
+      .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr 1fr;gap:28px;padding-top:38px}
       .foot-grid h4{color:#fff;font-size:.92rem;margin:0 0 12px;font-weight:700}
       .foot-grid ul{list-style:none;margin:0;padding:0}
       .foot-grid li{margin-bottom:4px}
@@ -455,7 +455,19 @@
       .intchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
       .prose p{color:var(--ink-soft);margin-top:14px;max-width:72ch}
       .prose h3{margin-top:30px}
-      .prose ul{color:var(--ink-soft);max-width:72ch}
+      .prose ul,.prose ol{color:var(--ink-soft);max-width:72ch;margin-top:10px;padding-left:1.4rem}
+      .prose li{margin-top:6px}
+      .prose li b{color:var(--navy)}
+      .prose .sheet{margin-top:16px}
+      .legal-summary{border:1px solid #f2c0b5;background:var(--blue-soft);border-radius:10px;padding:18px 20px;color:var(--ink);max-width:72ch}
+      .legal-summary .ls-label{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--coral-deep);display:block;margin-bottom:6px}
+      .legal-summary p{color:var(--ink);margin-top:0;max-width:none}
+      .legal-meta{font-size:.92rem}
+      .legal-cross{margin-top:44px;border-top:2px solid var(--navy);padding-top:20px;max-width:72ch}
+      .legal-cross b{color:var(--navy);display:block;font-size:.95rem}
+      .legal-cross nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+      .legal-cross a{font-weight:700;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--navy);padding:.55rem .85rem;border-radius:999px;font-size:.9rem;min-height:2.25rem;display:inline-flex;align-items:center}
+      .legal-cross a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
 
       /* ---------- live automation animations ---------- */
       @keyframes cyc{0%{opacity:0;transform:translateY(10px)}2%{opacity:1;transform:none}86%{opacity:1;transform:none}95%,100%{opacity:0;transform:none}}
@@ -3679,24 +3691,72 @@
     <div class="wrap">
       <span class="eyebrow">Legal</span>
       <h1 style="margin-top:16px">Privacy Policy</h1>
-      <p class="lede">How Trumaso handles your company's data. Plain version first: your data is yours, it is never sold, and companies on Trumaso are fully isolated from each other.</p>
+      <p class="lede">How Trumaso handles your company's data — what we collect, why, who it is shared with, and the choices you have.</p>
     </div>
   </div>
   <div class="band band-white">
     <div class="wrap prose">
-      <p><b style="color:var(--navy)">Last updated:</b> December 2026. Questions about this policy: <a href="mailto:sales@trumaso.com">sales@trumaso.com</a>.</p>
-      <h3>What we collect</h3>
-      <p>Account information you provide (company name, users, contact details), the operational data you enter or import (loads, trucks, drivers, brokers, invoices, expenses), and the data that flows through integrations you connect (for example ELD locations from your own ELD account, or transactions from your own bank connection).</p>
-      <h3>How we use it</h3>
-      <p>Only to run your operation in Trumaso: costing and dispatching loads, generating invoices and settlements, tracking compliance, and providing support. We do not sell your data, share it with other Trumaso customers, or use it to train models for anyone else's benefit.</p>
-      <h3>Your integrations, your credentials</h3>
-      <p>Connections to DAT, ELD providers, factoring companies, QuickBooks, banks and mailboxes are made with your own accounts and can be disconnected by you at any time. Disconnecting stops the data flow immediately.</p>
-      <h3>Isolation and security</h3>
-      <p>Each company's data is scoped to that company at the database level. Access is role-based within your company — for example, drivers see only their own loads and pay, and never company profit figures.</p>
-      <h3>Export and deletion</h3>
-      <p>You can export your loads, brokers, trucks and history to CSV at any time. If you close your account, you may request deletion of your company's data; backups age out on a fixed schedule.</p>
-      <h3>Cookies</h3>
-      <p>The Trumaso application uses cookies and similar storage only where needed to keep you signed in and remember your preferences. This marketing site sets no advertising trackers.</p>
+      <div class="legal-summary"><span class="ls-label">Plain-Language Summary</span><p>Your data is yours. It is never sold, never shared with other Trumaso customers, and every company's data is isolated from every other company's. This policy explains exactly what we collect, why, and the choices you have.</p></div>
+      <p class="legal-meta"><b style="color:var(--navy)">Last updated:</b> December 1, 2026 &nbsp;·&nbsp; <b style="color:var(--navy)">Contact:</b> <a href="mailto:sales@trumaso.com">sales@trumaso.com</a></p>
+
+      <h3>1. Who We Are</h3>
+      <p>Trumaso is a transportation management system (TMS) for motor carriers, provided as a multi-tenant subscription platform. This policy covers the Trumaso website and platform.</p>
+      <p>For the account information of the company that subscribes, Trumaso is the data controller. For the operational data a carrier enters about its own drivers, customers, brokers and loads, the carrier is the controller and Trumaso acts only as its processor — see the <a href="#/dpa">Data Processing Addendum</a>.</p>
+
+      <h3>2. Information We Collect</h3>
+      <ol>
+        <li><b>Account and company information</b> — company name, users' names and usernames, email addresses, phone numbers, and company profile details you provide.</li>
+        <li><b>Operational data you enter or import</b> — loads, trucks, trailers, drivers, brokers, customers, invoices, expenses, fuel records, and the documents and receipts you upload.</li>
+        <li><b>Location and telematics data</b> — when you connect an ELD or telematics provider (such as Geotab) from your own account, vehicle GPS location, mileage, engine hours and fault data flow into your Trumaso account.</li>
+        <li><b>Integration data</b> — only what a connection you switch on needs: files in a Google Drive you connect, bank transactions through Plaid, load-board data from your load-board account, and fuel price files you import.</li>
+        <li><b>Payment information</b> — handled by our payment processor; we do not store full card numbers.</li>
+        <li><b>Usage and device data</b> — sign-ins, activity logs, IP address, browser and device information, used for security and reliability.</li>
+        <li><b>Communications</b> — messages and email sent through the platform and support correspondence.</li>
+      </ol>
+
+      <h3>3. How We Use Information</h3>
+      <p>We use information to operate, secure and support the service; to provide its features (dispatch, load costing, compliance tracking, invoicing, fuel planning and reporting); to send service messages; to improve the product using aggregated, de-identified data; and to comply with the law.</p>
+      <p>We do not sell personal information. We do not use your operational data for advertising, and we never share it with other Trumaso customers.</p>
+
+      <h3>4. Company Isolation</h3>
+      <p>Trumaso is multi-tenant: every company's data is separated by company account, and a user can only ever access their own company's data. Access inside a company is controlled by the roles and permissions the company's administrators set.</p>
+
+      <h3>5. How We Share Information</h3>
+      <ul>
+        <li>With service providers (subprocessors) that host and run the platform under contract — listed in the <a href="#/dpa">Data Processing Addendum</a>;</li>
+        <li>At your direction, for example when you email an invoice or connect an integration;</li>
+        <li>When required by law, court order, or to protect rights and safety; and</li>
+        <li>In a business transfer such as a merger or sale, with notice to account owners.</li>
+      </ul>
+      <p>Otherwise we do not disclose your data.</p>
+
+      <h3>6. AI Features</h3>
+      <p>Some features use AI providers to extract, summarize and answer questions about your data. Data is sent only as needed for the feature you used, under the provider's commercial terms, and is not used to train public models. AI output can be inaccurate — verify it before acting on it.</p>
+
+      <h3>7. Security</h3>
+      <p>Data is encrypted in transit (TLS) and at rest with our cloud providers. Credentials for integrations you connect are encrypted with AES-256-GCM in a dedicated credential vault and are never displayed after entry. Access is role-based, company data is isolated per company, and we maintain backups.</p>
+      <p>No system is perfectly secure; protect your password and tell us at once about suspected unauthorized access.</p>
+
+      <h3>8. Retention</h3>
+      <p>We keep your data while your account is active. You can export your data from the platform. When you ask us to delete your account or data, we delete or anonymize it within 30 days; backups are purged on their normal cycle within a further 30 days, except records we are legally required to keep.</p>
+
+      <h3>9. Your Rights</h3>
+      <p>You may request access, correction, deletion and export of your personal information by writing to <a href="mailto:sales@trumaso.com">sales@trumaso.com</a>. Where privacy laws such as the California CCPA/CPRA or the GDPR apply, we honor the rights they provide — to know, delete, correct and receive a copy of your information, and to be free from discrimination for exercising them. We do not sell or share personal information.</p>
+      <p>We respond within 45 days (30 days where the GDPR applies). If you are a driver or employee of a carrier that uses Trumaso, contact your employer first; we support them as their processor.</p>
+
+      <h3>10. Cookies</h3>
+      <p>See the <a href="#/cookies">Cookie Policy</a> — the platform uses only the cookies it needs to work.</p>
+
+      <h3>11. Children</h3>
+      <p>Trumaso is a business service and is not directed to anyone under 18.</p>
+
+      <h3>12. Changes</h3>
+      <p>We will post changes on this page with a new date, and give notice in the product or by email for material changes.</p>
+
+      <h3>13. Contact</h3>
+      <p>Questions about this policy or your information: <a href="mailto:sales@trumaso.com">sales@trumaso.com</a>.</p>
+
+      <div class="legal-cross"><b>More Legal</b><nav><a href="#/terms">Terms of Service →</a><a href="#/dpa">Data Processing Addendum →</a><a href="#/cookies">Cookie Policy →</a></nav></div>
     </div>
   </div>
 </section>
@@ -3707,26 +3767,172 @@
     <div class="wrap">
       <span class="eyebrow">Legal</span>
       <h1 style="margin-top:16px">Terms of Service</h1>
-      <p class="lede">The short, readable version of the deal between Trumaso and the carriers who run on it.</p>
+      <p class="lede">The agreement between Trumaso and the companies that run on it — accounts, billing, your data, acceptable use, and liability.</p>
     </div>
   </div>
   <div class="band band-white">
     <div class="wrap prose">
-      <p><b style="color:var(--navy)">Last updated:</b> December 2026. Questions: <a href="mailto:sales@trumaso.com">sales@trumaso.com</a>.</p>
-      <h3>The service</h3>
-      <p>Trumaso is a subscription software service for motor carriers. Plans are priced per truck: a free tier for fleets of up to 2 trucks, a 15-day full-feature trial, and paid brackets for fleets of 3–10, 11–25, 26–50 and 50+ trucks. Your exact paid rate is confirmed in writing before your first payment.</p>
-      <h3>Your data</h3>
-      <p>Your company's data remains yours. You grant us only the rights needed to operate the service for you. You may export your data at any time, and leaving the service does not forfeit it.</p>
-      <h3>Acceptable use</h3>
+      <div class="legal-summary"><span class="ls-label">Plain-Language Summary</span><p>The short version: your data stays yours, plans are priced per truck with a free tier and a 15-day trial, figures in the product are estimates to verify, and either side can end the subscription.</p></div>
+      <p class="legal-meta"><b style="color:var(--navy)">Last updated:</b> December 1, 2026 &nbsp;·&nbsp; <b style="color:var(--navy)">Contact:</b> <a href="mailto:sales@trumaso.com">sales@trumaso.com</a></p>
+
+      <h3>1. The Deal</h3>
+      <p>By creating an account or using Trumaso you accept these Terms for your company and bind it to them. Trumaso is a business service; you must be 18 or older and authorized to act for your company.</p>
+
+      <h3>2. Accounts</h3>
+      <p>Provide accurate information, keep your credentials confidential, and remain responsible for activity under your account. Tell us promptly about unauthorized use.</p>
+
+      <h3>3. Plans, Trials and Billing</h3>
+      <p>The free tier covers fleets of up to 2 trucks. Paid plans are priced per truck in brackets of 3–10, 11–25, 26–50 and 50+ trucks. Every new company gets a 15-day full-feature trial; no payment card is required for the trial. Your exact paid rate is confirmed in writing before your first payment.</p>
+      <p>Paid billing runs through our payment processor when enabled; fees are in US dollars and exclude taxes. We may change prices on 30 days' notice. If a payment fails, we may suspend access after notice and a reasonable grace period. Fees already paid are non-refundable except where the law requires or we agree in writing.</p>
+
+      <h3>4. Your Data</h3>
+      <p>Your company's data remains yours. You grant Trumaso only the rights needed to host, process, back up and display it to operate the service. You are responsible for having the right to enter data about your drivers, customers and other people, and for informing them as the law requires. If you give us feedback, we may use it without restriction or payment.</p>
+
+      <h3>5. Acceptable Use</h3>
+      <p>Use Trumaso only for lawful purposes. Do not interfere with the service, probe its security without authorization, upload malware, or reverse engineer it except where the law allows.</p>
+      <p>Each carrier remains responsible for its own regulatory compliance — including FMCSA and DOT requirements and tax filings such as IFTA. Trumaso provides tools, calculations and reminders; it does not guarantee compliance.</p>
+
+      <h3>6. Integrations and Third Parties</h3>
+      <p>Connections to other services (ELD and telematics, load boards, banks, accounting, email, maps, storage) run through your own accounts with those providers; their terms and privacy policies apply to them. We are not responsible for third-party services or for the accuracy of data they return.</p>
+
+      <h3>7. Estimates and AI Output</h3>
+      <p>Profit figures, rate guidance, fuel prices, arrival estimates and AI-generated answers in Trumaso are estimates provided for planning. They can be wrong, incomplete or out of date. Verify them before you book a load, buy fuel, send an invoice or file anything.</p>
+
+      <h3>8. Availability</h3>
+      <p>We work to keep Trumaso available and reliable but do not guarantee uninterrupted service; maintenance, provider outages and factors outside our control can interrupt it. Features may change, and beta features may be withdrawn, with reasonable notice where practical.</p>
+
+      <h3>9. Warranty Disclaimer</h3>
+      <p>To the maximum extent permitted by law, Trumaso is provided "as is" and "as available" without warranties of any kind, express or implied.</p>
+
+      <h3>10. Limitation of Liability</h3>
+      <p>To the maximum extent permitted by law, Trumaso is not liable for indirect, incidental, special or consequential damages, including lost profits or lost loads. Our total liability for any claim is capped at the amounts you paid for the service in the 12 months before the claim — or $100 if you paid nothing.</p>
+
+      <h3>11. Indemnification</h3>
+      <p>You agree to cover claims, damages and costs arising from your freight operations, your data, or your misuse of the service.</p>
+
+      <h3>12. Term and Termination</h3>
+      <p>You may cancel at any time. We may suspend or end access for breach of these Terms or non-payment, with notice where practical. For 30 days after termination you may export your data; after that we delete it as described in the <a href="#/privacy">Privacy Policy</a>. Sections that by their nature should survive — data ownership, disclaimers, liability and indemnity — survive termination.</p>
+
+      <h3>13. General</h3>
+      <p>These Terms are governed by the laws of the State of Texas, and disputes will be resolved in the state or federal courts located in Texas. These Terms, the <a href="#/privacy">Privacy Policy</a> and the <a href="#/dpa">Data Processing Addendum</a> are the entire agreement about the service. If a part is unenforceable, the rest stands. We may assign these Terms in a business transfer; you may not assign them without our written consent. Notices: <a href="mailto:sales@trumaso.com">sales@trumaso.com</a>. We may update these Terms; material changes get notice in the product or by email, and continuing to use Trumaso after they take effect means you accept them.</p>
+
+      <div class="legal-cross"><b>More Legal</b><nav><a href="#/privacy">Privacy Policy →</a><a href="#/dpa">Data Processing Addendum →</a><a href="#/cookies">Cookie Policy →</a></nav></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= DATA PROCESSING ADDENDUM ============================= -->
+<section class="page" id="page-dpa">
+  <div class="phero">
+    <div class="wrap">
+      <span class="eyebrow">Legal</span>
+      <h1 style="margin-top:16px">Data Processing Addendum</h1>
+      <p class="lede">How Trumaso handles your company's data as your processor — roles, security measures, subprocessors, and breach notification.</p>
+    </div>
+  </div>
+  <div class="band band-white">
+    <div class="wrap prose">
+      <div class="legal-summary"><span class="ls-label">What This Is</span><p>This Addendum explains how Trumaso handles your company's data as your processor. It is part of the Terms of Service.</p></div>
+      <p class="legal-meta"><b style="color:var(--navy)">Last updated:</b> December 1, 2026 &nbsp;·&nbsp; <b style="color:var(--navy)">Contact:</b> <a href="mailto:sales@trumaso.com">sales@trumaso.com</a></p>
+
+      <h3>1. Roles</h3>
+      <p>Your company is the controller (and a "business" under the CCPA); Trumaso is the processor (a "service provider"). This Addendum covers the operational data you and your users enter or connect — records about your drivers and staff, your customers and broker contacts, loads, vehicles and locations.</p>
+
+      <h3>2. What We Process</h3>
+      <p><b>Categories of people:</b> your staff and drivers; your customers' and brokers' contacts.</p>
+      <p><b>Categories of data:</b> contact details, operational records (loads, invoices, expenses), vehicle and telematics data including GPS location from providers you connect, and documents you upload.</p>
+      <p>We process it only to provide the service, for as long as your subscription lasts.</p>
+
+      <h3>3. Our Obligations</h3>
+      <p>We process your data only on your documented instructions — which are your use of the service and your settings — unless the law requires otherwise. Our personnel are bound by confidentiality. We will not use your data for our own purposes beyond operating, securing and supporting the service.</p>
+
+      <h3>4. Security Measures</h3>
       <ul>
-        <li>Use Trumaso for your own company's operations; accounts and logins are per company.</li>
-        <li>Don't attempt to access another company's data — isolation is enforced, and attempts are logged.</li>
-        <li>You're responsible for the accuracy of rates, costs and filings you produce with the software; Trumaso's calculations are decision support, not tax or legal advice.</li>
+        <li>Encryption in transit (TLS) and at rest with our cloud providers;</li>
+        <li>Integration credentials encrypted with AES-256-GCM in a dedicated vault and never displayed;</li>
+        <li>Strict per-company data isolation in a multi-tenant design;</li>
+        <li>Role-based access control;</li>
+        <li>Activity logging; and</li>
+        <li>Regular backups.</li>
       </ul>
-      <h3>Trials and billing</h3>
-      <p>Trials run 15 days with full features and require no payment card. When a trial ends, fleets of 1–2 trucks move to the free tier automatically; larger fleets choose a paid bracket. Paid plans are billed monthly per truck in the fleet, and you can cancel at any time — cancellation stops future billing, and your data remains exportable.</p>
-      <h3>Availability and liability</h3>
-      <p>We work to keep Trumaso available around the clock and back it with regular backups, but the service is provided "as is" without warranties beyond those required by law. To the extent permitted by law, liability is limited to the amounts you paid in the twelve months before a claim.</p>
+
+      <h3>5. Subprocessors</h3>
+      <p>We use the following providers under contract. Those marked "when connected" process data only if you switch that integration on.</p>
+      <div class="scroll-x"><table class="sheet">
+        <thead><tr><th>Provider</th><th>Purpose</th><th>Location</th></tr></thead>
+        <tbody>
+          <tr><td><b>Render</b></td><td>Application hosting</td><td>United States</td></tr>
+          <tr><td><b>Neon</b></td><td>Database hosting</td><td>United States</td></tr>
+          <tr><td><b>Google</b></td><td>Drive storage and Maps, when connected</td><td>United States</td></tr>
+          <tr><td><b>Geotab</b></td><td>ELD and telematics, when connected</td><td>Canada and United States</td></tr>
+          <tr><td><b>Plaid</b></td><td>Bank account data, when connected</td><td>United States</td></tr>
+          <tr><td><b>Groq</b></td><td>AI features</td><td>United States</td></tr>
+          <tr><td><b>Microsoft</b></td><td>Email delivery</td><td>United States</td></tr>
+        </tbody>
+      </table></div>
+      <p>We will give notice of subprocessor changes by updating this page and, for material changes, by email to the account owner; you may object on reasonable data-protection grounds.</p>
+
+      <h3>6. Data Subject Requests</h3>
+      <p>If a driver, employee or contact asks you to access, correct or delete their information, we will assist you promptly with the tools and support reasonably needed to respond.</p>
+
+      <h3>7. Breach Notification</h3>
+      <p>We will notify the account owner without undue delay — and within 72 hours of confirming a personal-data breach affecting your data — with the details we have and the steps we are taking.</p>
+
+      <h3>8. Return and Deletion</h3>
+      <p>You can export your data at any time during the subscription. After termination, on your request we delete your data within 30 days (backups purge within a further 30 days), except records the law requires us to keep.</p>
+
+      <h3>9. CCPA Service-Provider Terms</h3>
+      <p>We do not sell or share your personal information; we do not retain, use or disclose it outside providing the service or as the law permits.</p>
+
+      <h3>10. Audits and Information</h3>
+      <p>On reasonable request we will provide the information needed to demonstrate our compliance with this Addendum.</p>
+
+      <h3>11. Location of Processing</h3>
+      <p>Your data is stored and processed in the United States (and, for a connected telematics provider, Canada) as listed above.</p>
+
+      <div class="legal-cross"><b>More Legal</b><nav><a href="#/privacy">Privacy Policy →</a><a href="#/terms">Terms of Service →</a><a href="#/cookies">Cookie Policy →</a></nav></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= COOKIE POLICY ============================= -->
+<section class="page" id="page-cookies">
+  <div class="phero">
+    <div class="wrap">
+      <span class="eyebrow">Legal</span>
+      <h1 style="margin-top:16px">Cookie Policy</h1>
+      <p class="lede">The cookies Trumaso uses, what each one does, and how to control them.</p>
+    </div>
+  </div>
+  <div class="band band-white">
+    <div class="wrap prose">
+      <div class="legal-summary"><span class="ls-label">Short Version</span><p>Trumaso uses only the cookies the service needs to work. No advertising cookies, no cross-site tracking.</p></div>
+      <p class="legal-meta"><b style="color:var(--navy)">Last updated:</b> December 1, 2026 &nbsp;·&nbsp; <b style="color:var(--navy)">Contact:</b> <a href="mailto:sales@trumaso.com">sales@trumaso.com</a></p>
+
+      <h3>1. What Cookies Are</h3>
+      <p>Cookies are small files a browser stores so a site can remember you between pages.</p>
+
+      <h3>2. What We Use</h3>
+      <div class="scroll-x"><table class="sheet">
+        <thead><tr><th>Cookie / Storage</th><th>Purpose</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td><b>Session cookie</b></td><td>Keeps you signed in securely</td><td>Essential</td></tr>
+          <tr><td><b>Security cookie (CSRF token)</b></td><td>Protects your account from forged requests</td><td>Essential</td></tr>
+          <tr><td><b>Preference storage</b></td><td>Remembers display choices such as your theme</td><td>Functional</td></tr>
+        </tbody>
+      </table></div>
+      <p>The marketing website (trumaso.com) sets no tracking cookies.</p>
+
+      <h3>3. What We Do Not Use</h3>
+      <p>No advertising, remarketing or cross-site tracking cookies, and no third-party analytics cookies in the platform. If that ever changes, we will update this page first and ask for consent where the law requires it.</p>
+
+      <h3>4. Your Controls</h3>
+      <p>You can block or delete cookies in your browser settings; blocking the essential cookies will prevent sign-in and the platform will not work.</p>
+
+      <h3>5. Contact</h3>
+      <p>Questions about cookies: <a href="mailto:sales@trumaso.com">sales@trumaso.com</a>.</p>
+
+      <div class="legal-cross"><b>More Legal</b><nav><a href="#/privacy">Privacy Policy →</a><a href="#/terms">Terms of Service →</a><a href="#/dpa">Data Processing Addendum →</a></nav></div>
     </div>
   </div>
 </section>
@@ -3796,10 +4002,19 @@
           <li><a href="#/integrations/bank-fuel">Bank &amp; fuel cards</a></li>
         </ul>
       </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#/privacy">Privacy Policy</a></li>
+          <li><a href="#/terms">Terms of Service</a></li>
+          <li><a href="#/dpa">Data Processing Addendum</a></li>
+          <li><a href="#/cookies">Cookie Policy</a></li>
+        </ul>
+      </div>
     </div>
     <div class="foot-base">
       <span>© 2026 Trumaso. All rights reserved.</span>
-      <span><a href="#/privacy">Privacy Policy</a> · <a href="#/terms">Terms of Service</a> · Sample loads on this site use clearly-labelled demo data.</span>
+      <span><a href="#/privacy">Privacy Policy</a> · <a href="#/terms">Terms of Service</a> · <a href="#/dpa">Data Processing Addendum</a> · <a href="#/cookies">Cookie Policy</a> · Sample loads on this site use clearly-labelled demo data.</span>
     </div>
   </div>
 </footer>
@@ -3848,7 +4063,11 @@
     'privacy':{ title:'Privacy Policy | Trumaso',
                 desc:'How Trumaso handles your company\u2019s data: it is yours, it is never sold, and companies on Trumaso are fully isolated from each other.' },
     'terms':  { title:'Terms of Service | Trumaso',
-                desc:'The terms between Trumaso and the carriers who run on it: per-truck pricing, your data stays yours, 15-day trials with no card required.' }
+                desc:'The terms between Trumaso and the carriers who run on it: per-truck pricing, your data stays yours, 15-day trials with no card required.' },
+    'dpa':    { title:'Data Processing Addendum | Trumaso',
+                desc:'How Trumaso processes your company\u2019s data as your processor: per-company isolation, AES-256-GCM credential vault, subprocessors, 72-hour breach notification, and deletion within 30 days.' },
+    'cookies':{ title:'Cookie Policy | Trumaso',
+                desc:'Trumaso uses only the cookies the service needs to work: a session cookie, a CSRF security cookie, and preference storage. No advertising or cross-site tracking cookies.' }
   };
   var ALIAS = { 'features':'profitability', 'demo':'pricing', 'switch':'dispatch' };
   var NAVMAP = { 'compare-truckbase':'compare', 'compare-trucklogics':'compare', 'compare-ezloads':'compare' };
