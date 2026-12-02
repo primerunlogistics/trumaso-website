@@ -152,6 +152,7 @@
       .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
       .stack{position:relative}
       .stack .mock{position:relative;z-index:2}
+            @media (min-width:561px){ .hero-vis{padding-bottom:44px} }
       .stack::before{content:"";position:absolute;inset:auto -14px -14px 14px;height:100%;background:var(--pale-2);border-radius:12px;z-index:1}
       .pill{position:absolute;z-index:3;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);padding:.5rem .85rem;font-size:.84rem;font-weight:600;color:var(--navy);display:inline-flex;align-items:center;gap:8px}
       .pill .num{font-weight:600}
@@ -862,7 +863,7 @@
           <p class="hero-note">Full features for 15 days · free forever for fleets up to 2 trucks · no card to start</p>
         </div>
         <div>
-          <div class="stack">
+          <div class="stack hero-vis">
             <div class="mock" id="hero-board" role="img" aria-label="Trumaso load board showing loads ranked by profit tier: Dallas to Houston rated Excellent with net plus $1,582, Fort Worth to San Antonio Good, Dallas to Memphis Average, Irving to Oklahoma City a Loss, and Plano to Little Rock marked call for rate. Floating callouts show the Break-Even Floor of $489 and a Houston Destination Outlook of Strong.">
               <div class="mock-head">
                 <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -912,8 +913,8 @@
               <div class="board-foot"><span>Sorted by profit inside each tier — biggest money first.</span><span>Floor = break-even rate</span></div>
             </div>
             <span class="pill js-netpill" style="top:-18px;right:22px"><span class="dot" style="background:var(--green)"></span>Load #890 net <span class="num" style="color:var(--green)">+$1,582</span></span>
-            <span class="pill" style="bottom:52px;left:-20px">Break-Even Floor <span class="num js-floorval">$489</span> <small>· $1.62/mi</small></span>
-            <span class="pill" style="bottom:-18px;right:34px"><span class="dot" style="background:var(--coral)"></span>Destination Outlook — Houston <span class="num" style="color:var(--green)">STRONG</span></span>
+            <span class="pill" style="bottom:4px;left:-20px">Break-Even Floor <span class="num js-floorval">$489</span> <small>· $1.62/mi</small></span>
+            <span class="pill" style="bottom:4px;right:34px"><span class="dot" style="background:var(--coral)"></span>Destination Outlook — Houston <span class="num" style="color:var(--green)">STRONG</span></span>
           </div>
           <p class="small" style="margin-top:30px">The board above runs on clearly-labelled sample data. Your board shows your trucks, your fuel price, your drivers' pay basis.</p>
         </div>
