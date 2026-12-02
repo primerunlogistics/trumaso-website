@@ -288,6 +288,7 @@
       .rowitem h3{font-size:1.05rem}
       .rowitem p{color:var(--ink-soft);max-width:64ch}
       .rowitem .go{font-weight:700;text-decoration:none;white-space:nowrap}
+      .rowitem[id^="int-"]{scroll-margin-top:96px}
       .tagchip{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.32rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft);background:var(--pale-3);white-space:nowrap}
       .tagchip.live{color:var(--green);border-color:#bcd8ba;background:var(--green-soft)}
 
@@ -700,22 +701,22 @@
           <div class="dd">
             <button class="dd-btn" type="button">Who We Serve <span class="car">▾</span></button>
             <div class="dd-panel">
-              <a href="#/profitability" data-nav="profitability"><b>Fleet owners</b><span>Know the profit before you book</span></a>
+              <a href="#/fleet-owners" data-nav="fleet-owners"><b>Fleet owners</b><span>Know the profit before you book</span></a>
               <a href="#/dispatch" data-nav="dispatch"><b>Dispatchers</b><span>The best load is always on top</span></a>
               <a href="#/operations" data-nav="operations"><b>Operations managers</b><span>Every truck, one live board</span></a>
-              <a href="#/invoicing" data-nav="invoicing"><b>Bookkeepers</b><span>Invoices, factoring &amp; QuickBooks in sync</span></a>
+              <a href="#/bookkeepers" data-nav="bookkeepers"><b>Bookkeepers</b><span>Invoices, factoring &amp; QuickBooks in sync</span></a>
               <div class="dd-side"><b>Built for 1–500+ trucks.</b> Owner-operators to small fleets — if you dispatch it and bill it yourself, Trumaso fits.</div>
             </div>
           </div>
           <div class="dd">
             <button class="dd-btn" type="button">Integrations <span class="car">▾</span></button>
             <div class="dd-panel">
-              <a href="#/integrations" data-nav="integrations"><b>DAT</b><span>Load boards, pulled in &amp; costed</span></a>
-              <a href="#/integrations" data-nav="integrations"><b>Geotab · Motive · Samsara</b><span>ELD &amp; live truck locations</span></a>
-              <a href="#/integrations" data-nav="integrations"><b>OTR Solutions</b><span>Factoring approval before you book</span></a>
-              <a href="#/integrations" data-nav="integrations"><b>QuickBooks</b><span>Invoices &amp; contacts in sync</span></a>
-              <a href="#/integrations" data-nav="integrations"><b>Bank &amp; fuel cards</b><span>Expenses reconciled automatically</span></a>
-              <a href="#/integrations" data-nav="integrations"><b>Your own mailbox</b><span>Mail from your company domain</span></a>
+              <a href="#/integrations/dat" data-nav="integrations"><b>DAT</b><span>Load boards, pulled in &amp; costed</span></a>
+              <a href="#/integrations/eld" data-nav="integrations"><b>Geotab · Motive · Samsara</b><span>ELD &amp; live truck locations</span></a>
+              <a href="#/integrations/factoring" data-nav="integrations"><b>OTR Solutions</b><span>Factoring approval before you book</span></a>
+              <a href="#/integrations/quickbooks" data-nav="integrations"><b>QuickBooks</b><span>Invoices &amp; contacts in sync</span></a>
+              <a href="#/integrations/bank-fuel" data-nav="integrations"><b>Bank &amp; fuel cards</b><span>Expenses reconciled automatically</span></a>
+              <a href="#/integrations/mailbox" data-nav="integrations"><b>Your own mailbox</b><span>Mail from your company domain</span></a>
               <div class="dd-side"><b>Your accounts, your data.</b> Every company connects its own accounts — nothing shared or pooled.</div>
             </div>
           </div>
@@ -1779,6 +1780,207 @@
   </div>
 </section>
 
+<!-- ============================= FLEET OWNERS ============================= -->
+<section class="page" id="page-fleet-owners">
+  <div class="phero">
+    <div class="wrap">
+      <span class="eyebrow">Who We Serve · Fleet Owners</span>
+      <h1 style="margin-top:16px">The number that decides everything — <span class="u-blue">profit per load, before it's booked</span></h1>
+      <p class="lede">You sign for the trucks, so you should see the number that decides everything: profit per load, before it's booked. Trumaso puts the net and the Break-Even Floor on every load, rolls it up into a P&amp;L that keeps truck purchases in a separate capital block, and never shows your margin to anyone who shouldn't see it.</p>
+    </div>
+  </div>
+  <div class="band-white" style="padding:12px 0 4px">
+    <div class="wrap">
+      <div class="mock" role="img" aria-label="Sample owner board: Load 890 from Dallas to Houston showing its net of plus $1,582 and its $489 Break-Even Floor, operating profit with truck purchases kept in a separate capital block, and the margin kept office-only.">
+        <div class="mock-head">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="t">OWNER — PROFIT BOARD</span>
+          <span class="tagchip live">Live</span>
+          <span class="r">Sample data</span>
+        </div>
+        <div style="padding:16px 18px;display:grid;gap:14px">
+          <div style="display:flex;gap:12px;align-items:center;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;flex-wrap:wrap">
+            <div style="flex:1;min-width:220px"><b style="color:var(--navy)">Load #890 — Dallas, TX → Houston, TX</b><div class="small">Net and Break-Even Floor on the card — before anyone books it</div></div>
+            <span class="tagchip">Excellent</span>
+          </div>
+          <div style="display:grid;gap:11px">
+            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Net on Load #890</b><div class="small">Fully costed — fuel, driver pay, factoring, maintenance, insurance</div></div><span class="tagchip">+$1,582 net</span></div>
+            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Break-Even Floor</b><div class="small">The exact gross below which the load loses money</div></div><span class="tagchip">Floor $489</span></div>
+            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Truck purchases</b><div class="small">Kept in a separate Capital (CapEx) block — never in operating profit</div></div><span class="tagchip">CapEx · memo only</span></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;flex-wrap:wrap">
+            <div style="flex:1;min-width:220px"><b style="color:var(--navy);font-size:.95rem">Your margin</b><div class="small">Office-only — drivers see the load, the gross and their own pay</div></div>
+            <span class="tagchip">Office-only</span>
+          </div>
+        </div>
+        <div class="board-foot"><span>The net and the floor on every load — before anyone books it.</span><span>Sample data</span></div>
+      </div>
+      <p class="small" style="margin-top:14px">Profit per load, the floor under it, and a P&amp;L that keeps truck purchases out of operating profit. Sample data.</p>
+    </div>
+  </div>
+
+  <div class="band band-white">
+    <div class="wrap">
+      <h2>How Trumaso works for fleet owners</h2>
+      <div class="numgrid mt-m">
+        <div class="nitem"><span class="n">01</span><h3>Profit per load, before it's booked</h3><p>Trumaso puts the net and the Break-Even Floor on every load, so the number that decides everything is on the card while the broker is still on the phone.</p></div>
+        <div class="nitem"><span class="n">02</span><h3>Break-Even Floor on every load</h3><p>The exact gross below which the load loses money — in dollars and $/mile, on the load card while you negotiate. The floor solves for the rate where net hits $0; it isn't just total cost.</p></div>
+        <div class="nitem"><span class="n">03</span><h3>A P&amp;L that keeps CapEx separate</h3><p>Truck purchases, shipping and get-ready repairs sit in a separate Capital (CapEx) block. Operating profit never flinches, and there's no formula depreciation pretending to be a tax figure.</p></div>
+        <div class="nitem"><span class="n">04</span><h3>Your margin stays office-only</h3><p>The driver view shows the load, the gross, and the driver's own pay — never your net, your floor, or your margins. Profit is office-only, by design.</p></div>
+      </div>
+
+      <h2 class="mt-l">Who it helps</h2>
+      <div class="aud3 mt-m">
+        <div class="aud"><h3>For owners</h3><p>The net on every load, before it's booked — and a P&amp;L that adds up to the same numbers, with CapEx kept out of operating profit.</p></div>
+        <div class="aud"><h3>For dispatchers</h3><p>A floor to negotiate with and a board that sorts itself. The “is this worth it?” debate ends before the truck rolls.</p></div>
+        <div class="aud"><h3>For drivers</h3><p>Better loads mean steadier miles and settlements that match what the load actually paid. Drivers see gross and their own pay only.</p></div>
+      </div>
+
+      <div class="split mt-l" style="align-items:center">
+        <div class="txt">
+          <span class="eyebrow blue">P&amp;L &amp; CapEx</span>
+          <h2 class="mt-s">Buying a truck doesn't wreck your month's profit</h2>
+          <p>Most systems dump a truck purchase into the month it happened and make a good month look like a disaster. Trumaso diverts the purchase into a separate Capital (CapEx) block instead — operating profit never flinches, and there's no formula depreciation pretending to be a tax figure.</p>
+          <ul class="ticks">
+            <li><b>Purchases, shipping &amp; get-ready repairs</b> — all CapEx, all memo-only</li>
+            <li><b>Operating P&amp;L stays clean</b> per company and per truck</li>
+            <li><b>The net and the Break-Even Floor on every load</b> — before it's booked</li>
+          </ul>
+        </div>
+        <div class="vis">
+          <div class="ledger">
+            <div class="lhead"><b>P&amp;L — what the owner sees</b></div>
+            <div class="lrow"><span>Load #890 — net</span><span class="num" style="font-weight:600;color:var(--navy)">+$1,582</span></div>
+            <div class="lrow"><span>Load #890 — Break-Even Floor</span><span class="num" style="font-weight:600;color:var(--navy)">$489</span></div>
+            <div class="lrow"><span>Truck purchases</span><span class="num" style="font-weight:600;color:var(--navy)">CapEx block · memo only</span></div>
+            <div class="lrow"><span>Operating profit</span><span class="num" style="font-weight:600;color:var(--navy)">CapEx kept out</span></div>
+            <div class="lrow"><span>Driver view of your margin</span><span class="num" style="font-weight:600;color:var(--navy)">Never shown</span></div>
+          </div>
+          <p class="small mt-s">Sample figures. Your P&amp;L carries your loads, your trucks and your numbers.</p>
+        </div>
+      </div>
+
+      <h2 class="mt-l">Owner questions</h2>
+      <div class="mt-m" style="max-width:860px">
+        <details class="faq"><summary>Do drivers see my profit?</summary><div class="a">No. The driver view shows the load, the gross, and the driver's own pay — never your net, your floor, or your margins. Profit is office-only, by design.</div></details>
+        <details class="faq"><summary>Where do the cost numbers come from?</summary><div class="a">Your operation: your fuel price or fuel-card data, each truck's MPG, each driver's pay basis, your factoring rate, and your maintenance and insurance figures. Change any of them and every load on the board re-costs.</div></details>
+        <details class="faq"><summary>Why is the floor lower than the load's total cost?</summary><div class="a">Because driver pay and factoring are percentages of the rate — as the rate drops, those costs shrink too. The floor solves for the exact rate where net reaches $0, which is the honest break-even, not a padded one.</div></details>
+      </div>
+
+      <h2 class="mt-l">Keep exploring</h2>
+      <div class="cards3 mt-m">
+        <a class="xcard" href="#/profitability"><h3>Load Profitability</h3><p>The cost model, Break-Even Floor, Destination Outlook and Round-Trip Profit in detail.</p><span class="go">Learn more →</span></a>
+        <a class="xcard" href="#/morning-brief"><h3>Morning Brief</h3><p>Today's pickups and deliveries, trucks and drivers on the road, and compliance and maintenance heads-ups.</p><span class="go">Learn more →</span></a>
+        <a class="xcard" href="#/invoicing"><h3>Invoicing &amp; Factoring</h3><p>Broker approval checks before you book, invoices the day the load delivers.</p><span class="go">Learn more →</span></a>
+      </div>
+
+      <div class="cta-banner mt-l">
+        <h2>Know the profit before you book.</h2>
+        <p>Start the 15-day trial and see the net and the floor on every load you run.</p>
+        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= BOOKKEEPERS ============================= -->
+<section class="page" id="page-bookkeepers">
+  <div class="phero">
+    <div class="wrap">
+      <span class="eyebrow">Who We Serve · Bookkeepers</span>
+      <h1 style="margin-top:16px">Invoices, factoring &amp; QuickBooks — <span class="u-blue">in sync, without double entry</span></h1>
+      <p class="lede">Invoices go out the day the load delivers, factoring approval is checked before the truck rolls, receipts are scanned from the cab instead of fished out of a shoebox, and QuickBooks stays in sync without double entry at month-end.</p>
+    </div>
+  </div>
+  <div class="band-white" style="padding:12px 0 4px">
+    <div class="wrap">
+      <div class="mock" role="img" aria-label="Sample bookkeeping board: Invoice 1042 for Load 890 at $2,850 sent to factoring, the OTR Solutions broker check approved, a fuel receipt scanned from the cab and filed, and QuickBooks synced.">
+        <div class="mock-head">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="t">BOOKKEEPING — INVOICES &amp; SYNC</span>
+          <span class="tagchip">QuickBooks synced</span>
+          <span class="r">Sample data</span>
+        </div>
+        <div style="padding:16px 18px;display:grid;gap:14px">
+          <div style="display:flex;gap:12px;align-items:center;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;flex-wrap:wrap">
+            <div style="flex:1;min-width:220px"><b style="color:var(--navy)">Invoice #1042 — Dallas, TX → Houston, TX</b><div class="small">Built from the delivered load, POD attached automatically</div></div>
+            <span class="tagchip">Sent to factoring</span>
+          </div>
+          <div style="display:grid;gap:11px">
+            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Broker check — OTR Solutions</b><div class="small">Factoring approval checked before the truck rolls</div></div><span class="tagchip">APPROVED ✓</span></div>
+            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Fuel receipt — scanned in the cab</b><div class="small">Gallons, price, total and truck read automatically, confirmed before saving</div></div><span class="tagchip">Filed to Expenses</span></div>
+            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">QuickBooks</b><div class="small">Invoices and contacts sync — no double entry at month-end</div></div><span class="tagchip">Synced ✓</span></div>
+          </div>
+        </div>
+        <div class="board-foot"><span>Invoices out on delivery day. Books that match the board.</span><span>Sample data</span></div>
+      </div>
+      <p class="small" style="margin-top:14px">The invoice, the factor and the books — one flow, no double entry. Sample data.</p>
+    </div>
+  </div>
+
+  <div class="band band-white">
+    <div class="wrap">
+      <h2>How Trumaso works for bookkeepers</h2>
+      <div class="numgrid mt-m">
+        <div class="nitem"><span class="n">01</span><h3>Approval checked before you book</h3><p>Your broker database carries factoring-approval flags — approved, or “unverified, check before booking” — plus never-book warnings. The time to learn your factor won't fund a broker is before the truck rolls, not after.</p></div>
+        <div class="nitem"><span class="n">02</span><h3>Invoice builds from the load</h3><p>Rate, lane, accessorials and the signed POD are already on the load record. The invoice is a click, not a data-entry session.</p></div>
+        <div class="nitem"><span class="n">03</span><h3>Submitted and tracked</h3><p>Send to your factor from the same screen, then track every invoice: factored, pending, paid, overdue. Aging is visible before it becomes a phone call.</p></div>
+        <div class="nitem"><span class="n">04</span><h3>Books stay in sync</h3><p>Invoices and contacts sync to your QuickBooks, and bank connections reconcile what actually arrived. Month-end stops being a reconciliation marathon.</p></div>
+      </div>
+
+      <h2 class="mt-l">Who it helps</h2>
+      <div class="aud3 mt-m">
+        <div class="aud"><h3>For bookkeepers</h3><p>Invoices out the day of delivery, factoring tracked to the dollar, QuickBooks synced — the close takes hours, not a weekend.</p></div>
+        <div class="aud"><h3>For owners</h3><p>Cash cycle you can see: what's factored, what's pending, what's overdue, and which brokers your factor won't fund.</p></div>
+        <div class="aud"><h3>For dispatchers</h3><p>The approval flag is on the broker before you book — no more great-rate loads that turn into uncollectable invoices.</p></div>
+      </div>
+
+      <div class="split mt-l" style="align-items:center">
+        <div class="txt">
+          <span class="eyebrow blue">Receipts, scanned in the cab</span>
+          <h2 class="mt-s">Fuel receipts file themselves</h2>
+          <p>The driver photographs the receipt at the pump. Trumaso reads it — gallons, price, total, truck — and files it to the right expense and the right load. No shoebox, no month-end archaeology, no “what was this $412 charge?”</p>
+          <ul class="ticks">
+            <li><b>Photo or PDF</b> — fuel, tolls and repair receipts</li>
+            <li><b>Fields extracted automatically</b>, confirmed before saving</li>
+            <li><b>Filed to the expense, the truck and the load</b> in one step</li>
+          </ul>
+        </div>
+        <div class="vis">
+          <div class="ledger">
+            <div class="lhead"><b>Receipt — what gets filed</b></div>
+            <div class="lrow"><span>Gallons read</span><span class="num" style="font-weight:600;color:var(--navy)">128.4</span></div>
+            <div class="lrow"><span>Total read</span><span class="num" style="font-weight:600;color:var(--navy)">$500.62</span></div>
+            <div class="lrow"><span>Matched to</span><span class="num" style="font-weight:600;color:var(--navy)">Truck 101 · Load #890</span></div>
+            <div class="lrow"><span>Filed to</span><span class="num" style="font-weight:600;color:var(--navy)">Expenses ✓</span></div>
+          </div>
+          <p class="small mt-s">Sample receipt. Extracted values are always shown for confirmation before anything saves.</p>
+        </div>
+      </div>
+
+      <h2 class="mt-l">Bookkeeping questions</h2>
+      <div class="mt-m" style="max-width:860px">
+        <details class="faq"><summary>Which factors does Trumaso work with?</summary><div class="a">OTR Solutions is integrated for approval checks and submission, and other factors connect per company the same way. Your factoring relationship stays yours — Trumaso never takes a cut of it.</div></details>
+        <details class="faq"><summary>What if I don't factor?</summary><div class="a">Then invoicing and payment tracking still work end to end — direct-bill the broker, track aging, sync QuickBooks. The approval flags simply become a credit check you control.</div></details>
+        <details class="faq"><summary>How accurate is the receipt scanning?</summary><div class="a">Scans pre-fill the record and a person confirms before it saves — and every scan also produces a plain-language summary of what was bought or done, so the record reads like English, not a parts list.</div></details>
+      </div>
+
+      <h2 class="mt-l">Keep exploring</h2>
+      <div class="cards3 mt-m">
+        <a class="xcard" href="#/profitability"><h3>Load Profitability</h3><p>Factoring is a cost line in every load's profit — see the full cost model.</p><span class="go">Learn more →</span></a>
+        <a class="xcard" href="#/driver-app"><h3>Driver App</h3><p>PODs and receipt photos come straight from the cab into the invoice.</p><span class="go">Learn more →</span></a>
+        <a class="xcard" href="#/integrations"><h3>Integrations</h3><p>QuickBooks, bank connections and factoring — your accounts, connected by you.</p><span class="go">Learn more →</span></a>
+      </div>
+
+      <div class="cta-banner mt-l">
+        <h2>Get paid on this week's loads, not next month's.</h2>
+        <p>Start the trial and send your first invoice from a delivered load.</p>
+        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================= LOAD PROFITABILITY ============================= -->
 <section class="page" id="page-profitability">
   <div class="phero">
@@ -2599,13 +2801,13 @@
       </svg>
 
       <div class="rows mt-l">
-        <div class="rowitem"><h3>DAT — load boards</h3><p>Pull DAT loads straight onto your board, where they're costed and tiered like everything else. Post your trucks back. Your DAT account, your credentials.</p><span class="tagchip live">Live</span></div>
-        <div class="rowitem"><h3>Geotab — ELD &amp; telematics</h3><p>Live truck locations on the dispatch board, mileage feeding IFTA, and ELD sync from your own MyGeotab database.</p><span class="tagchip live">Live</span></div>
+        <div class="rowitem" id="int-dat"><h3>DAT — load boards</h3><p>Pull DAT loads straight onto your board, where they're costed and tiered like everything else. Post your trucks back. Your DAT account, your credentials.</p><span class="tagchip live">Live</span></div>
+        <div class="rowitem" id="int-eld"><h3>Geotab — ELD &amp; telematics</h3><p>Live truck locations on the dispatch board, mileage feeding IFTA, and ELD sync from your own MyGeotab database.</p><span class="tagchip live">Live</span></div>
         <div class="rowitem"><h3>Motive &amp; Samsara — ELD</h3><p>The same live locations, mileage and HOS context from your Motive or Samsara account, connected per company.</p><span class="tagchip">Connect yours</span></div>
-        <div class="rowitem"><h3>OTR Solutions — factoring</h3><p>Broker approval flags checked against your factor before you book, invoices submitted for factoring, payment status tracked. Other factors connect the same way.</p><span class="tagchip live">Live</span></div>
-        <div class="rowitem"><h3>QuickBooks — accounting</h3><p>Invoices and contacts sync to your QuickBooks, so the books match the board without double entry at month-end.</p><span class="tagchip">Connect yours</span></div>
-        <div class="rowitem"><h3>Bank &amp; fuel cards</h3><p>Bank connections (via Plaid) and fuel-card imports keep expenses, fuel discounts and settlements reconciled against what actually hit the account.</p><span class="tagchip">Connect yours</span></div>
-        <div class="rowitem"><h3>Your own mailbox</h3><p>Rate confirmations, invoices and alerts send from <b>your</b> company domain — never a shared platform address your brokers don't recognize.</p><span class="tagchip">Connect yours</span></div>
+        <div class="rowitem" id="int-factoring"><h3>OTR Solutions — factoring</h3><p>Broker approval flags checked against your factor before you book, invoices submitted for factoring, payment status tracked. Other factors connect the same way.</p><span class="tagchip live">Live</span></div>
+        <div class="rowitem" id="int-quickbooks"><h3>QuickBooks — accounting</h3><p>Invoices and contacts sync to your QuickBooks, so the books match the board without double entry at month-end.</p><span class="tagchip">Connect yours</span></div>
+        <div class="rowitem" id="int-bank-fuel"><h3>Bank &amp; fuel cards</h3><p>Bank connections (via Plaid) and fuel-card imports keep expenses, fuel discounts and settlements reconciled against what actually hit the account.</p><span class="tagchip">Connect yours</span></div>
+        <div class="rowitem" id="int-mailbox"><h3>Your own mailbox</h3><p>Rate confirmations, invoices and alerts send from <b>your</b> company domain — never a shared platform address your brokers don't recognize.</p><span class="tagchip">Connect yours</span></div>
         <div class="rowitem"><h3>More load boards</h3><p>Truckstop, 123Loadboard, C.H. Robinson, Uber Freight and Amazon Relay connect per company, API-first, as your accounts allow.</p><span class="tagchip">Connect yours</span></div>
       </div>
 
@@ -3092,21 +3294,21 @@
       <div>
         <h4>Who We Serve</h4>
         <ul>
-          <li><a href="#/profitability">Fleet owners</a></li>
+          <li><a href="#/fleet-owners">Fleet owners</a></li>
           <li><a href="#/dispatch">Dispatchers</a></li>
           <li><a href="#/operations">Operations managers</a></li>
-          <li><a href="#/invoicing">Bookkeepers</a></li>
+          <li><a href="#/bookkeepers">Bookkeepers</a></li>
           <li><a href="#/driver-app">Drivers</a></li>
         </ul>
       </div>
       <div>
         <h4>Integrations</h4>
         <ul>
-          <li><a href="#/integrations" data-nav="integrations">DAT load boards</a></li>
-          <li><a href="#/integrations">Geotab · Motive · Samsara</a></li>
-          <li><a href="#/integrations">OTR Solutions factoring</a></li>
-          <li><a href="#/integrations">QuickBooks</a></li>
-          <li><a href="#/integrations">Bank &amp; fuel cards</a></li>
+          <li><a href="#/integrations/dat" data-nav="integrations">DAT load boards</a></li>
+          <li><a href="#/integrations/eld">Geotab · Motive · Samsara</a></li>
+          <li><a href="#/integrations/factoring">OTR Solutions factoring</a></li>
+          <li><a href="#/integrations/quickbooks">QuickBooks</a></li>
+          <li><a href="#/integrations/bank-fuel">Bank &amp; fuel cards</a></li>
         </ul>
       </div>
     </div>
@@ -3126,6 +3328,8 @@
                 desc:'Trumaso dispatch: DAT loads and rate cons land pre-costed and profit-ranked on one live board, with per-truck next-best-load suggestions and ELD locations built in.' },
     'operations':{ title:'Operations Managers — Every truck, driver and deadline on one live board | Trumaso',
                 desc:'Trumaso for operations managers: every truck, driver and load on one live board with live ELD locations from your own Geotab, Motive or Samsara account, per-truck compliance checklists flagged at 30, 14 and 7 days, jurisdiction and weight-distance miles (NM, NY, OR, KY, CT) tracked as you run, and a Morning Brief with today\u2019s pickups, deliveries and compliance heads-ups.' },
+    'fleet-owners':{ title:'Fleet Owners — Profit per load, before you book | Trumaso', desc:'Trumaso for fleet owners: the net and the Break-Even Floor on every load before it is booked, a P&L that keeps truck purchases in a separate capital block, and margins that stay office-only — drivers see the load, the gross and their own pay, never your profit.' },
+    'bookkeepers':{ title:'Bookkeepers — Invoices, factoring & QuickBooks in sync | Trumaso', desc:'Trumaso for bookkeepers: invoices go out the day the load delivers, factoring approval is checked before the truck rolls, receipts are scanned from the cab instead of fished out of a shoebox, and QuickBooks stays in sync without double entry at month-end.' },
     'profitability':{ title:'Load Profitability — Break-Even Floor, Destination Outlook, Round-Trip Profit | Trumaso',
                 desc:'Every Trumaso load is fully costed — fuel on all miles, driver pay per driver, factoring at your rate — and ranked Excellent to Loss with its break-even floor printed on the card.' },
     'invoicing':{ title:'Invoicing & Factoring — Broker approval checks before you book | Trumaso',
@@ -3164,7 +3368,9 @@
   var metaDesc = document.querySelector('meta[name="description"]');
 
   function route(){
-    var h = (location.hash || '#/home').replace(/^#\//,'').replace(/\/$/,'');
+    var parts = (location.hash || '#/home').replace(/^#\//,'').replace(/\/$/,'').split('/');
+    var h = parts[0];
+    var section = parts.length > 1 ? parts[1] : '';
     if(ALIAS[h]) h = ALIAS[h];
     if(!PAGES[h]) h = 'home';
     var pages = document.querySelectorAll('.page');
@@ -3178,7 +3384,8 @@
     if(nav) nav.classList.remove('open');
     var mb = document.getElementById('menu-btn');
     if(mb) mb.setAttribute('aria-expanded','false');
-    window.scrollTo(0,0);
+    var target = section ? document.getElementById('int-' + section) : null;
+    if(target){ target.scrollIntoView(); } else { window.scrollTo(0,0); }
   }
   window.addEventListener('hashchange', route);
   route();
