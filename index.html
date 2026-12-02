@@ -584,6 +584,29 @@
         .brief-check{animation:none!important;background:var(--coral)!important;border-color:var(--coral)!important;color:#fff!important}
       }
 
+      /* ---------- Fuel Finder — live prices on route ---------- */
+      .fuel-scene{contain:layout paint}
+      .fuel-route{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--pale-3);border-bottom:1px solid var(--line-soft);font-size:.88rem;color:var(--ink-soft);flex-wrap:wrap}
+      .fuel-route b{color:var(--navy)}
+      .fuel-track{position:relative;flex:1;min-width:80px;height:6px;border-radius:99px;background:var(--pale-2)}
+      .fuel-track i{position:absolute;left:0;top:0;bottom:0;width:38%;background:var(--coral);border-radius:99px}
+      .fuel-track .fuel-truckdot{position:absolute;top:50%;left:38%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:var(--navy);border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+      .fuel-stops{display:grid}
+      .fuel-stop{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line-soft)}
+      .fuel-stop:last-child{border-bottom:0}
+      .fuel-stop .fs-name{font-weight:700;color:var(--navy);font-size:.96rem}
+      .fuel-stop .fs-meta{grid-column:1;font-size:.78rem;color:var(--ink-mute);font-family:var(--mono)}
+      .fuel-stop .fs-price{font-family:var(--mono);font-weight:600;font-size:1.12rem;color:var(--navy);text-align:right;grid-row:1/3;grid-column:2}
+      .fuel-stop .fs-price small{display:block;font-size:.68rem;font-weight:500;color:var(--ink-mute)}
+      .fuel-stop.best{background:var(--green-soft);box-shadow:inset 3px 0 0 var(--green)}
+      .fuel-stop.best .fs-price{color:var(--green)}
+      .fuel-best-tag{font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--green);color:#fff;border-radius:999px;padding:.22rem .5rem;vertical-align:middle;margin-left:8px;white-space:nowrap}
+      .fuel-skip-tag{font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--pale-2);color:var(--ink-soft);border-radius:999px;padding:.22rem .5rem;vertical-align:middle;margin-left:8px;white-space:nowrap}
+      .fuel-rec{display:flex;gap:12px;align-items:center;background:var(--navy);color:#dbe5f1;padding:14px 16px;font-size:.92rem;flex-wrap:wrap}
+      .fuel-rec b{color:#fff}
+      .fuel-rec .fuel-save{margin-left:auto;font-family:var(--mono);font-weight:600;background:var(--green);color:#fff;border-radius:8px;padding:.45rem .7rem;white-space:nowrap}
+      @media (max-width:560px){.fuel-rec .fuel-save{margin-left:0}}
+
       /* ---------- flicker hardening: animated graphics stay in their own box ---------- */
       /* layout+paint containment: a data update inside any looping graphic can
          never trigger repaint or reflow outside that graphic's own box */
@@ -759,6 +782,7 @@
               <a href="#/ifta" data-nav="ifta"><b>IFTA &amp; Compliance</b><span>Jurisdiction miles &amp; weight-distance</span></a>
               <a href="#/ai-calling" data-nav="ai-calling"><b>AI Agent Calling</b><span>Answers every call, handles check calls 24/7</span></a>
               <a href="#/morning-brief" data-nav="morning-brief"><b>Morning Brief</b><span>Your whole operation, briefed at 6 AM</span></a>
+              <a href="#/fuel-finder" data-nav="fuel-finder"><b>Fuel Finder</b><span>Cheapest diesel on the route — live prices</span></a>
               <a href="#/pricing" data-nav="pricing"><b>Pricing</b><span>Free up to 2 trucks · per-truck plans</span></a>
               <div class="dd-side"><b>Start with the board.</b> Every solution runs off the same profit-ranked load board — see it on the <a href="#/profitability" style="display:inline;padding:0;color:var(--blue);font-weight:700">Load Profitability</a> page.</div>
             </div>
@@ -781,6 +805,7 @@
               <a href="#/integrations/factoring" data-nav="integrations"><b>OTR Solutions</b><span>Factoring approval before you book</span></a>
               <a href="#/integrations/quickbooks" data-nav="integrations"><b>QuickBooks</b><span>Invoices &amp; contacts in sync</span></a>
               <a href="#/integrations/bank-fuel" data-nav="integrations"><b>Bank &amp; fuel cards</b><span>Expenses reconciled automatically</span></a>
+              <a href="#/integrations/fuel" data-nav="integrations"><b>Live fuel prices</b><span>Price feeds + your card discounts, on route</span></a>
               <a href="#/integrations/mailbox" data-nav="integrations"><b>Your own mailbox</b><span>Mail from your company domain</span></a>
               <div class="dd-side"><b>Your accounts, your data.</b> Every company connects its own accounts — nothing shared or pooled.</div>
             </div>
@@ -1222,6 +1247,53 @@
     </div>
   </div>
 
+  <!-- 5d2. SHOWCASE — FUEL FINDER -->
+  <div class="band band-pale">
+    <div class="wrap">
+      <div class="split">
+        <div class="txt">
+          <span class="eyebrow blue">Fuel Finder · New</span>
+          <h2 class="mt-s">The cheapest diesel on the route — sent to the driver before the tank runs low</h2>
+          <p>Fuel is the biggest cost on every load, and the pump price can swing <b>40–50¢ a gallon</b> between two exits on the same interstate. When a load is assigned, Trumaso scans the truck's actual route, pulls <b>live diesel prices</b> from fuel-price data feeds and your own fuel-card network, and ranks every truck stop by the only number that matters: <b>price per gallon, minus your card discount, plus the cost of the detour</b>.</p>
+          <p>The best stop lands in the driver's app as one simple instruction — <b>skip the first stop, fuel at Exit 164</b> — with the exit, the live price and the gallons to take. Dispatch sees the same recommendation on the load, and the planned fuel price is already in the load's costing, so the Break-Even Floor is figured on the fuel you'll actually buy.</p>
+          <ul class="ticks">
+            <li><b>Live prices, refreshed continuously</b> — fuel-price feeds plus your fuel-card discounts</li>
+            <li><b>Ranked on your route</b> — only stops the truck can reach on its current tank and hours</li>
+            <li><b>Detour math included</b> — a cheap pump 12 miles off-route is not cheap</li>
+            <li><b>Savings land in the load cost</b> — the floor uses the planned fuel price, not a guess</li>
+          </ul>
+          <div class="cta-row mt-m"><a class="btn btn-navy btn-sm" href="#/fuel-finder">Fuel Finder →</a><a class="btn btn-pale btn-sm" href="#/driver-app">Driver App →</a></div>
+        </div>
+        <div class="vis">
+          <div class="mock fuel-scene" role="img" aria-label="Fuel Finder sample illustration for Load 890, Dallas to Houston on I-45 South: three truck stops ranked by diesel price — Love's at Exit 229 in Corsicana at $3.89 a gallon marked skip, Pilot Flying J at Exit 164 in Centerville at $3.41 marked cheapest, and a travel center at Exit 118 in Huntsville at $3.57. The driver instruction sent is to fuel 85 gallons at Centerville, saving $40.80 against the first stop.">
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">FUEL FINDER — LOAD #890</span><span class="r">Sample data</span></div>
+            <div class="fuel-route" aria-hidden="true"><b>Dallas, TX</b><span class="fuel-track"><i></i><span class="fuel-truckdot"></span></span><b>Houston, TX</b><span class="num" style="margin-left:auto">I-45 S · 239 mi · range 180 mi</span></div>
+            <div class="fuel-stops" aria-hidden="true">
+              <div class="fuel-stop">
+                <span class="fs-name">Love's Travel Stop — Corsicana<span class="fuel-skip-tag">Skip</span></span>
+                <span class="fs-price" data-fuel-price="3.89"><span class="fp-val">$3.89</span><small>per gal · diesel</small></span>
+                <span class="fs-meta">I-45 EXIT 229 · 28 MI AHEAD · FIRST STOP ON ROUTE · $0.48 OVER BEST</span>
+              </div>
+              <div class="fuel-stop best">
+                <span class="fs-name">Pilot Flying J — Centerville<span class="fuel-best-tag">Cheapest ★</span></span>
+                <span class="fs-price" data-fuel-price="3.41" data-fuel-best="1"><span class="fp-val">$3.41</span><small>per gal · after card discount</small></span>
+                <span class="fs-meta">I-45 EXIT 164 · 89 MI AHEAD · 0.6 MI OFF ROUTE · IN RANGE · HOS OK</span>
+              </div>
+              <div class="fuel-stop">
+                <span class="fs-name">Travel Center — Huntsville</span>
+                <span class="fs-price" data-fuel-price="3.57"><span class="fp-val">$3.57</span><small>per gal · diesel</small></span>
+                <span class="fs-meta">I-45 EXIT 118 · 141 MI AHEAD · ON ROUTE · $0.16 OVER BEST</span>
+              </div>
+            </div>
+            <div class="fuel-rec" aria-hidden="true"><span><b>Sent to driver:</b> Fuel at Exit 164 — Centerville · take 85 gal</span><span class="fuel-save">Save <span class="fuel-save-num" data-target="40.80">$40.80</span> vs first stop</span></div>
+            <div class="board-foot"><span>Sample illustration</span><span>In Trumaso: fuel-price feeds + your fuel card</span></div>
+          </div>
+          <p class="small mt-s">Sample prices on a sample route. In Trumaso the prices stream in live, all day, from the feeds your company connects — and every price carries its timestamp.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 5e. SHOWCASE — IFTA & WEIGHT-DISTANCE -->
   <div class="band band-white">
     <div class="wrap">
@@ -1538,14 +1610,15 @@
     <div class="wrap">
       <h2>Questions, answered straight</h2>
       <div class="mt-m" style="max-width:860px">
-        <details class="faq"><summary>What exactly does Trumaso do?</summary><div class="a">It's a transportation management system (TMS) for carriers running 1–500+ trucks: a profit-ranked load board, dispatch, driver app, invoicing and factoring checks, IFTA and weight-distance tracking, settlements, an AI agent that answers calls and handles broker check calls 24/7, a Morning Brief that opens every day with the whole operation in five lines, and a P&amp;L — in one system, fed by your own DAT, ELD, factoring, bank and QuickBooks accounts.</div></details>
+        <details class="faq"><summary>What exactly does Trumaso do?</summary><div class="a">It's a transportation management system (TMS) for carriers running 1–500+ trucks: a profit-ranked load board, dispatch, driver app, invoicing and factoring checks, IFTA and weight-distance tracking, settlements, an AI agent that answers calls and handles broker check calls 24/7, a Morning Brief that opens every day with the whole operation in five lines, a Fuel Finder that sends drivers to the cheapest diesel on their route at live prices, and a P&amp;L — in one system, fed by your own DAT, ELD, factoring, bank and QuickBooks accounts.</div></details>
         <details class="faq"><summary>How is the profit on a load calculated?</summary><div class="a">Gross minus the full cost of running it: fuel on total miles (loaded plus deadhead) at your price and the truck's MPG, driver pay on that driver's own basis (% of gross or per-mile), factoring at your rate, plus maintenance and insurance allocations and route tolls. The result is the net and a tier — Excellent, Good, Average, Loss, or Call for rate. Try it yourself in the evaluator above.</div></details>
         <details class="faq"><summary>What is the Break-Even Floor?</summary><div class="a">The exact gross below which a load loses money, shown in dollars and per mile on every load. Because driver pay and factoring are percentages, the floor solves for the rate where net hits exactly $0 — it's the number you negotiate with when a broker counters.</div></details>
         <details class="faq"><summary>Is the free tier actually usable, or a demo in disguise?</summary><div class="a">Usable. Up to 2 trucks you get the working core — loads, dispatch, expenses, invoicing, driver view — with no expiry date. What the free tier holds back is the intelligence layer (profit ranking, Break-Even Floor, Destination Outlook) and integrations. A 2-truck owner-operator can run on it; a growing fleet will want the rest, which is the point.</div></details>
         <details class="faq"><summary>What happens when my 15-day trial ends?</summary><div class="a">Your data stays put. Fleets of 1–2 trucks drop to the free tier; larger fleets pick a paid bracket by truck count, with the exact price confirmed in writing before you pay anything. Nothing is deleted for not paying, and nobody calls you at 9pm to "check in."</div></details>
         <details class="faq"><summary>Do drivers see my profit?</summary><div class="a">No. The driver view shows the load, the gross, and the driver's own pay — never your net, your floor, or your margins. Profit is office-only, by design.</div></details>
         <details class="faq"><summary>Can I move my data from my current system?</summary><div class="a">Yes. The CSV import wizard has ready-made column mappings for Truckbase, ezLoads, TruckLogics, Tailwind and McLeod exports — trucks, trailers, drivers, brokers and load history — with a preview before anything saves. And you can export your data back out any time; it's yours.</div></details>
-        <details class="faq"><summary>Which integrations are included?</summary><div class="a">DAT load boards, ELDs (Geotab, Motive, Samsara and more), factoring (OTR Solutions and others), QuickBooks, bank and fuel-card connections, and your own company mailbox — all connected with your own accounts, all included in the product, none marked up. See the <a href="#/integrations">Integrations page</a>.</div></details>
+        <details class="faq"><summary>How does Fuel Finder get live diesel prices?</summary><div class="a">Trumaso pulls station diesel prices continuously from fuel-price data feeds, layers your own fuel-card network's prices and discounts on top, and ranks the stops along each load's route by true cost — price after discount, plus what the detour burns, filtered by the truck's tank range and the driver's hours. The driver gets one clear instruction in the app; dispatch sees the same stop and the saving on the load card. Every price is timestamped, and stale prices are labelled with their age. See the <a href="#/fuel-finder">Fuel Finder page</a>.</div></details>
+        <details class="faq"><summary>Which integrations are included?</summary><div class="a">DAT load boards, ELDs (Geotab, Motive, Samsara and more), factoring (OTR Solutions and others), QuickBooks, bank and fuel-card connections, live fuel-price feeds, and your own company mailbox — all connected with your own accounts, all included in the product, none marked up. See the <a href="#/integrations">Integrations page</a>.</div></details>
       </div>
     </div>
   </div>
@@ -2830,6 +2903,116 @@
   </div>
 </section>
 
+<!-- ============================= FUEL FINDER ============================= -->
+<section class="page" id="page-fuel-finder">
+  <div class="phero">
+    <div class="wrap">
+      <span class="eyebrow">Solutions · Fuel Finder</span>
+      <h1 style="margin-top:16px">The cheapest fuel on the route, <span class="u-blue">found before the truck rolls</span></h1>
+      <p class="lede">Diesel is the biggest line in every load's cost — and the price at the pump is not one price. It changes exit by exit. Fuel Finder scans each load's route, pulls <b style="color:var(--navy)">live prices</b> from fuel-price data feeds and your fuel-card network, and sends the driver to the cheapest stop the truck can actually reach. Watch it work a real corridor:</p>
+    </div>
+  </div>
+  <div class="band-white" style="padding:6px 0 10px">
+    <div class="wrap">
+      <div class="mock fuel-scene" style="max-width:820px" role="img" aria-label="Fuel Finder for Load 890, Dallas to Houston on I-45 South, tank range 180 miles: Love's at Exit 229 Corsicana $3.89 marked skip; Pilot Flying J at Exit 164 Centerville $3.41 after card discount marked cheapest; a travel center at Exit 118 Huntsville $3.57; and Houston destination fuel at $3.66. Recommendation: fuel 85 gallons at Centerville and save $40.80 versus the first stop, with the driver notified in the app.">
+        <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">FUEL FINDER — LOAD #890 · DALLAS → HOUSTON</span><span class="r">Sample data</span></div>
+        <div class="fuel-route" aria-hidden="true"><b>Dallas, TX</b><span class="fuel-track"><i></i><span class="fuel-truckdot"></span></span><b>Houston, TX</b><span class="num" style="margin-left:auto">I-45 S · 239 mi · tank range 180 mi</span></div>
+        <div class="fuel-stops" aria-hidden="true">
+          <div class="fuel-stop">
+            <span class="fs-name">Love's Travel Stop — Corsicana<span class="fuel-skip-tag">Skip</span></span>
+            <span class="fs-price" data-fuel-price="3.89"><span class="fp-val">$3.89</span><small>per gal · diesel</small></span>
+            <span class="fs-meta">I-45 EXIT 229 · 28 MI AHEAD · FIRST STOP ON ROUTE · $0.48 OVER BEST</span>
+          </div>
+          <div class="fuel-stop best">
+            <span class="fs-name">Pilot Flying J — Centerville<span class="fuel-best-tag">Cheapest ★</span></span>
+            <span class="fs-price" data-fuel-price="3.41" data-fuel-best="1"><span class="fp-val">$3.41</span><small>per gal · after card discount</small></span>
+            <span class="fs-meta">I-45 EXIT 164 · 89 MI AHEAD · 0.6 MI OFF ROUTE · IN RANGE · HOS OK · TRUCK PARKING</span>
+          </div>
+          <div class="fuel-stop">
+            <span class="fs-name">Travel Center — Huntsville</span>
+            <span class="fs-price" data-fuel-price="3.57"><span class="fp-val">$3.57</span><small>per gal · diesel</small></span>
+            <span class="fs-meta">I-45 EXIT 118 · 141 MI AHEAD · ON ROUTE · $0.16 OVER BEST</span>
+          </div>
+          <div class="fuel-stop">
+            <span class="fs-name">At destination — Houston</span>
+            <span class="fs-price" data-fuel-price="3.66"><span class="fp-val">$3.66</span><small>per gal · diesel</small></span>
+            <span class="fs-meta">ARRIVE WITH 41 MI OF RANGE TO SPARE IF YOU FUEL AT CENTERVILLE</span>
+          </div>
+        </div>
+        <div class="fuel-rec" aria-hidden="true"><span><b>Sent to driver:</b> Fuel at Exit 164 — Centerville · take 85 gal · DEF available</span><span class="fuel-save">Save <span class="fuel-save-num" data-target="40.80">$40.80</span> vs first stop</span></div>
+        <div class="board-foot"><span>Sample illustration</span><span>In Trumaso every price is timestamped · stale prices are labelled, never hidden</span></div>
+      </div>
+      <p class="small" style="margin-top:14px">Sample prices on a sample route, shown the way the driver and dispatch see them. In your Trumaso, the prices are live — refreshed continuously from the feeds below — and the stops are computed from your truck's position, tank and hours.</p>
+    </div>
+  </div>
+
+  <div class="band band-white">
+    <div class="wrap">
+      <h2>How Fuel Finder works in Trumaso</h2>
+      <div class="numgrid mt-m">
+        <div class="nitem"><span class="n">01</span><h3>The route is scanned on assignment</h3><p>The moment a load is assigned to a truck, Fuel Finder takes the real route — pickup to delivery, plus the deadhead to get there — and lists every truck stop along it, with exits and distances from the truck's live ELD position.</p></div>
+        <div class="nitem"><span class="n">02</span><h3>Prices are pulled live</h3><p>Station diesel prices stream in from fuel-price data feeds, and your fuel-card network's own station prices and per-gallon discounts are layered on top. The price you see is the price your card actually pays — not the sign on the pole.</p></div>
+        <div class="nitem"><span class="n">03</span><h3>Ranked by true cost, not sticker price</h3><p>Each stop is scored on price after discount, plus the fuel and time a detour burns, filtered by what the truck can reach on its current tank and the driver's remaining hours. A station the truck can't reach never wins, however cheap it is.</p></div>
+        <div class="nitem"><span class="n">04</span><h3>One instruction to the driver</h3><p>The driver doesn't get a price list to study at 65 mph — they get one stop: exit, station, gallons to take. Dispatch sees the same recommendation on the load, and the planned fuel price flows into the load's costing and Break-Even Floor automatically.</p></div>
+      </div>
+
+      <div class="split mt-l" style="align-items:center">
+        <div class="txt">
+          <span class="eyebrow blue">Where the live prices come from</span>
+          <h2 class="mt-s">Feeds, not guesses — and every price carries its age</h2>
+          <p>A fuel suggestion is only worth following if the price is real when the truck arrives. Trumaso keeps prices current three ways, and is honest about the fourth:</p>
+          <ul class="ticks">
+            <li><b>Fuel-price data feeds</b> — retail diesel prices collected from stations nationwide, refreshed through the day</li>
+            <li><b>Your fuel-card network</b> — the station prices and discounts on your own card program, which are often below the posted price</li>
+            <li><b>Your own purchase history</b> — what your trucks actually paid at a station recently outranks any listing</li>
+            <li><b>Timestamps on everything</b> — if a price is older than the refresh window, it's shown with its age, never passed off as current</li>
+          </ul>
+        </div>
+        <div class="vis">
+          <div class="ledger">
+            <div class="lhead"><b>One fill-up, three ways to buy it</b><span class="tagchip live">Load #890</span></div>
+            <div class="lrow"><span>First stop on route — 85 gal @ $3.89</span><span class="num">$330.65</span></div>
+            <div class="lrow"><span>Cheapest on route — 85 gal @ $3.41</span><span class="num" style="color:var(--green);font-weight:600">$289.85</span></div>
+            <div class="lrow"><span>Detour cost — 0.6 mi off route, ~4 min</span><span class="num">−$1.90</span></div>
+            <div class="lrow total"><span>Net saving on this one stop</span><span class="num" style="color:var(--green)">$38.90</span></div>
+            <div class="lrow"><span>Across a 4-truck fleet, ~6 fills a week</span><span class="num">≈ $12,000 / yr</span></div>
+          </div>
+          <p class="small mt-s">Sample prices. The fleet figure is the same per-stop math at fleet scale — your numbers come from your routes, your card and your gallons.</p>
+        </div>
+      </div>
+
+      <h2 class="mt-l">Who it helps</h2>
+      <div class="aud3 mt-m">
+        <div class="aud"><h3>For drivers</h3><p>One clear stop in the app — exit, station, gallons — sent before the low-fuel light becomes the plan. No price-hunting from the cab, no out-of-route arguments later.</p></div>
+        <div class="aud"><h3>For dispatchers</h3><p>The recommendation is on the load card before the truck rolls, and the fuel receipt reconciles against the planned stop when it lands — planned vs actual, per truck.</p></div>
+        <div class="aud"><h3>For owners</h3><p>Fuel stops being a national-average guess in your costing. Loads are priced on the fuel you'll actually buy, and the savings show up in the P&amp;L, not in a driver's habits.</p></div>
+      </div>
+
+      <h2 class="mt-l">Fuel Finder questions</h2>
+      <div class="mt-m" style="max-width:860px">
+        <details class="faq"><summary>How live are the prices, really?</summary><div class="a">Prices refresh continuously from fuel-price data feeds and your fuel-card network, and every price in Trumaso carries the time it was last updated. If a station's price goes stale — older than the refresh window — Fuel Finder labels it with its age and weighs it down in the ranking instead of presenting it as current. The recommendation also builds in a small buffer: a stop only wins if it stays cheapest after a few cents of movement.</div></details>
+        <details class="faq"><summary>Which feeds and cards does it use?</summary><div class="a">Two sources, layered: national fuel-price data feeds for posted retail diesel prices along the route, and your own fuel-card program's station prices and discounts — the number your card actually pays. Connect your card account per company, the same way you connect your ELD and bank; see the <a href="#/integrations/fuel">fuel feeds integration</a>. Your purchase history then sharpens it further: prices your trucks paid at a station recently count most.</div></details>
+        <details class="faq"><summary>What if the cheapest stop is out of the way — or out of reach?</summary><div class="a">Then it doesn't win. Every stop is scored on true cost — price after discount plus the fuel and time the detour burns — and filtered by the truck's live position, remaining tank range and the driver's hours. A cheap pump the truck can't reach, or one that costs more in detour miles than it saves at the pump, is ranked where it belongs: below the sensible stop.</div></details>
+        <details class="faq"><summary>What does the driver actually see?</summary><div class="a">One instruction in the driver app: the exit, the station, and how many gallons to take — plus DEF and parking notes where the feed carries them. The full ranked list stays with dispatch. And like everything in the driver view, it shows no company profit figures.</div></details>
+        <details class="faq"><summary>Does Fuel Finder change my load costing?</summary><div class="a">Yes — in your favor. The planned stop's price replaces the generic fuel price in that load's costing, so the net and the Break-Even Floor reflect the fuel you'll actually buy on that route. When the receipt lands, planned vs actual is reconciled per truck, which also feeds your real MPG figures.</div></details>
+      </div>
+
+      <h2 class="mt-l">Keep exploring</h2>
+      <div class="cards3 mt-m">
+        <a class="xcard" href="#/driver-app"><h3>Driver App</h3><p>Where the fuel instruction lands — alongside the load, the details and the driver's own pay.</p><span class="go">Learn more →</span></a>
+        <a class="xcard" href="#/profitability"><h3>Load Profitability</h3><p>The planned fuel price flows into every load's net and Break-Even Floor.</p><span class="go">Learn more →</span></a>
+        <a class="xcard" href="#/integrations"><h3>Integrations</h3><p>The fuel-price feeds and fuel-card connections that keep prices live.</p><span class="go">Learn more →</span></a>
+      </div>
+
+      <div class="cta-banner mt-l">
+        <h2>Stop paying the first-exit price.</h2>
+        <p>Start the 15-day trial, connect your fuel card, and let the first load's fuel plan pay for the demo.</p>
+        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================= INTEGRATIONS ============================= -->
 <section class="page" id="page-integrations">
   <div class="phero">
@@ -3009,6 +3192,37 @@
                 <div class="lrow"><span>Deposit — Invoice #1042</span><span class="num">$2,850</span></div>
                 <div class="lrow"><span>Fuel — Unit 101, discount tracked</span><span class="num">Matched</span></div>
                 <div class="lrow total"><span>Waiting for review</span><span class="num">0 lines</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="intsec" id="int-fuel">
+        <div class="split" style="align-items:start">
+          <div class="txt">
+            <span class="eyebrow blue">Fuel prices</span>
+            <h2 class="mt-s">Live fuel-price feeds <span class="tagchip live">Live</span></h2>
+            <p>The prices behind Fuel Finder — streamed in, timestamped, and combined with your own card's discounts before a single suggestion is made.</p>
+            <ul class="ticks">
+              <li><b>Posted prices, refreshed continuously</b> — retail diesel prices for truck stops nationwide flow in from fuel-price data feeds through the day</li>
+              <li><b>Your card's real prices</b> — your fuel-card network's station prices and per-gallon discounts layer over the posted price, because that's what you actually pay</li>
+              <li><b>Station details ride along</b> — exit numbers, truck access, DEF and parking, so a suggestion is a stop a truck can actually use</li>
+              <li><b>Staleness is labelled, never hidden</b> — every price carries its last-updated time; a price older than the refresh window is marked with its age and weighed down in Fuel Finder's ranking</li>
+            </ul>
+            <p><b>What flows:</b> Station prices and details flow from the feeds into Trumaso; your card program's prices and discounts flow from your own card account. Suggestions flow out to the driver app and the load card.</p>
+            <p><b>What you'll need:</b> Nothing to buy separately for the posted-price feeds — they're part of Trumaso. Connect your fuel-card account to unlock your discounted prices.</p>
+          </div>
+          <div class="vis">
+            <div class="mock fuel-scene">
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">FUEL FEED — I-45 CORRIDOR</span><span class="r">Sample data</span></div>
+              <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Fuel-price feed · sample prices</span></div>
+              <div class="ledger" style="border:0;box-shadow:none">
+                <div class="lhead"><b>Sample prices on this corridor</b></div>
+                <div class="lrow"><span>Centerville — posted $3.49 · your card</span><span class="num" data-fuel-price="3.41" data-fuel-best="1"><span class="fp-val">$3.41</span></span></div>
+                <div class="lrow"><span>Huntsville — posted · your card</span><span class="num" data-fuel-price="3.57"><span class="fp-val">$3.57</span></span></div>
+                <div class="lrow"><span>Corsicana — posted · your card</span><span class="num" data-fuel-price="3.89"><span class="fp-val">$3.89</span></span></div>
+                <div class="lrow total"><span>Shown here</span><span class="num">Sample data</span></div>
               </div>
             </div>
           </div>
@@ -3528,6 +3742,7 @@
           <li><a href="#/ifta" data-nav="ifta">IFTA &amp; Compliance</a></li>
           <li><a href="#/ai-calling" data-nav="ai-calling">AI Agent Calling</a></li>
           <li><a href="#/morning-brief" data-nav="morning-brief">Morning Brief</a></li>
+          <li><a href="#/fuel-finder" data-nav="fuel-finder">Fuel Finder</a></li>
         </ul>
       </div>
       <div>
@@ -3581,6 +3796,8 @@
                 desc:'Trumaso\u2019s AI agent answers inbound broker, driver and shipper calls 24/7, handles broker check calls with live load status and ETAs from your board, makes outbound driver check-in calls, and escalates to your office with a summary. It never books a load or quotes a rate.' },
     'morning-brief':{ title:'Morning Brief — Your whole operation, briefed before your first coffee | Trumaso',
                 desc:'Every morning Trumaso assembles one brief for the owner and dispatch: today\u2019s pickups and deliveries, trucks and drivers on the road, loads waiting for a decision ranked by profit, yesterday\u2019s net and invoices due, and compliance and maintenance heads-ups — in the app and by email, read in under a minute.' },
+    'fuel-finder':{ title:'Fuel Finder — Cheapest diesel on your route, live prices | Trumaso',
+                desc:'Trumaso Fuel Finder scans each load\u2019s route, pulls live diesel prices from fuel-price data feeds and your fuel-card network, and sends the driver the cheapest reachable stop — detour cost, tank range and hours included. The planned fuel price flows straight into the load\u2019s costing and Break-Even Floor.' },
     'integrations':{ title:'Integrations — DAT, Geotab, Motive, Samsara, OTR factoring, QuickBooks | Trumaso',
                 desc:'Every Trumaso company connects its own accounts: DAT load boards, Geotab, Motive and Samsara ELDs, OTR Solutions factoring, QuickBooks, bank and fuel cards, and its own mailbox. Your credentials, your data, fully isolated.' },
     'pricing':{ title:'Pricing — Free up to 2 trucks, 15-day trial, per-truck plans | Trumaso',
@@ -4140,6 +4357,34 @@
       el.addEventListener('blur', function(){ el.classList.remove('is-hover'); });
     });
   })();
+
+  /* ---------- Fuel Finder: savings counter ---------- */
+  /* The Fuel Finder panels are labelled sample illustrations: their prices
+     are static sample figures and never change. The only motion is the
+     illustration itself — the saving counts up once when a panel first
+     appears, alongside the route and ranking shown in the graphic. */
+  document.querySelectorAll('.fuel-scene').forEach(function(scene){
+    var saveEl = scene.querySelector('.fuel-save-num');
+    if(!saveEl) return;
+    var saveTarget = parseFloat(saveEl.getAttribute('data-target'));
+    function setSaveFinal(){ if(isFinite(saveTarget)) saveEl.textContent = '$' + saveTarget.toFixed(2); }
+    if(REDUCED || !isFinite(saveTarget)){ setSaveFinal(); return; }
+    var saveStarted = false, saveStart = null;
+    function saveFrame(ts){
+      if(!saveStart) saveStart = ts;
+      var local = Math.min(1, (ts - saveStart) / 600);
+      var ease = 1 - (1 - local) * (1 - local);
+      saveEl.textContent = '$' + (saveTarget * ease).toFixed(2);
+      if(local < 1) requestAnimationFrame(saveFrame); else setSaveFinal();
+    }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting && !saveStarted){ saveStarted = true; requestAnimationFrame(saveFrame); }
+        });
+      }, {threshold: 0.1}).observe(scene);
+    } else { setSaveFinal(); }
+  });
 
   /* ---------- Load Evaluator ---------- */
   var $ = function(id){ return document.getElementById(id); };
