@@ -1185,7 +1185,7 @@
         <div class="vis">
           <div class="mock trk-map anim" style="--T:12s">
             <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">DISPATCH — LIVE TRACKING</span><span class="r">Sample data</span></div>
-            <svg viewBox="0 0 460 240" width="100%" role="img" aria-label="Animated route map: truck markers move along routes from Dallas to Houston and Dallas to San Antonio, with pulsing live-position rings. An El Paso destination is flagged as a dead end.">
+            <svg viewBox="0 0 460 240" width="100%" role="img" aria-label="Animated route map: truck markers move along routes from Dallas to Houston and Dallas to San Antonio, with pulsing live-position rings. An El Paso destination is flagged as a dead end. Fuel stops on the Dallas to Houston route show sample diesel prices — Pilot Flying J at Centerville is the lowest at $3.41 a gallon, Love's at Huntsville is $3.52, and TA at Houston is $3.57.">
               <rect width="460" height="240" fill="#edf1f7"/>
               <g stroke="#d3dce8" stroke-width="1"><path d="M0 60 H460 M0 120 H460 M0 180 H460 M80 0 V240 M170 0 V240 M260 0 V240 M350 0 V240"/></g>
               <path class="trk-path" d="M110 52 C 170 90, 205 130, 262 178" fill="none" stroke="#f0513a" stroke-width="3"/>
@@ -1218,6 +1218,34 @@
                 <circle cx="330" cy="112" r="3" fill="#b23a2a" opacity=".3"/>
                 <circle cx="345" cy="116" r="3" fill="#b23a2a" opacity=".3"/>
               </g>
+              <g class="cyc" style="--d:0.2s">
+                <rect x="6" y="90" width="168" height="31" rx="8" fill="#ffffff" stroke="#1e7b34" stroke-width="1.2"/>
+                <text x="16" y="103" font-family="IBM Plex Mono" font-size="8.5" font-weight="600" fill="#0f2a4a">Pilot Flying J · Centerville</text>
+                <text x="16" y="115" font-family="IBM Plex Mono" font-size="9" font-weight="700" fill="#1e7b34">$3.41/gal</text>
+                <rect x="72" y="106.5" width="38" height="11" rx="5.5" fill="#1e7b34"/>
+                <text x="91" y="114.5" font-family="IBM Plex Mono" font-size="7" font-weight="700" letter-spacing=".05em" fill="#ffffff" text-anchor="middle">LOWEST</text>
+                <circle class="pulsing" cx="180" cy="105" r="11" fill="rgba(30,123,52,.3)"/>
+                <circle cx="180" cy="105" r="6.5" fill="#1e7b34" stroke="#ffffff" stroke-width="2"/>
+                <path d="M177.8 107.6 V102.4 H181 V107.6 M181 104 L182.4 105.2 V107.6" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="178.6" y="103.4" width="1.8" height="1.5" fill="#ffffff"/>
+              </g>
+              <g class="cyc" style="--d:0.28s">
+                <rect x="224" y="104" width="122" height="31" rx="8" fill="#ffffff" stroke="#c4cfdd"/>
+                <text x="234" y="117" font-family="IBM Plex Mono" font-size="8.5" font-weight="600" fill="#0f2a4a">Love's · Huntsville</text>
+                <text x="234" y="129" font-family="IBM Plex Mono" font-size="9" font-weight="700" fill="#5b6b80">$3.52/gal</text>
+                <circle cx="212.5" cy="134" r="6" fill="#0f2a4a" stroke="#ffffff" stroke-width="2"/>
+                <path d="M210.5 136.4 V131.6 H213.3 V136.4 M213.3 132.8 L214.7 134 V136.4" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="211.1" y="132.5" width="1.6" height="1.3" fill="#ffffff"/>
+              </g>
+              <g class="cyc" style="--d:0.36s">
+                <rect x="96" y="138" width="108" height="31" rx="8" fill="#ffffff" stroke="#c4cfdd"/>
+                <text x="106" y="151" font-family="IBM Plex Mono" font-size="8.5" font-weight="600" fill="#0f2a4a">TA · Houston</text>
+                <text x="106" y="163" font-family="IBM Plex Mono" font-size="9" font-weight="700" fill="#5b6b80">$3.57/gal</text>
+                <path d="M204 155 L238 162.5" stroke="#c4cfdd" stroke-width="1.2"/>
+                <circle cx="245.5" cy="164" r="6" fill="#0f2a4a" stroke="#ffffff" stroke-width="2"/>
+                <path d="M243.5 166.4 V161.6 H246.3 V166.4 M246.3 162.8 L247.7 164 V166.4" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="244.1" y="162.5" width="1.6" height="1.3" fill="#ffffff"/>
+              </g>
               <g class="trk">
                 <circle class="pulsing" r="15" fill="rgba(240,81,58,.45)"/>
                 <circle r="11" fill="#0f2a4a"/>
@@ -1231,7 +1259,7 @@
                 <text y="-17" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#0f2a4a" text-anchor="middle">TRUCK 102</text>
               </g>
             </svg>
-            <div class="board-foot"><span>Truck 101 · on Load #890 · ETA 19:40</span><span class="trk-upd">ELD sync · live</span></div>
+            <div class="board-foot"><span>Truck 101 · on Load #890 · ETA 19:40</span><span class="trk-upd">ELD sync · live</span><span style="flex-basis:100%;color:var(--green);font-weight:600">Cheapest fuel on this route · Pilot Flying J, Centerville · $3.41/gal</span></div>
             <div style="display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-top:1px solid var(--line-soft);background:#fff;border-radius:0 0 12px 12px">
               <span style="display:inline-flex;align-items:center;gap:9px;font-size:.85rem;color:var(--ink-soft)">
                 <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#dfe6f0" stroke-width="4"/><circle class="hosfg" cx="18" cy="18" r="15" fill="none" stroke="#1e7b34" stroke-width="4" stroke-linecap="round"/></svg>
