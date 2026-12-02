@@ -339,6 +339,55 @@
       .get b{display:block;color:var(--navy);font-size:.95rem}
       .get span{font-size:.85rem;color:var(--ink-soft)}
 
+      /* ---------- tile hover effects (site-wide) ---------- */
+      /* Every card/tile on the site responds to hover: a small lift, a deeper
+         shadow and a coral-tinted border. Link tiles also slide their
+         "Learn more" arrow; icon/number chips fill with the coral tint.
+         Guarded to real hover devices so touch never gets a stuck state. */
+      .bcard,.xcard,.nitem,.aud,.get,.pcol,.vscol{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background-color .22s ease}
+      .bcard .ic,.nitem .n,.xcard .go,.get b,.bcard h3,.aud h3,.nitem h3{transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .22s ease}
+      .stat{transition:background-color .22s ease}
+      .stat b em{transition:color .22s ease}
+      .rowitem,.step{transition:background-color .22s ease}
+      .subnav a{transition:background-color .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
+      .prefoot div{transition:transform .22s ease,color .22s ease}
+      .prefoot div span{transition:color .22s ease}
+      details.acc summary,details.faq summary{transition:background-color .22s ease}
+      table.sheet tbody tr{transition:background-color .18s ease}
+      @media (hover:hover) and (pointer:fine){
+        .bcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#efa08f}
+        .bcard:hover .ic{background:var(--blue-soft);border-color:#f2c0b5;transform:translateY(-2px) scale(1.07)}
+        .bcard:hover h3{color:var(--coral-deep)}
+        .xcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#efa08f}
+        .xcard:hover h3{color:var(--coral-deep)}
+        .xcard:hover .go{transform:translateX(4px);text-decoration:underline}
+        .xcard:focus-visible{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#efa08f;outline:2px solid var(--navy);outline-offset:2px}
+        .nitem:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#efa08f}
+        .nitem:hover .n{background:var(--coral);border-color:var(--coral-deep);color:#fff}
+        .nitem:hover h3{color:var(--coral-deep)}
+        .aud:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#efa08f}
+        .aud:hover h3{color:var(--coral-deep)}
+        .get:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#efa08f}
+        .get:hover b{color:var(--coral-deep)}
+        .pcol:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--navy-2)}
+        .pcol.hot:hover{border-color:var(--coral-deep)}
+        .vscol:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--navy-2)}
+        .vscol.hot:hover{transform:translateY(-12px);border-color:var(--coral-deep)}
+        .stat:hover{background:var(--pale)}
+        .rowitem:hover{background:var(--pale-3)}
+        .step:hover{background:var(--pale-3)}
+        .subnav a:hover{background:var(--pale);border-color:var(--navy-2);transform:translateY(-2px)}
+        .subnav a.on:hover{background:var(--navy-2)}
+        .prefoot div:hover{transform:translateY(-3px)}
+        .prefoot div:hover span{color:#c3d2e4}
+        details.acc summary:hover,details.faq summary:hover{background:#e2eaf4}
+        table.sheet tbody tr:hover{background:#f4f7fb}
+      }
+      @media (prefers-reduced-motion:reduce){
+        .bcard,.xcard,.nitem,.aud,.get,.pcol,.vscol,.bcard .ic,.nitem .n,.xcard .go,.subnav a,.prefoot div{transition:none}
+        .bcard:hover,.xcard:hover,.xcard:focus-visible,.nitem:hover,.aud:hover,.get:hover,.pcol:hover,.vscol:hover,.vscol.hot:hover,.subnav a:hover,.prefoot div:hover,.bcard:hover .ic{transform:none}
+      }
+
       /* compare pages */
       .vs-banner{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
       .vs-side{display:flex;align-items:center;gap:14px}
