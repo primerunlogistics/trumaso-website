@@ -3172,6 +3172,23 @@
   });
   window.addEventListener('hashchange', ddCloseAll);
 
+  /* ---------- Who We Serve accordion: single-open (tab-switcher behavior) ---------- */
+  var accItems = document.querySelectorAll('details.acc');
+  accItems.forEach(function(item){
+    item.addEventListener('toggle', function(){
+      if(!item.open) return;
+      accItems.forEach(function(other){
+        if(other !== item) other.open = false;
+      });
+    });
+    var sum = item.querySelector('summary');
+    if(sum){
+      sum.addEventListener('click', function(e){
+        if(item.open) e.preventDefault();
+      });
+    }
+  });
+
   var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- pause CSS loop animations off-screen ---------- */
