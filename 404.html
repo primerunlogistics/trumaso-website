@@ -340,52 +340,64 @@
       .get span{font-size:.85rem;color:var(--ink-soft)}
 
       /* ---------- tile hover effects (site-wide) ---------- */
-      /* Every card/tile on the site responds to hover: a small lift, a deeper
-         shadow and a coral-tinted border. Link tiles also slide their
-         "Learn more" arrow; icon/number chips fill with the coral tint.
-         Guarded to real hover devices so touch never gets a stuck state. */
-      .bcard,.xcard,.nitem,.aud,.get,.pcol,.vscol{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background-color .22s ease}
-      .bcard .ic,.nitem .n,.xcard .go,.get b,.bcard h3,.aud h3,.nitem h3{transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .22s ease}
-      .stat{transition:background-color .22s ease}
-      .stat b em{transition:color .22s ease}
-      .rowitem,.step{transition:background-color .22s ease}
-      .subnav a{transition:background-color .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
-      .prefoot div{transition:transform .22s ease,color .22s ease}
-      .prefoot div span{transition:color .22s ease}
-      details.acc summary,details.faq summary{transition:background-color .22s ease}
+      /* Every card/tile on the site responds to hover with an unmissable
+         change: a 10px lift + slight grow, a solid coral ring, a warm tinted
+         background, a deep shadow, a filled icon chip and a coral title.
+         Deliberately NOT wrapped in @media (hover:hover)/(pointer:fine):
+         that gate silently disabled hover on touch-capable laptops and any
+         browser reporting a coarse pointer, even with a mouse attached.
+         Plain :hover always applies; the script at the end of the page also
+         mirrors every rule with an .is-hover class driven by pointerenter,
+         so the effect fires even if :hover is suppressed. */
+      .bcard,.xcard,.nitem,.aud,.get,.pcol,.vscol{position:relative;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease}
+      .bcard .ic,.nitem .n,.xcard .go,.get b,.bcard h3,.aud h3,.nitem h3,.xcard h3,.pcol .pname{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+      .bcard p,.aud p,.nitem p,.xcard p,.get span{transition:color .18s ease}
+      .stat{transition:background-color .18s ease}
+      .stat b em{transition:color .18s ease}
+      .rowitem,.step{transition:background-color .18s ease}
+      .subnav a{transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+      .prefoot div{transition:transform .18s ease,color .18s ease}
+      .prefoot div span{transition:color .18s ease}
+      details.acc summary,details.faq summary{transition:background-color .18s ease}
       table.sheet tbody tr{transition:background-color .18s ease}
-      @media (hover:hover) and (pointer:fine){
-        .bcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#efa08f}
-        .bcard:hover .ic{background:var(--blue-soft);border-color:#f2c0b5;transform:translateY(-2px) scale(1.07)}
-        .bcard:hover h3{color:var(--coral-deep)}
-        .xcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#efa08f}
-        .xcard:hover h3{color:var(--coral-deep)}
-        .xcard:hover .go{transform:translateX(4px);text-decoration:underline}
-        .xcard:focus-visible{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#efa08f;outline:2px solid var(--navy);outline-offset:2px}
-        .nitem:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#efa08f}
-        .nitem:hover .n{background:var(--coral);border-color:var(--coral-deep);color:#fff}
-        .nitem:hover h3{color:var(--coral-deep)}
-        .aud:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#efa08f}
-        .aud:hover h3{color:var(--coral-deep)}
-        .get:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#efa08f}
-        .get:hover b{color:var(--coral-deep)}
-        .pcol:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--navy-2)}
-        .pcol.hot:hover{border-color:var(--coral-deep)}
-        .vscol:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--navy-2)}
-        .vscol.hot:hover{transform:translateY(-12px);border-color:var(--coral-deep)}
-        .stat:hover{background:var(--pale)}
-        .rowitem:hover{background:var(--pale-3)}
-        .step:hover{background:var(--pale-3)}
-        .subnav a:hover{background:var(--pale);border-color:var(--navy-2);transform:translateY(-2px)}
-        .subnav a.on:hover{background:var(--navy-2)}
-        .prefoot div:hover{transform:translateY(-3px)}
-        .prefoot div:hover span{color:#c3d2e4}
-        details.acc summary:hover,details.faq summary:hover{background:#e2eaf4}
-        table.sheet tbody tr:hover{background:#f4f7fb}
-      }
+      .bcard:hover,.bcard.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;border-color:var(--coral);box-shadow:0 0 0 2px var(--coral),inset 0 4px 0 var(--coral),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);z-index:2}
+      .bcard:hover .ic,.bcard.is-hover .ic{background:var(--coral);border-color:var(--coral-deep);transform:scale(1.14)}
+      .bcard:hover h3,.bcard.is-hover h3{color:var(--coral-deep)}
+      .bcard:hover p,.bcard.is-hover p{color:var(--ink)}
+      .xcard:hover,.xcard.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--coral),inset 0 4px 0 var(--coral),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--coral);z-index:2}
+      .xcard:hover h3,.xcard.is-hover h3{color:var(--coral-deep)}
+      .xcard:hover p,.xcard.is-hover p{color:var(--ink)}
+      .xcard:hover .go,.xcard.is-hover .go{transform:translateX(6px);text-decoration:underline}
+      .xcard:focus-visible{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--coral),0 24px 44px rgba(15,42,74,.24);border-color:var(--coral);outline:2px solid var(--navy);outline-offset:2px}
+      .nitem:hover,.nitem.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--coral),inset 0 4px 0 var(--coral),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--coral);z-index:2}
+      .nitem:hover .n,.nitem.is-hover .n{background:var(--coral);border-color:var(--coral-deep);color:#fff;transform:scale(1.1)}
+      .nitem:hover h3,.nitem.is-hover h3{color:var(--coral-deep)}
+      .nitem:hover p,.nitem.is-hover p{color:var(--ink)}
+      .aud:hover,.aud.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--coral),inset 0 4px 0 var(--coral),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--coral);z-index:2}
+      .aud:hover h3,.aud.is-hover h3{color:var(--coral-deep)}
+      .aud:hover p,.aud.is-hover p{color:var(--ink)}
+      .get:hover,.get.is-hover{transform:translateY(-10px) scale(1.02);background:#fff3ef;box-shadow:0 0 0 2px var(--coral),inset 0 4px 0 var(--coral),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--coral);z-index:2}
+      .get:hover b,.get.is-hover b{color:var(--coral-deep)}
+      .get:hover span,.get.is-hover span{color:var(--ink)}
+      .pcol:hover,.pcol.is-hover{transform:translateY(-8px) scale(1.015);background:#fff3ef;box-shadow:0 0 0 2px var(--coral),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--coral);z-index:2}
+      .pcol:hover .pname,.pcol.is-hover .pname{color:var(--coral-deep)}
+      .pcol.hot:hover,.pcol.hot.is-hover{border-color:var(--coral-deep)}
+      .vscol:hover,.vscol.is-hover{transform:translateY(-8px) scale(1.015);background:#fff3ef;box-shadow:0 0 0 2px var(--coral),0 24px 44px rgba(15,42,74,.24),0 6px 14px rgba(240,81,58,.20);border-color:var(--coral);z-index:2}
+      .vscol.hot:hover,.vscol.hot.is-hover{transform:translateY(-16px) scale(1.015);border-color:var(--coral-deep)}
+      .stat:hover,.stat.is-hover{background:var(--blue-soft)}
+      .stat:hover b em,.stat.is-hover b em{color:var(--coral-deep)}
+      .rowitem:hover{background:#e8eef6}
+      .step:hover{background:#e8eef6}
+      .subnav a:hover{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-2px)}
+      .subnav a.on:hover{background:var(--navy-2)}
+      .prefoot div:hover{transform:translateY(-3px)}
+      .prefoot div:hover span{color:#fff}
+      details.acc summary:hover,details.faq summary:hover{background:#e2eaf4}
+      table.sheet tbody tr:hover{background:#fdeae6}
       @media (prefers-reduced-motion:reduce){
         .bcard,.xcard,.nitem,.aud,.get,.pcol,.vscol,.bcard .ic,.nitem .n,.xcard .go,.subnav a,.prefoot div{transition:none}
-        .bcard:hover,.xcard:hover,.xcard:focus-visible,.nitem:hover,.aud:hover,.get:hover,.pcol:hover,.vscol:hover,.vscol.hot:hover,.subnav a:hover,.prefoot div:hover,.bcard:hover .ic{transform:none}
+        /* movement off, but the color/ring/tint change stays so hover is still visible */
+        .bcard:hover,.bcard.is-hover,.xcard:hover,.xcard.is-hover,.xcard:focus-visible,.nitem:hover,.nitem.is-hover,.aud:hover,.aud.is-hover,.get:hover,.get.is-hover,.pcol:hover,.pcol.is-hover,.vscol:hover,.vscol.is-hover,.vscol.hot:hover,.vscol.hot.is-hover,.subnav a:hover,.prefoot div:hover,.bcard:hover .ic,.bcard.is-hover .ic,.nitem:hover .n,.nitem.is-hover .n,.xcard:hover .go,.xcard.is-hover .go{transform:none}
       }
 
       /* compare pages */
@@ -4111,6 +4123,23 @@
   window.addEventListener('hashchange', function(){
     document.querySelectorAll('[data-call-player] .call-audio').forEach(function(a){ if(!a.paused) a.pause(); });
   });
+
+  /* ---------- Tile hover fallback ---------- */
+  /* Mirrors the CSS :hover tile treatment with an .is-hover class driven by
+     pointerenter/pointerleave, so cards react even on setups where :hover
+     itself is suppressed. Runs once at load; every page's tiles are already
+     in the DOM (single-page hash routing), so one pass covers the site. */
+  (function(){
+    var tiles = document.querySelectorAll('.bcard,.xcard,.nitem,.aud,.get,.pcol,.vscol,.stat');
+    tiles.forEach(function(el){
+      el.addEventListener('pointerenter', function(){ el.classList.add('is-hover'); });
+      el.addEventListener('pointerleave', function(){ el.classList.remove('is-hover'); });
+      el.addEventListener('mouseenter', function(){ el.classList.add('is-hover'); });
+      el.addEventListener('mouseleave', function(){ el.classList.remove('is-hover'); });
+      el.addEventListener('focus', function(){ el.classList.add('is-hover'); });
+      el.addEventListener('blur', function(){ el.classList.remove('is-hover'); });
+    });
+  })();
 
   /* ---------- Load Evaluator ---------- */
   var $ = function(id){ return document.getElementById(id); };
