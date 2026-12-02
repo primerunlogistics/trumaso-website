@@ -761,7 +761,12 @@
         .brow .meta{grid-area:meta}
         .brow .tier{grid-area:tier;justify-self:start;min-width:0}
         .cards5,.gets,.prefoot{grid-template-columns:1fr}
-        .foot-grid{grid-template-columns:1fr}
+        .foot-grid{grid-template-columns:1fr 1fr;gap:22px 18px;padding-top:30px}
+        .foot-grid>*:first-child{grid-column:1/-1}
+        .foot-grid h4{margin-bottom:8px}
+        .foot-grid li{margin-bottom:2px}
+        .foot-grid li a{min-height:1.75rem;font-size:.9rem}
+        .foot-base{margin-top:26px}
         .stats{grid-template-columns:1fr}
         .cta-banner{padding:34px 22px}
         .pill{position:static;margin-top:10px}
