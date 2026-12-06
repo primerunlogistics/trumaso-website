@@ -856,6 +856,20 @@
       .chat-voice-status{padding:9px 14px 0;background:#fff;font-size:.86rem;line-height:1.4;color:var(--coral-deep)}
       .chat-voice-status[hidden]{display:none}
       .chat-voice-status.is-error{color:var(--ink-soft)}
+      /* voice-note player on assistant replies: round coral play/pause,
+         waveform that fills as the spoken reply progresses, elapsed time */
+      .chat-vn{display:flex;align-items:center;gap:9px;margin-top:9px}
+      .chat-vn-play{width:32px;height:32px;min-height:0;flex:none;border-radius:50%;border:1px solid var(--coral-deep);background:var(--coral);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+      .chat-vn-play:hover{background:#e0442c}
+      .chat-vn-play:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+      .chat-vn-play svg{display:block}
+      .chat-vn-play .ic-pause{display:none}
+      .chat-vn.playing .chat-vn-play .ic-play{display:none}
+      .chat-vn.playing .chat-vn-play .ic-pause{display:block}
+      .chat-vn-wave{display:flex;align-items:center;gap:2.5px;height:18px;flex:none}
+      .chat-vn-wave i{display:block;width:3px;border-radius:2px;background:#b7c8dc}
+      .chat-vn-wave i.on{background:var(--coral)}
+      .chat-vn-time{font-family:var(--mono);font-size:.72rem;color:var(--ink-mute)}
       .chat-foot{padding:0 12px 12px;background:#fff}
       .chat-demo{display:flex;align-items:center;justify-content:center;width:100%;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;border-radius:6px;padding:.62rem 1rem;min-height:2.7rem}
       .chat-demo:hover{background:var(--navy-2);color:#fff}
@@ -5698,6 +5712,7 @@
     if(role === 'assistant'){ d.innerHTML = linkify(text); }
     else { d.textContent = text; }
     msgs.appendChild(d);
+    if(role === 'assistant'){ attachVoiceNote(d, text); }
     scrollMsgs();
   }
   function addError(){
@@ -5705,6 +5720,7 @@
     d.className = 'chat-msg assistant';
     d.innerHTML = 'Sorry \u2014 I can\u2019t connect right now. You can email <a href="mailto:sales@trumaso.com">sales@trumaso.com</a> or book a demo at <a href="' + CAL + '" target="_blank" rel="noopener">calendly.com/trumaso/30min</a> and a person will help.';
     msgs.appendChild(d);
+    attachVoiceNote(d, d.textContent);
     scrollMsgs();
   }
   function showTyping(){
@@ -5723,6 +5739,7 @@
   function isOpen(){ return !panel.hidden; }
   function setOpen(open){
     if(!open && typeof stopListening === 'function'){ stopListening(); }
+    if(!open && typeof stopSpeech === 'function'){ stopSpeech(); }
     panel.hidden = !open;
     fab.classList.toggle('open', open);
     fab.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -5832,6 +5849,142 @@
       micBtn.hidden = true;
     }
   }
+
+  /* ---------- Listen: voice-note playback of assistant replies ----------
+     Each assistant reply carries a compact voice-note player: a round
+     coral play/pause button, a waveform that fills coral as playback
+     progresses, and an elapsed-time readout. Playback uses the browser's
+     built-in speech synthesis (en-US) — no external service. The player
+     is only added when the browser supports speechSynthesis. Tapping the
+     button toggles play / pause / resume; starting another reply stops
+     the current one; closing the panel stops playback (see setOpen). */
+  var synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+  var vn = null;
+
+  function cleanForSpeech(text){
+    var t = String(text == null ? '' : text);
+    t = t.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');            /* [label](url) -> label */
+    t = t.replace(/https?:\/\/\S+/gi, ' ');
+    t = t.replace(/www\.\S+/gi, ' ');
+    t = t.replace(/\s[\w-]+\.(?:com|net|org|io|co)\/\S*/gi, ' '); /* bare domain paths, e.g. calendly.com/trumaso/30min */
+    t = t.replace(/[*_#`]/g, '');
+    t = t.replace(/^\s*>+\s?/gm, ' ');
+    t = t.replace(/^\s*[-•]\s+/gm, ' ');
+    t = t.replace(/\s+/g, ' ');
+    return t.replace(/^\s+|\s+$/g, '');
+  }
+  function vnFmt(sec){
+    var s = Math.max(0, Math.floor(sec));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function vnPaint(st){
+    var elapsed = st.baseElapsed + (st.paused ? 0 : (Date.now() - st.startedAt) / 1000);
+    st.timeEl.textContent = vnFmt(elapsed);
+    var frac = st.est > 0 ? Math.min(1, elapsed / st.est) : 0;
+    var n = st.bars.length;
+    for(var i = 0; i < n; i++){
+      if(i / n <= frac){ st.bars[i].classList.add('on'); }
+      else { st.bars[i].classList.remove('on'); }
+    }
+  }
+  function vnSetUI(st, mode){
+    st.player.classList.toggle('playing', mode === 'playing');
+    st.player.classList.toggle('paused', mode === 'paused');
+    st.btn.setAttribute('aria-pressed', mode === 'idle' ? 'false' : 'true');
+    st.btn.setAttribute('aria-label', mode === 'playing' ? 'Pause voice message' : (mode === 'paused' ? 'Resume voice message' : 'Listen to this reply'));
+  }
+  function vnResetUI(st){
+    if(st.timer){ clearInterval(st.timer); st.timer = null; }
+    vnSetUI(st, 'idle');
+    st.timeEl.textContent = '0:00';
+    for(var i = 0; i < st.bars.length; i++){ st.bars[i].classList.remove('on'); }
+  }
+  function stopSpeech(){
+    if(!synth) return;
+    if(vn){ vnResetUI(vn); vn = null; }
+    try{ synth.cancel(); }catch(err){}
+  }
+  function vnStartTimer(st){
+    if(st.timer) clearInterval(st.timer);
+    st.timer = setInterval(function(){ vnPaint(st); }, 200);
+  }
+  function vnToggle(player, rawText){
+    if(!synth) return;
+    if(vn && vn.player === player){
+      if(vn.paused){
+        vn.paused = false;
+        vn.startedAt = Date.now();
+        try{ synth.resume(); }catch(err){}
+        vnSetUI(vn, 'playing');
+        vnStartTimer(vn);
+      } else {
+        vn.baseElapsed += (Date.now() - vn.startedAt) / 1000;
+        vn.paused = true;
+        try{ synth.pause(); }catch(err){}
+        if(vn.timer){ clearInterval(vn.timer); vn.timer = null; }
+        vnPaint(vn);
+        vnSetUI(vn, 'paused');
+      }
+      return;
+    }
+    stopSpeech();
+    var clean = cleanForSpeech(rawText);
+    if(!clean) return;
+    var u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'en-US';
+    try{
+      var voices = synth.getVoices ? synth.getVoices() : [];
+      for(var i = 0; i < voices.length; i++){
+        if(voices[i].lang && voices[i].lang.replace('_', '-').toLowerCase() === 'en-us'){ u.voice = voices[i]; break; }
+      }
+    }catch(err){}
+    var words = clean.split(/\s+/).length;
+    var st = {
+      player: player,
+      btn: player.querySelector('.chat-vn-play'),
+      timeEl: player.querySelector('.chat-vn-time'),
+      bars: player.querySelectorAll('.chat-vn-wave i'),
+      paused: false,
+      baseElapsed: 0,
+      startedAt: Date.now(),
+      est: Math.max(2, words / 2.6),
+      timer: null
+    };
+    vn = st;
+    u.onend = u.onerror = function(){
+      if(vn === st){ vn = null; vnResetUI(st); }
+    };
+    vnSetUI(st, 'playing');
+    vnPaint(st);
+    vnStartTimer(st);
+    try{ synth.speak(u); }catch(err){ vn = null; vnResetUI(st); }
+  }
+  var VN_HEIGHTS = [7, 12, 16, 9, 14, 18, 10, 15, 8, 13, 17, 9, 12, 7, 11, 16, 10, 8];
+  function attachVoiceNote(bubble, rawText){
+    if(!synth || !bubble) return;
+    var player = document.createElement('div');
+    player.className = 'chat-vn';
+    var barsHtml = '';
+    for(var i = 0; i < VN_HEIGHTS.length; i++){
+      barsHtml += '<i style="height:' + VN_HEIGHTS[i] + 'px"></i>';
+    }
+    player.innerHTML =
+      '<button type="button" class="chat-vn-play" aria-label="Listen to this reply" aria-pressed="false">' +
+        '<svg class="ic-play" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.02 1.02 0 0 0 0-1.76L9.56 4.26A1.02 1.02 0 0 0 8 5.14Z" fill="currentColor"/></svg>' +
+        '<svg class="ic-pause" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>' +
+      '</button>' +
+      '<span class="chat-vn-wave" aria-hidden="true">' + barsHtml + '</span>' +
+      '<span class="chat-vn-time" aria-hidden="true">0:00</span>';
+    bubble.appendChild(player);
+    player.querySelector('.chat-vn-play').addEventListener('click', function(){
+      vnToggle(player, rawText);
+    });
+  }
+  /* the static greeting bubble gets a player too */
+  var greetingBubble = msgs.querySelector('.chat-msg.assistant');
+  if(greetingBubble){ attachVoiceNote(greetingBubble, history[0].content); }
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
