@@ -5865,8 +5865,10 @@
 
   /* ---------- Voice input (browser speech recognition, en-US) ----------
      The mic button only appears when the browser supports
-     SpeechRecognition. Interim results fill the input live; the final
-     transcript stays in the input for editing before Send / Enter. */
+     SpeechRecognition. Interim results fill the input live; when
+     recognition ends with a non-empty final transcript, the message
+     auto-sends after a short beat. Typed input still sends only via
+     Send / Enter. */
   var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
   var recognition = null;
   var listening = false;
@@ -5874,6 +5876,24 @@
   var voiceFinal = '';
   var voiceErrored = false;
   var voiceSuppressRestore = false;
+  var voiceAutoSendTimer = null;
+  function clearVoiceAutoSend(){
+    if(voiceAutoSendTimer){ clearTimeout(voiceAutoSendTimer); voiceAutoSendTimer = null; }
+  }
+  function scheduleVoiceAutoSend(){
+    clearVoiceAutoSend();
+    voiceAutoSendTimer = setTimeout(function(){
+      voiceAutoSendTimer = null;
+      if(!isOpen() || sending || listening) return;
+      if(!input.value.trim()) return;
+      if(typeof form.requestSubmit === 'function'){ form.requestSubmit(); }
+      else if(document.createEvent){
+        var ev = document.createEvent('Event');
+        ev.initEvent('submit', true, true);
+        form.dispatchEvent(ev);
+      }
+    }, 600);
+  }
   function showVoiceStatus(text, isError){
     if(!voiceStatus) return;
     voiceStatus.textContent = text;
@@ -5905,6 +5925,7 @@
   }
   function startListening(){
     if(!SpeechRecognitionCtor) return;
+    clearVoiceAutoSend();
     voiceErrored = false;
     voiceSuppressRestore = false;
     voiceFinal = '';
@@ -5937,6 +5958,7 @@
     rec.onend = function(){
       var wasError = voiceErrored;
       var suppress = voiceSuppressRestore;
+      var finalText = voiceFinal ? voiceFinal.replace(/^\s+|\s+$/g, '') : '';
       voiceSuppressRestore = false;
       setListeningUI(false);
       recognition = null;
@@ -5945,6 +5967,9 @@
       }
       if(!wasError){ hideVoiceStatus(); }
       if(isOpen()) input.focus();
+      if(!wasError && !suppress && finalText && isOpen() && !sending){
+        scheduleVoiceAutoSend();
+      }
     };
     setListeningUI(true);
     showVoiceStatus('Listening\u2026 speak now', false);
@@ -6100,6 +6125,7 @@
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    clearVoiceAutoSend();
     if(listening){ voiceSuppressRestore = true; stopListening(); }
     var text = input.value.trim();
     if(!text || sending) return;
