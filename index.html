@@ -119,6 +119,13 @@
       .dd-panel a span{display:block;color:var(--ink-mute);font-size:.82rem;margin-top:1px}
       .dd-panel .dd-side{grid-column:1/-1;background:var(--pale);border-radius:8px;padding:12px 14px;font-size:.88rem;color:var(--ink-soft)}
       .dd-panel .dd-side b{color:var(--navy)}
+      /* Solutions panel only: three columns, centered under the header so the
+         wider panel always stays inside the viewport. Desktop only — below
+         961px the shared single-column accordion rules above apply as before. */
+      @media (min-width:961px){
+        .dd[data-menu="solutions"]{position:static}
+        .dd-panel.dd-wide{grid-template-columns:repeat(3,1fr);width:min(920px,calc(100vw - 32px));top:calc(100% - 20px)}
+      }
       .head-cta{display:flex;gap:9px;flex:none;align-items:center}
       .menu-btn{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:.45rem .7rem;font-weight:700;color:var(--navy);cursor:pointer;font-family:var(--sans)}
 
@@ -801,7 +808,7 @@
         <nav class="main" id="main-nav" aria-label="Main">
           <div class="dd" data-menu="solutions">
             <button class="dd-btn" type="button">Solutions <span class="car">▾</span></button>
-            <div class="dd-panel">
+            <div class="dd-panel dd-wide">
               <a href="#/profitability" data-nav="profitability"><b>Load Profitability</b><span>Profit-ranked loads &amp; Break-Even Floor</span></a>
               <a href="#/dispatch" data-nav="dispatch"><b>Dispatch</b><span>One board for trucks, drivers &amp; loads</span></a>
               <a href="#/invoicing" data-nav="invoicing"><b>Invoicing &amp; Factoring</b><span>Bill fast, factor safely</span></a>
