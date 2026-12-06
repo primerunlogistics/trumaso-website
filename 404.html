@@ -6007,8 +6007,73 @@
     t = t.replace(/[*_#`]/g, '');
     t = t.replace(/^\s*>+\s?/gm, ' ');
     t = t.replace(/^\s*[-•]\s+/gm, ' ');
+    t = t.replace(/trumaso/gi, 'Tru Maso');                   /* spoken only: read the name as "Tru Maso" */
     t = t.replace(/\s+/g, ' ');
     return t.replace(/^\s+|\s+$/g, '');
+  }
+
+  /* ---------- Sweet female voice for the voice-note replies ----------
+     Pick the warmest female English voice the browser offers and cache
+     it; voices often arrive late, so re-pick on 'voiceschanged'. */
+  var vnVoice = null;
+  var VN_FEMALE_NAMES = [
+    'google us english',           /* Chrome's female US voice */
+    'microsoft zira',              /* Windows */
+    'samantha',                    /* macOS / iOS */
+    'microsoft aria',
+    'microsoft jenny',
+    'microsoft michelle',
+    'google uk english female',
+    'zira',
+    'aria',
+    'jenny',
+    'female'
+  ];
+  function vnPickVoice(){
+    if(!synth || !synth.getVoices) return;
+    var voices = [];
+    try{ voices = synth.getVoices() || []; }catch(err){ return; }
+    if(!voices.length) return;
+    function isEn(v){
+      return v.lang && v.lang.replace('_', '-').toLowerCase().indexOf('en') === 0;
+    }
+    function isEnUS(v){
+      return v.lang && v.lang.replace('_', '-').toLowerCase() === 'en-us';
+    }
+    /* 1) known sweet female voices, en-US first */
+    for(var p = 0; p < 2; p++){
+      for(var i = 0; i < voices.length; i++){
+        var name = (voices[i].name || '').toLowerCase();
+        for(var k = 0; k < VN_FEMALE_NAMES.length; k++){
+          if(name.indexOf(VN_FEMALE_NAMES[k]) !== -1 && isEn(voices[i]) && (p === 1 || isEnUS(voices[i]))){
+            vnVoice = voices[i];
+            return;
+          }
+        }
+      }
+    }
+    /* 2) any English voice whose name reads as female */
+    var hints = ['woman', 'girl', 'lady', 'catherine', 'victoria', 'karen', 'moira', 'fiona', 'tessa', 'veena', 'serena', 'allison', 'ava', 'susan', 'joanna', 'salli', 'kimberly', 'ivy'];
+    for(var j = 0; j < voices.length; j++){
+      var n2 = (voices[j].name || '').toLowerCase();
+      for(var h = 0; h < hints.length; h++){
+        if(n2.indexOf(hints[h]) !== -1 && isEn(voices[j])){ vnVoice = voices[j]; return; }
+      }
+    }
+    /* 3) graceful fallback: the default English voice, else any en-US */
+    for(var a = 0; a < voices.length; a++){
+      if(voices[a].default && isEn(voices[a])){ vnVoice = voices[a]; return; }
+    }
+    for(var b = 0; b < voices.length; b++){
+      if(isEnUS(voices[b])){ vnVoice = voices[b]; return; }
+    }
+    vnVoice = null;
+  }
+  vnPickVoice();
+  if(synth && synth.addEventListener){
+    synth.addEventListener('voiceschanged', vnPickVoice);
+  } else if(synth){
+    synth.onvoiceschanged = vnPickVoice;
   }
   function vnFmt(sec){
     var s = Math.max(0, Math.floor(sec));
@@ -6071,12 +6136,10 @@
     if(!clean) return;
     var u = new SpeechSynthesisUtterance(clean);
     u.lang = 'en-US';
-    try{
-      var voices = synth.getVoices ? synth.getVoices() : [];
-      for(var i = 0; i < voices.length; i++){
-        if(voices[i].lang && voices[i].lang.replace('_', '-').toLowerCase() === 'en-us'){ u.voice = voices[i]; break; }
-      }
-    }catch(err){}
+    u.pitch = 1.1;   /* a touch higher — warm and sweet, not robotic */
+    u.rate = 1.0;
+    if(!vnVoice) vnPickVoice();   /* voices may have loaded since last pick */
+    if(vnVoice) u.voice = vnVoice;
     var words = clean.split(/\s+/).length;
     var st = {
       player: player,
