@@ -584,7 +584,7 @@
       .call-fill{display:block;position:absolute;left:0;top:0;bottom:0;width:0;background:var(--coral);border-radius:99px}
       .call-time{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--ink-soft);white-space:nowrap;flex:none}
       .call-audio{display:none}
-      @media (max-width:560px){.call-player-label{font-size:.8rem}.call-time{font-size:.74rem}}
+      @media (max-width:560px){.call-player-label{font-size:.72rem}.call-time{font-size:.74rem}}
       @media (prefers-reduced-motion:reduce){
         .ai-head-a{display:none}
         .ai-head-b{animation:none!important;opacity:1!important}
@@ -966,30 +966,34 @@
           <span class="eyebrow blue">Who we serve</span>
           <h2 class="mt-s">One system for the whole office — and the cab</h2>
           <p>Carriers don't have departments. The same three people book the load, dispatch the truck, and chase the invoice. TruMASO is shaped for that: each role sees exactly what it needs, and the profit number stays where it belongs — with the office.</p>
-          <div class="mt-m" role="img" aria-label="Drawn collage: a spreadsheet crossed out, a bill of lading card, and a phone showing a driver load view.">
-            <svg viewBox="0 0 460 250" width="100%">
-              <rect x="14" y="26" width="212" height="150" rx="8" fill="#fff" stroke="#d3dce8"/>
-              <rect x="14" y="26" width="212" height="28" rx="8" fill="#edf1f7"/>
-              <text x="30" y="45" font-family="IBM Plex Mono" font-size="11" font-weight="600" fill="#0f2a4a">LOADS — MARCH.xlsx</text>
-              <g stroke="#d3dce8"><line x1="14" y1="82" x2="226" y2="82"/><line x1="14" y1="110" x2="226" y2="110"/><line x1="14" y1="138" x2="226" y2="138"/><line x1="84" y1="54" x2="84" y2="176"/><line x1="154" y1="54" x2="154" y2="176"/></g>
-              <g font-family="IBM Plex Mono" font-size="10" fill="#6d7f94"><text x="28" y="72">DAL→HOU</text><text x="96" y="72">$2,850</text><text x="166" y="72">???</text><text x="28" y="100">FTW→SAT</text><text x="96" y="100">$890</text><text x="166" y="100">ok?</text><text x="28" y="128">DAL→MEM</text><text x="96" y="128">$915</text><text x="166" y="128">thin</text><text x="28" y="156">IRV→OKC</text><text x="96" y="156">$310</text><text x="166" y="156">loss?</text></g>
-              <line x1="30" y1="164" x2="212" y2="40" stroke="#b23a2a" stroke-width="5" stroke-linecap="round"/>
-              <line x1="212" y1="164" x2="30" y2="40" stroke="#b23a2a" stroke-width="5" stroke-linecap="round"/>
-              <rect x="238" y="52" width="128" height="168" rx="10" fill="#fff" stroke="#d3dce8"/>
-              <rect x="238" y="52" width="128" height="26" rx="10" fill="#fdeae6"/>
-              <text x="252" y="69" font-family="IBM Plex Mono" font-size="10.5" font-weight="600" fill="#0f2a4a">BILL OF LADING</text>
-              <g font-family="IBM Plex Mono" font-size="10" fill="#41546d"><text x="252" y="98">LOAD #890</text><text x="252" y="118">DAL → HOU</text><text x="252" y="138">DRY VAN · 302 MI</text><text x="252" y="158">GROSS $2,850</text></g>
-              <rect x="252" y="172" width="100" height="30" rx="5" fill="#1e7b34"/>
-              <text x="302" y="191" font-family="IBM Plex Mono" font-size="10.5" font-weight="600" fill="#fff" text-anchor="middle">DELIVERED ✓</text>
-              <rect x="378" y="26" width="66" height="128" rx="10" fill="#0f2a4a"/>
-              <rect x="384" y="38" width="54" height="88" rx="4" fill="#edf1f7"/>
-              <text x="411" y="58" font-family="IBM Plex Mono" font-size="8.5" font-weight="600" fill="#0f2a4a" text-anchor="middle">MY LOAD</text>
-              <text x="411" y="76" font-family="IBM Plex Mono" font-size="8.5" fill="#41546d" text-anchor="middle">DAL → HOU</text>
-              <text x="411" y="94" font-family="IBM Plex Mono" font-size="8.5" fill="#41546d" text-anchor="middle">MY PAY</text>
-              <text x="411" y="110" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#1e7b34" text-anchor="middle">$855.00</text>
-              <circle cx="411" cy="140" r="5" fill="#f0513a"/>
-              <text x="330" y="240" font-family="IBM Plex Mono" font-size="10.5" fill="#6d7f94" text-anchor="middle">The spreadsheet retires. The BOL and the driver's phone take over.</text>
+          <div class="mt-m" style="max-width:100%;min-width:0">
+            <div role="img" aria-label="Drawn collage: a spreadsheet crossed out, a bill of lading card, and a phone showing a driver load view.">
+            <svg viewBox="0 0 460 228" width="100%" style="display:block;max-width:100%;height:auto" role="presentation">
+              <rect x="12" y="24" width="216" height="154" rx="8" fill="#fff" stroke="#d3dce8"/>
+              <rect x="12" y="24" width="216" height="28" rx="8" fill="#edf1f7"/>
+              <rect x="12" y="44" width="216" height="8" fill="#edf1f7"/>
+              <g stroke="#d3dce8"><line x1="12" y1="80" x2="228" y2="80"/><line x1="12" y1="108" x2="228" y2="108"/><line x1="12" y1="136" x2="228" y2="136"/><line x1="88" y1="52" x2="88" y2="178"/><line x1="160" y1="52" x2="160" y2="178"/></g>
+              <line x1="26" y1="166" x2="214" y2="36" stroke="#b23a2a" stroke-width="5" stroke-linecap="round"/>
+              <line x1="214" y1="166" x2="26" y2="36" stroke="#b23a2a" stroke-width="5" stroke-linecap="round"/>
+              <text x="26" y="43" font-family="IBM Plex Mono" font-size="10.5" font-weight="600" fill="#0f2a4a">LOADS — MARCH.xlsx</text>
+              <g font-family="IBM Plex Mono" font-size="9.5" fill="#6d7f94"><text x="24" y="70">DAL→HOU</text><text x="100" y="70">$2,850</text><text x="172" y="70">???</text><text x="24" y="98">FTW→SAT</text><text x="100" y="98">$890</text><text x="172" y="98">ok?</text><text x="24" y="126">DAL→MEM</text><text x="100" y="126">$915</text><text x="172" y="126">thin</text><text x="24" y="154">IRV→OKC</text><text x="100" y="154">$310</text><text x="172" y="154">loss?</text></g>
+              <rect x="240" y="50" width="128" height="170" rx="10" fill="#fff" stroke="#d3dce8"/>
+              <rect x="240" y="50" width="128" height="26" rx="10" fill="#fdeae6"/>
+              <rect x="240" y="68" width="128" height="8" fill="#fdeae6"/>
+              <text x="254" y="67" font-family="IBM Plex Mono" font-size="10.5" font-weight="600" fill="#0f2a4a">BILL OF LADING</text>
+              <g font-family="IBM Plex Mono" font-size="10" fill="#41546d"><text x="254" y="96">LOAD #890</text><text x="254" y="116">DAL → HOU</text><text x="254" y="136">DRY VAN · 302 MI</text><text x="254" y="156">GROSS $2,850</text></g>
+              <rect x="254" y="170" width="100" height="30" rx="5" fill="#1e7b34"/>
+              <text x="304" y="189" font-family="IBM Plex Mono" font-size="10.5" font-weight="600" fill="#fff" text-anchor="middle">DELIVERED ✓</text>
+              <rect x="378" y="24" width="68" height="132" rx="10" fill="#0f2a4a"/>
+              <rect x="384" y="36" width="56" height="90" rx="4" fill="#edf1f7"/>
+              <text x="412" y="56" font-family="IBM Plex Mono" font-size="8.5" font-weight="600" fill="#0f2a4a" text-anchor="middle">MY LOAD</text>
+              <text x="412" y="74" font-family="IBM Plex Mono" font-size="8.5" fill="#41546d" text-anchor="middle">DAL → HOU</text>
+              <text x="412" y="92" font-family="IBM Plex Mono" font-size="8.5" fill="#41546d" text-anchor="middle">MY PAY</text>
+              <text x="412" y="108" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#1e7b34" text-anchor="middle">$855.00</text>
+              <circle cx="412" cy="140" r="5" fill="#f0513a"/>
             </svg>
+            </div>
+            <p style="font-family:var(--mono);font-size:.82rem;line-height:1.5;color:var(--ink-mute);text-align:center;margin:10px auto 0;max-width:46ch">The spreadsheet retires. The BOL and the driver's phone take over.</p>
           </div>
         </div>
         <div>
@@ -1283,13 +1287,13 @@
                 <path d="M243.5 166.4 V161.6 H246.3 V166.4 M246.3 162.8 L247.7 164 V166.4" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
                 <rect x="244.1" y="162.5" width="1.6" height="1.3" fill="#ffffff"/>
               </g>
-              <g class="trk">
+              <g class="trk" transform="translate(180,105)">
                 <circle class="pulsing" r="15" fill="rgba(240,81,58,.45)"/>
                 <circle r="11" fill="#0f2a4a"/>
                 <path d="M-7 3 V-4 H1 L5 0 V3 H3.4 A2.3 2.3 0 1 1 -1.2 3 H-2.6 A2.3 2.3 0 1 1 -7 3 Z" fill="#f0513a"/>
                 <text y="-19" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#0f2a4a" text-anchor="middle">TRUCK 101 · I-45 S</text>
               </g>
-              <g class="trk">
+              <g class="trk" transform="translate(74,128)">
                 <circle class="pulsing" r="13" fill="rgba(240,81,58,.35)"/>
                 <circle r="10" fill="#f0513a"/>
                 <path d="M-6.4 2.7 V-3.6 H0.9 L4.5 0 V2.7 H3.1 A2.1 2.1 0 1 1 -1.1 2.7 H-2.4 A2.1 2.1 0 1 1 -6.4 2.7 Z" fill="#fff"/>
@@ -1818,8 +1822,8 @@
           <div class="mock">
             <div class="mock-head"><span class="t">DRIVER APP → OFFICE</span><span class="r">Sample flow</span></div>
             <div style="padding:16px;display:grid;gap:12px">
-              <div style="display:flex;gap:12px;align-items:center;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px">
-                <div style="flex:1"><b style="color:var(--navy);font-size:.93rem">#905 Houston → Dallas</b><div class="small">Gross $1,475 · my pay $442.50</div></div>
+              <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px">
+                <div style="flex:1;min-width:0"><b style="color:var(--navy);font-size:.93rem">#905 Houston → Dallas</b><div class="small">Gross $1,475 · my pay $442.50</div></div>
                 <span class="cycpop" style="--d:0.03s;background:var(--coral);color:#fff;font-weight:700;font-size:.85rem;border-radius:8px;padding:.5rem .75rem;white-space:nowrap">Request This Load</span>
               </div>
               <div style="display:flex;gap:12px;align-items:center">
@@ -1827,11 +1831,11 @@
                   <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a6 6 0 0 0-6 6v3L2.5 14a1 1 0 0 0 .9 1.5h13.2a1 1 0 0 0 .9-1.5L16 11V8a6 6 0 0 0-6-6zM8 17a2 2 0 0 0 4 0" fill="none" stroke="#0f2a4a" stroke-width="1.7"/></svg>
                   <span class="cycpop" style="--d:0.08s;position:absolute;top:-6px;right:-6px;background:var(--loss);color:#fff;font-family:var(--mono);font-size:.66rem;font-weight:600;border-radius:999px;padding:.14rem .42rem">1</span>
                 </span>
-                <div class="small" style="font-size:.88rem">Office notification — <b style="color:var(--navy)">a driver wants a load</b>, no phone tag.</div>
+                <div class="small" style="font-size:.88rem;min-width:0">Office notification — <b style="color:var(--navy)">a driver wants a load</b>, no phone tag.</div>
               </div>
-              <div class="cyc" style="--d:0.11s;display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--coral);border-radius:10px;padding:12px 14px">
+              <div class="cyc" style="--d:0.11s;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1.5px solid var(--coral);border-radius:10px;padding:12px 14px">
                 <span class="tier tier-good" style="min-width:0">Pinned</span>
-                <div style="flex:1"><b style="color:var(--navy);font-size:.93rem">#905 Houston → Dallas</b><div class="small">Jumps to the top of the board</div></div>
+                <div style="flex:1;min-width:0"><b style="color:var(--navy);font-size:.93rem">#905 Houston → Dallas</b><div class="small">Jumps to the top of the board</div></div>
                 <span class="tagchip" style="background:var(--pale);border-color:var(--line);color:var(--navy)">Requested by J. Alvarez</span>
               </div>
             </div>
@@ -1905,16 +1909,16 @@
         </div>
         <div style="padding:16px 18px;display:grid;gap:14px">
           <div style="display:flex;gap:12px;align-items:center;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;flex-wrap:wrap">
-            <div style="flex:1;min-width:220px"><b style="color:var(--navy)">Load #890 — Dallas, TX → Houston, TX</b><div class="small">Truck and driver on the road · live ELD location from your own Geotab, Motive or Samsara account</div></div>
+            <div style="flex:1;min-width:0"><b style="color:var(--navy)">Load #890 — Dallas, TX → Houston, TX</b><div class="small">Truck and driver on the road · live ELD location from your own Geotab, Motive or Samsara account</div></div>
             <span class="tagchip live">In transit</span>
           </div>
           <div style="display:grid;gap:11px">
-            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Truck 101 — Annual inspection</b><div class="small">Owner assigned · expiry on the checklist</div></div><span class="tagchip">Flagged 30 / 14 / 7 days</span></div>
-            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Driver medical card</b><div class="small">Owner assigned · expiry on the checklist</div></div><span class="tagchip">Flagged 30 / 14 / 7 days</span></div>
-            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Registration &amp; permits</b><div class="small">Owner assigned · expiry on the checklist</div></div><span class="tagchip">Flagged 30 / 14 / 7 days</span></div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1;min-width:160px"><b style="color:var(--navy);font-size:.95rem">Truck 101 — Annual inspection</b><div class="small">Owner assigned · expiry on the checklist</div></div><span class="tagchip">Flagged 30 / 14 / 7 days</span></div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1;min-width:160px"><b style="color:var(--navy);font-size:.95rem">Driver medical card</b><div class="small">Owner assigned · expiry on the checklist</div></div><span class="tagchip">Flagged 30 / 14 / 7 days</span></div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1;min-width:160px"><b style="color:var(--navy);font-size:.95rem">Registration &amp; permits</b><div class="small">Owner assigned · expiry on the checklist</div></div><span class="tagchip">Flagged 30 / 14 / 7 days</span></div>
           </div>
           <div style="display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;flex-wrap:wrap">
-            <div style="flex:1;min-width:220px"><b style="color:var(--navy);font-size:.95rem">Jurisdiction miles tracked as you run</b><div class="small">Weight-distance states NM, NY, OR, KY and CT tracked alongside IFTA</div></div>
+            <div style="flex:1;min-width:0"><b style="color:var(--navy);font-size:.95rem">Jurisdiction miles tracked as you run</b><div class="small">Weight-distance states NM, NY, OR, KY and CT tracked alongside IFTA</div></div>
             <span class="tagchip live">Tracking</span>
           </div>
         </div>
@@ -2009,16 +2013,16 @@
         </div>
         <div style="padding:16px 18px;display:grid;gap:14px">
           <div style="display:flex;gap:12px;align-items:center;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;flex-wrap:wrap">
-            <div style="flex:1;min-width:220px"><b style="color:var(--navy)">Load #890 — Dallas, TX → Houston, TX</b><div class="small">Net and Break-Even Floor on the card — before anyone books it</div></div>
+            <div style="flex:1;min-width:0"><b style="color:var(--navy)">Load #890 — Dallas, TX → Houston, TX</b><div class="small">Net and Break-Even Floor on the card — before anyone books it</div></div>
             <span class="tagchip">Excellent</span>
           </div>
           <div style="display:grid;gap:11px">
-            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Net on Load #890</b><div class="small">Fully costed — fuel, driver pay, factoring, maintenance, insurance</div></div><span class="tagchip">+$1,582 net</span></div>
-            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Break-Even Floor</b><div class="small">The exact gross below which the load loses money</div></div><span class="tagchip">Floor $489</span></div>
-            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Truck purchases</b><div class="small">Kept in a separate Capital (CapEx) block — never in operating profit</div></div><span class="tagchip">CapEx · memo only</span></div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1;min-width:0"><b style="color:var(--navy);font-size:.95rem">Net on Load #890</b><div class="small">Fully costed — fuel, driver pay, factoring, maintenance, insurance</div></div><span class="tagchip">+$1,582 net</span></div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1;min-width:0"><b style="color:var(--navy);font-size:.95rem">Break-Even Floor</b><div class="small">The exact gross below which the load loses money</div></div><span class="tagchip">Floor $489</span></div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1;min-width:0"><b style="color:var(--navy);font-size:.95rem">Truck purchases</b><div class="small">Kept in a separate Capital (CapEx) block — never in operating profit</div></div><span class="tagchip">CapEx · memo only</span></div>
           </div>
           <div style="display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;flex-wrap:wrap">
-            <div style="flex:1;min-width:220px"><b style="color:var(--navy);font-size:.95rem">Your margin</b><div class="small">Office-only — drivers see the load, the gross and their own pay</div></div>
+            <div style="flex:1;min-width:0"><b style="color:var(--navy);font-size:.95rem">Your margin</b><div class="small">Office-only — drivers see the load, the gross and their own pay</div></div>
             <span class="tagchip">Office-only</span>
           </div>
         </div>
@@ -2113,13 +2117,13 @@
         </div>
         <div style="padding:16px 18px;display:grid;gap:14px">
           <div style="display:flex;gap:12px;align-items:center;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;flex-wrap:wrap">
-            <div style="flex:1;min-width:220px"><b style="color:var(--navy)">Invoice #1042 — Dallas, TX → Houston, TX</b><div class="small">Built from the delivered load, POD attached automatically</div></div>
+            <div style="flex:1;min-width:0"><b style="color:var(--navy)">Invoice #1042 — Dallas, TX → Houston, TX</b><div class="small">Built from the delivered load, POD attached automatically</div></div>
             <span class="tagchip">Sent to factoring</span>
           </div>
           <div style="display:grid;gap:11px">
-            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Broker check — OTR Solutions</b><div class="small">Factoring approval checked before the truck rolls</div></div><span class="tagchip">APPROVED ✓</span></div>
-            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Fuel receipt — scanned in the cab</b><div class="small">Gallons, price, total and truck read automatically, confirmed before saving</div></div><span class="tagchip">Filed to Expenses</span></div>
-            <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">QuickBooks</b><div class="small">Invoices and contacts sync — no double entry at month-end</div></div><span class="tagchip">Synced ✓</span></div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1;min-width:0"><b style="color:var(--navy);font-size:.95rem">Broker check — OTR Solutions</b><div class="small">Factoring approval checked before the truck rolls</div></div><span class="tagchip">APPROVED ✓</span></div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1;min-width:0"><b style="color:var(--navy);font-size:.95rem">Fuel receipt — scanned in the cab</b><div class="small">Gallons, price, total and truck read automatically, confirmed before saving</div></div><span class="tagchip">Filed to Expenses</span></div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1;min-width:0"><b style="color:var(--navy);font-size:.95rem">QuickBooks</b><div class="small">Invoices and contacts sync — no double entry at month-end</div></div><span class="tagchip">Synced ✓</span></div>
           </div>
         </div>
         <div class="board-foot"><span>Invoices out on delivery day. Books that match the board.</span><span>Sample data</span></div>
@@ -3520,7 +3524,7 @@
           <path class="trk-path" d="M110 52 C 170 90, 205 130, 262 178" fill="none" stroke="#f0513a" stroke-width="3"/>
           <circle cx="110" cy="52" r="7" fill="#0f2a4a"/><circle cx="262" cy="178" r="7" fill="#f0513a" stroke="#0f2a4a" stroke-width="2"/>
           <g font-family="IBM Plex Mono" font-size="11.5" font-weight="600" fill="#0f2a4a"><text x="110" y="34" text-anchor="middle">DALLAS</text><text x="262" y="206" text-anchor="middle">HOUSTON</text></g>
-          <g class="trk">
+          <g class="trk" transform="translate(180,105)">
             <circle class="pulsing" r="15" fill="rgba(240,81,58,.45)"/>
             <circle r="11" fill="#0f2a4a"/>
             <path d="M-7 3 V-4 H1 L5 0 V3 H3.4 A2.3 2.3 0 1 1 -1.2 3 H-2.6 A2.3 2.3 0 1 1 -7 3 Z" fill="#f0513a"/>
