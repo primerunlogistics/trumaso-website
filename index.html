@@ -925,9 +925,14 @@
       .chat-demo{display:flex;align-items:center;justify-content:center;width:100%;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;border-radius:6px;padding:.62rem 1rem;min-height:2.7rem}
       .chat-demo:hover{background:var(--navy-2);color:#fff}
       .chat-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-      @media (max-width:560px){
+      @media (max-width:640px){
         .chat-fab{right:16px}
-        .chat-panel{left:10px;right:10px;top:10px;bottom:10px;width:auto;height:auto;max-width:none;max-height:none}
+        /* Full-screen chat on phones: cover the entire viewport so no
+           page content shows behind or below the panel. Header, scrolling
+           message list, input row and the Book a demo bar all live inside. */
+        .chat-panel{inset:0;left:0;right:0;top:0;bottom:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none}
+        .chat-msgs{min-height:0}
+        .chat-foot{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
       }
       @media (prefers-reduced-motion:reduce){
         .chat-typing i{animation:none}
