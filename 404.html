@@ -846,6 +846,16 @@
       .chat-send{flex:none;background:var(--coral);color:#fff;border:1px solid var(--coral-deep);border-radius:6px;font-family:var(--sans);font-weight:700;font-size:.93rem;padding:.55rem 1rem;min-height:2.7rem;cursor:pointer}
       .chat-send:hover{background:#e0442c}
       .chat-send[disabled]{opacity:.55;cursor:wait}
+      .chat-mic{flex:none;width:44px;height:44px;min-height:2.7rem;border-radius:6px;border:1px solid var(--coral);background:#fff;color:var(--coral);display:grid;place-items:center;cursor:pointer;padding:0}
+      .chat-mic[hidden]{display:none}
+      .chat-mic:hover{background:var(--blue-soft)}
+      .chat-mic:focus-visible{outline:2px solid var(--coral);outline-offset:1px}
+      .chat-mic svg{display:block}
+      .chat-mic.listening{background:var(--coral);color:#fff;border-color:var(--coral-deep);animation:chatmicpulse 1.4s ease-in-out infinite}
+      @keyframes chatmicpulse{0%{box-shadow:0 0 0 0 rgba(240,81,58,.45)}70%{box-shadow:0 0 0 9px rgba(240,81,58,0)}100%{box-shadow:0 0 0 0 rgba(240,81,58,0)}}
+      .chat-voice-status{padding:9px 14px 0;background:#fff;font-size:.86rem;line-height:1.4;color:var(--coral-deep)}
+      .chat-voice-status[hidden]{display:none}
+      .chat-voice-status.is-error{color:var(--ink-soft)}
       .chat-foot{padding:0 12px 12px;background:#fff}
       .chat-demo{display:flex;align-items:center;justify-content:center;width:100%;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;border-radius:6px;padding:.62rem 1rem;min-height:2.7rem}
       .chat-demo:hover{background:var(--navy-2);color:#fff}
@@ -856,6 +866,7 @@
       }
       @media (prefers-reduced-motion:reduce){
         .chat-typing i{animation:none}
+        .chat-mic.listening{animation:none}
       }
     </style>
   </head>
@@ -4816,9 +4827,13 @@
     <div class="chat-msgs" id="chat-msgs" aria-live="polite">
       <div class="chat-msg assistant">Hi! I can answer questions about TruMASO, walk you through features and pricing, and help you book a demo. What would you like to know?</div>
     </div>
+    <div class="chat-voice-status" id="chat-voice-status" role="status" aria-live="polite" hidden></div>
     <form class="chat-form" id="chat-form">
       <label class="chat-sr" for="chat-input">Type your message</label>
       <input id="chat-input" type="text" placeholder="Type your message…" autocomplete="off" />
+      <button type="button" class="chat-mic" id="chat-mic" aria-label="Use voice input" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.5a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V5.5a3 3 0 0 0-3-3Z" fill="currentColor"/><path d="M19 10v1.2a7 7 0 0 1-14 0V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 18.2V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
       <button type="submit" class="chat-send" id="chat-send">Send</button>
     </form>
     <div class="chat-foot">
@@ -5660,6 +5675,8 @@
   var input = document.getElementById('chat-input');
   var sendBtn = document.getElementById('chat-send');
   var closeBtn = document.getElementById('chat-close');
+  var micBtn = document.getElementById('chat-mic');
+  var voiceStatus = document.getElementById('chat-voice-status');
   var ENDPOINT = 'https://app.trumaso.com/api/site-chat';
   var CAL = 'https://calendly.com/trumaso/30min';
   var history = [{ role:'assistant', content:'Hi! I can answer questions about TruMASO, walk you through features and pricing, and help you book a demo. What would you like to know?' }];
@@ -5705,6 +5722,7 @@
   }
   function isOpen(){ return !panel.hidden; }
   function setOpen(open){
+    if(!open && typeof stopListening === 'function'){ stopListening(); }
     panel.hidden = !open;
     fab.classList.toggle('open', open);
     fab.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -5716,13 +5734,113 @@
     if((e.key === 'Escape' || e.key === 'Esc') && isOpen()){ setOpen(false); fab.focus(); }
   });
 
+  /* ---------- Voice input (browser speech recognition, en-US) ----------
+     The mic button only appears when the browser supports
+     SpeechRecognition. Interim results fill the input live; the final
+     transcript stays in the input for editing before Send / Enter. */
+  var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var recognition = null;
+  var listening = false;
+  var voiceBase = '';
+  var voiceFinal = '';
+  var voiceErrored = false;
+  var voiceSuppressRestore = false;
+  function showVoiceStatus(text, isError){
+    if(!voiceStatus) return;
+    voiceStatus.textContent = text;
+    voiceStatus.classList.toggle('is-error', !!isError);
+    voiceStatus.hidden = false;
+  }
+  function hideVoiceStatus(){
+    if(!voiceStatus) return;
+    voiceStatus.hidden = true;
+    voiceStatus.textContent = '';
+    voiceStatus.classList.remove('is-error');
+  }
+  function showVoiceError(){
+    if(voiceErrored) return;
+    voiceErrored = true;
+    showVoiceStatus('Voice input isn\u2019t available right now \u2014 you can type instead.', true);
+  }
+  function setListeningUI(on){
+    listening = on;
+    if(!micBtn) return;
+    micBtn.classList.toggle('listening', on);
+    micBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    micBtn.setAttribute('aria-label', on ? 'Stop voice input' : 'Use voice input');
+  }
+  function stopListening(){
+    if(recognition && listening){
+      try{ recognition.stop(); }catch(err){ setListeningUI(false); hideVoiceStatus(); }
+    }
+  }
+  function startListening(){
+    if(!SpeechRecognitionCtor) return;
+    voiceErrored = false;
+    voiceSuppressRestore = false;
+    voiceFinal = '';
+    voiceBase = input.value ? input.value.replace(/\s+$/, '') : '';
+    if(voiceBase) voiceBase += ' ';
+    var rec;
+    try{ rec = new SpeechRecognitionCtor(); }catch(err){ showVoiceError(); return; }
+    recognition = rec;
+    rec.lang = 'en-US';
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    rec.onstart = function(){
+      setListeningUI(true);
+      showVoiceStatus('Listening\u2026 speak now', false);
+    };
+    rec.onresult = function(event){
+      var interim = '';
+      for(var i = event.resultIndex; i < event.results.length; i++){
+        var result = event.results[i];
+        var transcript = result[0] ? result[0].transcript : '';
+        if(result.isFinal){ voiceFinal += transcript; }
+        else { interim += transcript; }
+      }
+      input.value = voiceBase + voiceFinal + interim;
+    };
+    rec.onerror = function(){
+      showVoiceError();
+    };
+    rec.onend = function(){
+      var wasError = voiceErrored;
+      var suppress = voiceSuppressRestore;
+      voiceSuppressRestore = false;
+      setListeningUI(false);
+      recognition = null;
+      if(!suppress && voiceFinal){
+        input.value = (voiceBase + voiceFinal).replace(/\s+$/, '');
+      }
+      if(!wasError){ hideVoiceStatus(); }
+      if(isOpen()) input.focus();
+    };
+    setListeningUI(true);
+    showVoiceStatus('Listening\u2026 speak now', false);
+    try{ rec.start(); }catch(err){ recognition = null; setListeningUI(false); showVoiceError(); }
+  }
+  if(micBtn && voiceStatus){
+    if(SpeechRecognitionCtor){
+      micBtn.hidden = false;
+      micBtn.addEventListener('click', function(){
+        if(listening){ stopListening(); }
+        else { hideVoiceStatus(); startListening(); }
+      });
+    } else {
+      micBtn.hidden = true;
+    }
+  }
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if(listening){ voiceSuppressRestore = true; stopListening(); }
     var text = input.value.trim();
     if(!text || sending) return;
-    var prior = history.slice(-10);
     addMsg('user', text);
     history.push({ role:'user', content:text });
+    var messages = history.slice(-10);
     input.value = '';
     sending = true;
     sendBtn.disabled = true;
@@ -5736,7 +5854,7 @@
     fetch(ENDPOINT, {
       method:'POST',
       headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify({ message:text, history:prior })
+      body: JSON.stringify({ messages:messages })
     }).then(function(res){
       if(!res.ok) throw new Error('site-chat ' + res.status);
       return res.text();
