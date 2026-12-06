@@ -860,7 +860,7 @@
         html{scroll-behavior:auto}
       }
 
-      /* ---------- TruMASO Assistant chat widget ---------- */
+      /* ---------- TruMASO AI Agent chat widget ---------- */
       /* Fixed overlay only: it never enters page flow, so it cannot shift
          or block layout. The button stays pinned to the bottom-right
          corner at all times. --chat-bottom may be raised by script by a
@@ -4936,16 +4936,16 @@
   </div>
 </footer>
 
-<!-- TruMASO Assistant chat widget: fixed overlay, present on every page -->
+<!-- TruMASO AI Agent chat widget: fixed overlay, present on every page -->
 <div class="chatw">
   <button type="button" class="chat-fab" id="chat-fab" aria-label="Chat with TruMASO" aria-haspopup="dialog" aria-expanded="false" aria-controls="chat-panel">
     <svg class="ic-bubble" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.7 6.7-.1 1.2-.6 2.6-1.5 3.6 2-.1 3.9-.9 5.2-1.9.8.2 1.7.3 2.6.3 5.5 0 10-3.9 10-8.7S17.5 3 12 3Z" fill="#ffffff"/><circle cx="7.4" cy="11.7" r="1.35" fill="#f0513a"/><circle cx="12" cy="11.7" r="1.35" fill="#f0513a"/><circle cx="16.6" cy="11.7" r="1.35" fill="#f0513a"/></svg>
     <svg class="ic-close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
   </button>
-  <section class="chat-panel" id="chat-panel" role="dialog" aria-label="TruMASO Assistant" hidden>
+  <section class="chat-panel" id="chat-panel" role="dialog" aria-label="TruMASO AI Agent" hidden>
     <div class="chat-head">
       <div>
-        <h2>TruMASO Assistant</h2>
+        <h2>TruMASO AI Agent</h2>
         <p>Ask about features, pricing or booking a demo</p>
       </div>
       <button type="button" class="chat-close" id="chat-close" aria-label="Close chat">
@@ -4953,7 +4953,7 @@
       </button>
     </div>
     <div class="chat-msgs" id="chat-msgs" aria-live="polite">
-      <div class="chat-msg assistant">Hi! I can answer questions about TruMASO, walk you through features and pricing, and help you book a demo. What would you like to know?</div>
+      <div class="chat-msg assistant">Hi! I'm the TruMASO AI Agent. I can answer questions about TruMASO, walk you through features and pricing, and help you book a demo. What would you like to know?</div>
     </div>
     <div class="chat-voice-status" id="chat-voice-status" role="status" aria-live="polite" hidden></div>
     <form class="chat-form" id="chat-form">
@@ -5792,7 +5792,7 @@
 </script>
 <script>
 (function(){
-  /* ---------- TruMASO Assistant chat widget ----------
+  /* ---------- TruMASO AI Agent chat widget ----------
      Pure overlay: no page state, no history entries, no hash changes, so
      the site's hash routing and back navigation are untouched. */
   var fab = document.getElementById('chat-fab');
@@ -5807,7 +5807,7 @@
   var voiceStatus = document.getElementById('chat-voice-status');
   var ENDPOINT = 'https://app.trumaso.com/api/site-chat';
   var CAL = 'https://calendly.com/trumaso/30min';
-  var history = [{ role:'assistant', content:'Hi! I can answer questions about TruMASO, walk you through features and pricing, and help you book a demo. What would you like to know?' }];
+  var history = [{ role:'assistant', content:'Hi! I\'m the TruMASO AI Agent. I can answer questions about TruMASO, walk you through features and pricing, and help you book a demo. What would you like to know?' }];
   var sending = false;
   var typingEl = null;
 
@@ -5841,7 +5841,7 @@
     typingEl = document.createElement('div');
     typingEl.className = 'chat-typing';
     typingEl.setAttribute('role', 'status');
-    typingEl.setAttribute('aria-label', 'TruMASO Assistant is typing');
+    typingEl.setAttribute('aria-label', 'TruMASO AI Agent is typing');
     typingEl.innerHTML = '<i></i><i></i><i></i>';
     msgs.appendChild(typingEl);
     scrollMsgs();
