@@ -6009,11 +6009,43 @@
     t = t.replace(/https?:\/\/\S+/gi, ' ');
     t = t.replace(/www\.\S+/gi, ' ');
     t = t.replace(/\s[\w-]+\.(?:com|net|org|io|co)\/\S*/gi, ' '); /* bare domain paths, e.g. calendly.com/trumaso/30min */
+    /* Lists -> natural spoken flow. A line opening with a number marker
+       ("1." / "2)") or a bullet ("-", "•", "*") is a list item: wrap it in
+       break sentinels (turned into sentence pauses below) and, when the
+       list has more than one item, give it a spoken connective ("First,",
+       "Next,", "Finally,") so a list is heard as flowing sentences —
+       the raw numbers and symbols are never read out. */
+    var lines = t.split(/\r?\n/);
+    var outLines = [];
+    var run = [];
+    function flushRun(){
+      if(!run.length) return;
+      for(var k = 0; k < run.length; k++){
+        var conn = '';
+        if(run.length > 1){
+          if(k === 0) conn = 'First, ';
+          else if(k === run.length - 1) conn = 'Finally, ';
+          else conn = 'Next, ';
+        }
+        outLines.push('\u0001' + conn + run[k] + '\u0002');
+      }
+      run = [];
+    }
+    for(var li = 0; li < lines.length; li++){
+      var lm = lines[li].match(/^\s*(?:\d{1,3}\s*[.)]|[-•*])\s+(.*\S)\s*$/);
+      if(lm){ run.push(lm[1]); }
+      else { flushRun(); outLines.push(lines[li]); }
+    }
+    flushRun();
+    t = outLines.join('\n');
     t = t.replace(/[*_#`]/g, '');
     t = t.replace(/^\s*>+\s?/gm, ' ');
-    t = t.replace(/^\s*[-•]\s+/gm, ' ');
     t = t.replace(/trumaso/gi, 'Tru Maso');                   /* spoken only: read the name as "Tru Maso" */
+    t = t.replace(/[\u0001\u0002]/g, '. ');                   /* item boundaries -> sentence pauses */
     t = t.replace(/\s+/g, ' ');
+    t = t.replace(/([.!?:;,])\s*\./g, '$1 ');                 /* "share:. First" -> "share: First" */
+    t = t.replace(/\.\s*\./g, '. ');                          /* collapse doubled periods from boundaries */
+    t = t.replace(/^\.\s*/, '');                              /* a list at the very start needs no leading pause */
     return t.replace(/^\s+|\s+$/g, '');
   }
 
