@@ -862,18 +862,23 @@
 
       /* ---------- TruMASO Assistant chat widget ---------- */
       /* Fixed overlay only: it never enters page flow, so it cannot shift
-         or block layout. --chat-bottom is raised by script while the
-         footer is on screen so the button sits above the footer and
-         never covers the footer links. */
+         or block layout. The button stays pinned to the bottom-right
+         corner at all times. --chat-bottom may be raised by script by a
+         few pixels while the footer is entering the screen, but the
+         min() cap below hard-limits that lift to 88px — the button can
+         never ride up to the top of the screen, straddle the sticky
+         header, or be clipped by the viewport edge (the previous
+         uncapped lift did exactly that once the tall footer filled
+         the viewport). */
       :root{--chat-bottom:22px}
-      .chat-fab{position:fixed;right:22px;bottom:var(--chat-bottom);z-index:130;width:58px;height:58px;min-height:0;border-radius:50%;background:var(--coral);border:1px solid var(--coral-deep);box-shadow:var(--shadow-lg);display:grid;place-items:center;cursor:pointer;padding:0}
+      .chat-fab{position:fixed;right:22px;bottom:calc(min(var(--chat-bottom),88px) + env(safe-area-inset-bottom,0px));z-index:130;width:58px;height:58px;min-height:0;border-radius:50%;background:var(--coral);border:1px solid var(--coral-deep);box-shadow:var(--shadow-lg);display:grid;place-items:center;cursor:pointer;padding:0}
       .chat-fab:hover{background:#e0442c}
       .chat-fab:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
       .chat-fab svg{display:block}
       .chat-fab .ic-close{display:none}
       .chat-fab.open .ic-close{display:block}
       .chat-fab.open .ic-bubble{display:none}
-      .chat-panel{position:fixed;right:22px;bottom:calc(var(--chat-bottom) + 70px);z-index:131;width:380px;height:560px;max-width:calc(100vw - 24px);max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;overflow:hidden;color:var(--navy)}
+      .chat-panel{position:fixed;right:22px;bottom:calc(min(var(--chat-bottom),88px) + env(safe-area-inset-bottom,0px) + 70px);z-index:131;width:380px;height:560px;max-width:calc(100vw - 24px);max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;overflow:hidden;color:var(--navy)}
       .chat-panel[hidden]{display:none}
       .chat-head{display:flex;align-items:flex-start;gap:12px;padding:16px 16px 13px;border-bottom:1px solid var(--line-soft);background:#fff}
       .chat-head h2{font-size:1.06rem;font-weight:800}
@@ -4892,14 +4897,6 @@
           <li><a href="#/driver-app" data-nav="driver-app">Driver App</a></li>
           <li><a href="#/ifta" data-nav="ifta">IFTA &amp; Compliance</a></li>
           <li><a href="#/ai-calling" data-nav="ai-calling">AI Agent Calling</a></li>
-          <li><a href="#/morning-brief" data-nav="morning-brief">Morning Brief</a></li>
-          <li><a href="#/fuel-finder" data-nav="fuel-finder">Fuel Finder</a></li>
-          <li><a href="#/analytics" data-nav="analytics">Analytics &amp; Lane Intelligence</a></li>
-          <li><a href="#/compliance" data-nav="compliance">Compliance &amp; Safety</a></li>
-          <li><a href="#/maintenance" data-nav="maintenance">Preventive Maintenance</a></li>
-          <li><a href="#/hr-payroll" data-nav="hr-payroll">HR &amp; Payroll</a></li>
-          <li><a href="#/esign-letters" data-nav="esign-letters">E-Signatures &amp; Letters</a></li>
-          <li><a href="#/tracking" data-nav="tracking">Customer Tracking</a></li>
         </ul>
       </div>
       <div>
@@ -6270,9 +6267,15 @@
     });
   });
 
-  /* Keep the button (and the open panel, anchored above it) clear of the
-     footer: while any of the footer is on screen, lift the widget so it
-     sits just above the footer's top edge instead of covering its links. */
+  /* Keep the button (and the open panel, anchored above it) near the
+     bottom-right corner at all times. While the footer is just entering
+     the screen, lift the widget a little so it does not sit on the
+     footer's first links — but the lift is hard-capped at 88px. The old
+     rule followed the footer's top edge all the way up the screen, so
+     once the tall footer filled the viewport the button ended up at
+     the top-right, straddling the sticky header and clipped by the
+     viewport edge. Never again: capped here in script and again with
+     min() in the stylesheet. */
   var footer = document.querySelector('footer.site');
   var ticking = false;
   function lift(){
@@ -6280,10 +6283,9 @@
     if(!footer) return;
     var b = 22;
     var r = footer.getBoundingClientRect();
-    if(r.top < window.innerHeight){
+    if(r.top < window.innerHeight && r.bottom > 0){
       b = window.innerHeight - r.top + 14;
-      var cap = window.innerHeight - 86;
-      if(b > cap) b = cap;
+      if(b > 88) b = 88;
       if(b < 22) b = 22;
     }
     document.documentElement.style.setProperty('--chat-bottom', b + 'px');
