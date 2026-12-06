@@ -312,6 +312,19 @@
       .field label{display:flex;justify-content:space-between;font-size:.86rem;font-weight:600;margin-bottom:5px;color:var(--ink-soft)}
       .field label output{font-family:var(--mono);color:var(--navy);font-weight:600}
       .field input[type=range]{width:100%;accent-color:var(--blue);min-height:1.6rem;padding:0}
+
+      /* ---------- trial request form ---------- */
+      .tform{max-width:560px;padding:26px}
+      .tfield{margin-bottom:16px}
+      .tfield label{display:block;font-size:.92rem;font-weight:600;color:var(--navy);margin-bottom:6px}
+      .tfield .req{color:var(--coral);font-weight:700}
+      .tfield input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:.62rem .8rem;min-height:2.8rem}
+      .tfield input:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:var(--coral)}
+      .form-msg{display:none;border-radius:10px;padding:14px 18px;font-size:.95rem;margin-bottom:18px}
+      .form-msg.show{display:block}
+      .form-msg.ok{background:var(--green-soft);border:1px solid var(--green);color:var(--navy)}
+      .form-msg.err{background:var(--loss-soft);border:1px solid var(--loss);color:var(--navy)}
+      .btn[disabled]{opacity:.6;cursor:wait}
       .oline{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px dashed #f0c4ba;font-size:.95rem;gap:14px;color:var(--ink)}
       .oline span:first-child{color:var(--ink-soft)}
       .oline.total{border-top:2px solid var(--navy);border-bottom:0;margin-top:6px;padding-top:.8rem;font-size:1.06rem}
@@ -864,7 +877,7 @@
         </nav>
         <div class="head-cta">
           <a class="btn btn-pale btn-sm" href="https://app.trumaso.com/login">Sign In</a>
-          <a class="btn btn-coral btn-sm" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0AWhat%20I%20run%20today%20(TMS%20or%20spreadsheets)%3A%0A">Start free trial</a>
+          <a class="btn btn-coral btn-sm" href="#/trial">Start free trial</a>
         </div>
       </div>
     </header>
@@ -881,7 +894,7 @@
           <h1 style="margin-top:18px">Too many systems. Too many clicks. Finally, a TMS that shows the <span class="u-blue">profit</span> before you book.</h1>
           <p class="lede">TruMASO is the profit-first TMS for trucking companies. Every load is costed and ranked the moment it lands — easy to use, mobile-friendly, and built so dispatchers and drivers actually like using it.</p>
           <div class="hero-ctas">
-            <a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0AWhat%20I%20run%20today%20(TMS%20or%20spreadsheets)%3A%0A">Start free — 15-day trial</a>
+            <a class="btn btn-coral" href="#/trial">Start free — 15-day trial</a>
             <a class="btn btn-pale" href="#/profitability">See how it works →</a>
           </div>
           <p class="hero-note">Full features for 15 days · free forever for fleets up to 2 trucks · no card to start</p>
@@ -1649,7 +1662,7 @@
             <li><b>Free up to 2 trucks</b>, 15-day full trial, per-truck pricing</li>
             <li><b>Unlimited users</b> — the whole office included</li>
           </ul>
-          <div class="cta-row mt-m"><a class="btn btn-coral btn-sm" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the trial</a><a class="btn btn-line btn-sm" href="#/compare">Full comparisons →</a></div>
+          <div class="cta-row mt-m"><a class="btn btn-coral btn-sm" href="#/trial">Start the trial</a><a class="btn btn-line btn-sm" href="#/compare">Full comparisons →</a></div>
         </div>
       </div>
     </div>
@@ -1702,8 +1715,8 @@
         <h2>Trucking is hard work. Let TruMASO make the numbers simple.</h2>
         <p>Fifteen days, everything on, your real loads. If the profit board doesn't change how you book freight, don't pay us.</p>
         <div class="cta-row">
-          <a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0AWhat%20I%20run%20today%20(TMS%20or%20spreadsheets)%3A%0A">Start the 15-day free trial</a>
-          <a class="btn btn-line" href="mailto:sales@trumaso.com?subject=Trumaso%20demo%20—%2030%20minutes&body=I%27d%20like%20a%20walkthrough.%20Company%3A%0ATrucks%3A%0AGood%20times%20(Central)%3A%0A">Book a 30-min demo</a>
+          <a class="btn btn-coral" href="#/trial">Start the 15-day free trial</a>
+          <a class="btn btn-line" href="https://calendly.com/trumaso/30min">Book a 30-min demo</a>
         </div>
       </div>
     </div>
@@ -1882,7 +1895,7 @@
       <div class="cta-banner mt-l">
         <h2>See your own loads ranked by profit.</h2>
         <p>Start the 15-day trial, connect DAT, and watch your board sort itself.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -1986,7 +1999,7 @@
       <div class="cta-banner mt-l">
         <h2>See every truck, driver and deadline on one live board.</h2>
         <p>Start the 15-day trial and run the whole operation from one live board.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -2090,7 +2103,7 @@
       <div class="cta-banner mt-l">
         <h2>Know the profit before you book.</h2>
         <p>Start the 15-day trial and see the net and the floor on every load you run.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -2189,7 +2202,7 @@
       <div class="cta-banner mt-l">
         <h2>Get paid on this week's loads, not next month's.</h2>
         <p>Start the trial and send your first invoice from a delivered load.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -2366,7 +2379,7 @@
       <div class="cta-banner mt-l">
         <h2>Run your next ten loads through the evaluator first.</h2>
         <p>Fifteen days, everything on. Bring one of your own loads and cost it with us, free.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -2506,7 +2519,7 @@
       <div class="cta-banner mt-l">
         <h2>Get paid on this week's loads, not next month's.</h2>
         <p>Start the trial and send your first invoice from a delivered load.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -2638,7 +2651,7 @@
       <div class="cta-banner mt-l">
         <h2>Your drivers will thank you on payday.</h2>
         <p>Start the trial and run one real settlement week in TruMASO.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -2744,7 +2757,7 @@
       <div class="cta-banner mt-l">
         <h2>Make next quarter's IFTA a ten-minute review.</h2>
         <p>Start the trial now and the tally builds itself from day one.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -2866,7 +2879,7 @@
       <div class="cta-banner mt-l">
         <h2>Let the routine calls answer themselves.</h2>
         <p>Start the 15-day trial and hear your check calls handled from your own live board.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -2979,7 +2992,7 @@
       <div class="cta-banner mt-l">
         <h2>Start tomorrow with the whole day in five lines.</h2>
         <p>Start the 15-day trial and let the first brief land the morning after your board goes live.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -3090,7 +3103,7 @@
       <div class="cta-banner mt-l">
         <h2>Stop paying the first-exit price.</h2>
         <p>Start the 15-day trial, connect your fuel card, and let the first load's fuel plan pay for the demo.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -3192,7 +3205,7 @@
       <div class="cta-banner mt-l">
         <h2>Hire the next driver without opening a spreadsheet.</h2>
         <p>People, pay and paperwork — on the same platform as the loads.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -3296,7 +3309,7 @@
       <div class="cta-banner mt-l">
         <h2>Send the next offer letter from a template, not a blank page.</h2>
         <p>Generated, signed, countersigned and filed — in one flow.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -3398,7 +3411,7 @@
       <div class="cta-banner mt-l">
         <h2>Put every truck on a schedule before the next service is a surprise.</h2>
         <p>Due dates, alerts and history — attached to the unit, not a whiteboard.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -3498,7 +3511,7 @@
       <div class="cta-banner mt-l">
         <h2>Judge the next load against your own history.</h2>
         <p>Lane rates, floors and outlooks — built from loads you actually ran.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -3602,7 +3615,7 @@
       <div class="cta-banner mt-l">
         <h2>Share the next load's link instead of fielding its check calls.</h2>
         <p>One link per load — status for them, numbers stay with you.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -3707,7 +3720,7 @@
       <div class="cta-banner mt-l">
         <h2>Never learn about an overweight load at the scale house.</h2>
         <p>Checklists, renewal alerts and the weight guardrail — standard, on every load.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
   </div>
@@ -3967,7 +3980,7 @@
 
       <div class="note-strip mt-l">Integration rule we hold ourselves to: <b>we never ask you to hand us a password to "share."</b> You connect your own accounts inside your own company, and you can disconnect them the same way. If a partner doesn't offer a proper connection, we'll tell you that instead of faking one.</div>
       <div class="cta-row mt-m">
-        <a class="btn btn-navy" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the trial and connect yours</a>
+        <a class="btn btn-navy" href="#/trial">Start the trial and connect yours</a>
         <a class="btn btn-pale" href="#/dispatch">Back to Dispatch</a>
       </div>
     </div>
@@ -3998,7 +4011,7 @@
             <li>Driver view (gross + own pay)</li>
             <li>Broker database</li>
           </ul>
-          <a class="btn btn-line" href="mailto:sales@trumaso.com?subject=Trumaso%20free%20tier%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A" style="width:100%">Start free</a>
+          <a class="btn btn-line" href="#/trial" style="width:100%">Start free</a>
         </div>
         <div class="pcol hot">
           <span class="pname">Trial — everything on</span>
@@ -4011,7 +4024,7 @@
             <li>All integrations connected</li>
             <li>IFTA + weight-distance, P&amp;L with CapEx</li>
           </ul>
-          <a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0AWhat%20I%20run%20today%20(TMS%20or%20spreadsheets)%3A%0A" style="width:100%">Start the trial</a>
+          <a class="btn btn-coral" href="#/trial" style="width:100%">Start the trial</a>
         </div>
         <div class="pcol">
           <span class="pname">Paid — by truck count</span>
@@ -4071,7 +4084,7 @@
       <div class="cta-banner mt-l">
         <h2>Start free. Upgrade when the trucks do.</h2>
         <p>Two trucks or fewer: free forever. Everyone else: fifteen days with everything on.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a><a class="btn btn-line" href="#/compare">Compare TruMASO</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/compare">Compare TruMASO</a></div>
       </div>
     </div>
   </div>
@@ -4121,7 +4134,7 @@
       <div class="cta-banner mt-l">
         <h2>Don't take our word for any of this. Take the trial.</h2>
         <p>Fifteen days, full features, your real loads — the comparison that matters is your own freight on the board.</p>
-        <div class="cta-row"><a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a></div>
+        <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a></div>
       </div>
     </div>
   </div>
@@ -4168,7 +4181,7 @@
       </div>
       <div class="verdict mt-m"><b class="t">Where Truckbase might fit you better</b>If your operation runs fine on text-message dispatch with no driver app at all, and you'd rather pay for white-glove onboarding than click around a trial, Truckbase's model is built for that. Their review scores (4.8★ on Capterra) are earned. Where we win: you can verify everything we claim in a 15-day trial before a dollar changes hands — and your board tells you which loads make money, not just where they are.</div>
       <div class="cta-row mt-m">
-        <a class="btn btn-navy" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Try TruMASO for 15 days</a>
+        <a class="btn btn-navy" href="#/trial">Try TruMASO for 15 days</a>
         <a class="btn btn-pale" href="#/pricing">See pricing →</a>
       </div>
     </div>
@@ -4215,7 +4228,7 @@
       </div>
       <div class="verdict mt-m"><b class="t">Where TruckLogics might fit you better</b>If all you need is solid dispatch + IFTA at the lowest published price and you're a 1–2 truck operation happy to pay $39.95/mo for it, TruckLogics is a fair buy — and their standalone IFTA reports are genuinely handy at tax time. Where we win: at 2 trucks TruMASO's core is free, the trial is twice as long with the profit tools switched on, and the board answers "which load?" instead of just "what loads?"</div>
       <div class="cta-row mt-m">
-        <a class="btn btn-navy" href="mailto:sales@trumaso.com?subject=Trumaso%20free%20tier%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start free — up to 2 trucks</a>
+        <a class="btn btn-navy" href="#/trial">Start free — up to 2 trucks</a>
         <a class="btn btn-pale" href="#/pricing">See pricing →</a>
       </div>
     </div>
@@ -4262,7 +4275,7 @@
       </div>
       <div class="verdict mt-m"><b class="t">Where ezLoads might fit you better</b>If your factoring workflow is the center of your office and you want the widest bench of factor integrations for submitting paperwork, ezLoads has a head start there — they've built their name on it. Where we win: your second dispatcher doesn't raise your bill, a broker your factor won't approve gets flagged <i>before</i> the truck rolls, and every load is ranked by what it actually pays you.</div>
       <div class="cta-row mt-m">
-        <a class="btn btn-navy" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Try TruMASO for 15 days</a>
+        <a class="btn btn-navy" href="#/trial">Try TruMASO for 15 days</a>
         <a class="btn btn-pale" href="#/pricing">See pricing →</a>
       </div>
     </div>
@@ -4303,7 +4316,7 @@
           </div>
           <div class="note-strip mt-m">One thing you won't find on this site: customer logos, testimonials and star ratings. TruMASO is newly launched, and we'd rather show you the product than rent you some borrowed credibility. Run the trial and write the first review yourself.</div>
           <div class="cta-row mt-m">
-            <a class="btn btn-coral" href="mailto:sales@trumaso.com?subject=Trumaso%2015-day%20trial%20—%20start%20mine&body=Company%20name%3A%0ANumber%20of%20trucks%3A%0A">Start the free trial</a>
+            <a class="btn btn-coral" href="#/trial">Start the free trial</a>
             <a class="btn btn-pale" href="#/contact">Contact us</a>
           </div>
         </div>
@@ -4338,14 +4351,57 @@
           <div class="mock" style="padding:20px">
             <div style="font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:8px">Quick emails — tap one, fill in the blanks</div>
             <div class="rows" style="border-top:0">
-              <div class="rowitem" style="grid-template-columns:1fr auto;padding:14px 0"><p><b style="color:var(--navy)">Start a trial</b> — company name + truck count</p><a class="go" href="mailto:sales@trumaso.com?subject=Trumaso%20trial&body=Company%3A%0ATrucks%3A%0A">Write →</a></div>
-              <div class="rowitem" style="grid-template-columns:1fr auto;padding:14px 0"><p><b style="color:var(--navy)">Book a demo</b> — 30 minutes, your questions</p><a class="go" href="mailto:sales@trumaso.com?subject=Trumaso%20demo&body=Company%3A%0ATrucks%3A%0AGood%20times%20(Central)%3A%0A">Write →</a></div>
+              <div class="rowitem" style="grid-template-columns:1fr auto;padding:14px 0"><p><b style="color:var(--navy)">Start a trial</b> — company name + truck count</p><a class="go" href="#/trial">Write →</a></div>
+              <div class="rowitem" style="grid-template-columns:1fr auto;padding:14px 0"><p><b style="color:var(--navy)">Book a demo</b> — 30 minutes, your questions</p><a class="go" href="https://calendly.com/trumaso/30min">Write →</a></div>
               <div class="rowitem" style="grid-template-columns:1fr auto;padding:14px 0"><p><b style="color:var(--navy)">Migration help</b> — tell us what you run today</p><a class="go" href="mailto:sales@trumaso.com?subject=Trumaso%20migration&body=I%20currently%20run%3A%0ATrucks%3A%0A">Write →</a></div>
               <div class="rowitem" style="grid-template-columns:1fr auto;padding:14px 0"><p><b style="color:var(--navy)">Pricing question</b> — get the number in writing</p><a class="go" href="mailto:sales@trumaso.com?subject=Trumaso%20pricing&body=Trucks%3A%0AQuestion%3A%0A">Write →</a></div>
             </div>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= TRIAL ============================= -->
+<section class="page" id="page-trial">
+  <div class="phero">
+    <div class="wrap">
+      <a class="page-back" href="#/home"><span class="page-back-arrow" aria-hidden="true">←</span> Home</a>
+      <span class="eyebrow">Free trial</span>
+      <h1 style="margin-top:16px">Start your free trial</h1>
+      <p class="lede">The 15-day trial is free, covers up to 50 trucks, and is approved by the TruMASO team — tell us who you are and we'll set it up.</p>
+    </div>
+  </div>
+  <div class="band band-white">
+    <div class="wrap">
+      <div class="mock tform">
+        <div class="form-msg" id="trial-msg" role="status" aria-live="polite"></div>
+        <form id="trial-form">
+          <div class="tfield">
+            <label for="tf-name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="tf-name" name="name" autocomplete="name" required />
+          </div>
+          <div class="tfield">
+            <label for="tf-email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="tf-email" name="email" autocomplete="email" required />
+          </div>
+          <div class="tfield">
+            <label for="tf-company">Company legal name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="tf-company" name="company_legal_name" autocomplete="organization" required />
+          </div>
+          <div class="tfield">
+            <label for="tf-dot">US DOT number <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="tf-dot" name="dot_number" inputmode="numeric" autocomplete="off" required />
+          </div>
+          <div class="tfield">
+            <label for="tf-phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="tf-phone" name="phone" autocomplete="tel" required />
+          </div>
+          <button type="submit" class="btn btn-coral" id="trial-submit" style="width:100%">Request my free trial</button>
+        </form>
+      </div>
+      <p class="small mt-m" style="max-width:560px">Prefer to talk first? Book a demo: <a href="https://calendly.com/trumaso/30min">https://calendly.com/trumaso/30min</a> or email <a href="mailto:sales@trumaso.com">sales@trumaso.com</a>.</p>
     </div>
   </div>
 </section>
@@ -4745,6 +4801,8 @@
                 desc:'TruMASO is transportation management software for carriers running 1–500+ trucks, built around one idea: the net, the break-even rate and the destination outlook belong on the load before anyone books it.' },
     'contact':{ title:'Contact TruMASO — sales@trumaso.com | TruMASO',
                 desc:'Talk to a person at TruMASO. Sales, demos, migration help and pricing answers: sales@trumaso.com.' },
+    'trial':{ title:'Start your free trial | TruMASO',
+                desc:'Request a free 15-day TruMASO trial: full features, up to 50 trucks, no payment card required. Approved by the TruMASO team.' },
     'privacy':{ title:'Privacy Policy | TruMASO',
                 desc:'How TruMASO handles your company\u2019s data: it is yours, it is never sold, and companies on TruMASO are fully isolated from each other.' },
     'terms':  { title:'Terms of Service | TruMASO',
@@ -5441,6 +5499,73 @@
   if(startMenu && (location.hash === '' || location.hash === '#/' || location.hash === '#/home')){
     openMenuSection(startMenu);
   }
+})();
+</script>
+<script>
+(function(){
+  var form = document.getElementById('trial-form');
+  if(!form) return;
+  var msg = document.getElementById('trial-msg');
+  var btn = document.getElementById('trial-submit');
+  var sending = false;
+  function show(text, ok){
+    msg.textContent = text;
+    msg.className = 'form-msg show ' + (ok ? 'ok' : 'err');
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(sending) return;
+    sending = true;
+    btn.disabled = true;
+    var label = btn.textContent;
+    btn.textContent = 'Sending…';
+    msg.className = 'form-msg';
+    msg.textContent = '';
+    var payload = {
+      name: document.getElementById('tf-name').value.trim(),
+      email: document.getElementById('tf-email').value.trim(),
+      company_legal_name: document.getElementById('tf-company').value.trim(),
+      dot_number: document.getElementById('tf-dot').value.trim(),
+      phone: document.getElementById('tf-phone').value.trim()
+    };
+    function done(){
+      sending = false;
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+    fetch('https://app.trumaso.com/api/trial-request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      if(res.ok){
+        form.style.display = 'none';
+        show('Request received — our team will review it and email your trial sign-in details shortly.', true);
+        return;
+      }
+      if(res.status === 409){
+        done();
+        show('A free trial has already been requested or used for this company or email — each company can claim one free trial. Contact sales@trumaso.com if you need help.', false);
+        return;
+      }
+      if(res.status === 400){
+        res.json().then(function(data){
+          done();
+          var m = (data && (data.message || data.error)) || 'Please check the details you entered and try again.';
+          show(m, false);
+        }, function(){
+          done();
+          show('Please check the details you entered and try again.', false);
+        });
+        return;
+      }
+      done();
+      show('Something went wrong sending your request — please email sales@trumaso.com and we\u2019ll set up your trial.', false);
+    }).catch(function(){
+      done();
+      show('Something went wrong sending your request — please email sales@trumaso.com and we\u2019ll set up your trial.', false);
+    });
+  });
 })();
 </script>
 </body>
