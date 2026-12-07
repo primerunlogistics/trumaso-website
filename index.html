@@ -1133,15 +1133,29 @@
       .chat-head{display:flex;align-items:flex-start;gap:12px;padding:16px 16px 13px;border-bottom:1px solid var(--line-soft);background:#fff}
       .chat-head h2{font-size:1.06rem;font-weight:800}
       .chat-head p{font-size:.85rem;color:var(--ink-mute);margin-top:2px}
+      /* Agent avatar: the TruMASO T-mark on a navy tile, so the header
+         reads like a person — name plus a "Replies instantly" line. */
+      .chat-avatar{width:42px;height:42px;flex:none;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+      .chat-avatar svg{display:block}
+      .chat-status{display:flex;align-items:center;gap:6px}
+      .chat-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--green)}
       .chat-close{margin-left:auto;flex:none;width:34px;height:34px;min-height:0;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;padding:0}
       .chat-close:hover{background:var(--pale)}
       .chat-close:focus-visible{outline:2px solid var(--coral);outline-offset:1px}
-      .chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#fff}
-      .chat-msg{max-width:86%;padding:.62rem .82rem;border-radius:12px;font-size:.93rem;line-height:1.45;overflow-wrap:break-word;white-space:pre-wrap}
-      .chat-msg.assistant{align-self:flex-start;background:var(--pale);color:var(--navy);border-bottom-left-radius:4px}
-      .chat-msg.user{align-self:flex-end;background:var(--coral);color:#fff;border-bottom-right-radius:4px}
+      .chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:#fff}
+      .chat-msg{max-width:86%;padding:.78rem .95rem;border-radius:18px;font-size:1rem;line-height:1.5;overflow-wrap:break-word;white-space:pre-wrap}
+      .chat-msg.assistant{align-self:flex-start;background:var(--pale);color:var(--navy);border-bottom-left-radius:6px}
+      .chat-msg.user{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:6px}
       .chat-msg a{color:var(--coral-deep);font-weight:600;overflow-wrap:anywhere}
-      .chat-typing{align-self:flex-start;background:var(--pale);border-radius:12px;border-bottom-left-radius:4px;padding:.8rem .9rem;display:inline-flex;gap:5px;align-items:center}
+      .chat-msg.user a{color:#ffb3a6}
+      /* Starter chips under the greeting: tap one and it sends as the
+         visitor's message. Hidden by script after the first message. */
+      .chat-chips{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;max-width:100%}
+      .chat-chips[hidden]{display:none}
+      .chat-chip{font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45rem .85rem;min-height:2.25rem;cursor:pointer}
+      .chat-chip:hover{background:var(--blue-soft);border-color:var(--coral);color:var(--coral-deep)}
+      .chat-chip:focus-visible{outline:2px solid var(--coral);outline-offset:1px}
+      .chat-typing{align-self:flex-start;background:var(--pale);border-radius:18px;border-bottom-left-radius:6px;padding:.8rem .9rem;display:inline-flex;gap:5px;align-items:center}
       .chat-typing i{width:7px;height:7px;border-radius:50%;background:var(--ink-mute);display:block;animation:chatdot 1.1s ease-in-out infinite}
       .chat-typing i:nth-child(2){animation-delay:.15s}
       .chat-typing i:nth-child(3){animation-delay:.3s}
@@ -5220,21 +5234,29 @@
   </button>
   <section class="chat-panel" id="chat-panel" role="dialog" aria-label="TruMASO AI Agent" hidden>
     <div class="chat-head">
+      <span class="chat-avatar" aria-hidden="true"><svg width="30" height="17" viewBox="0 0 184 100"><path d="M34 0 H105 L88 30 H0 L14 9 Q20 1 34 0 Z" fill="#ffffff"/><path d="M115 10 H184 L177 29 Q175 40 159 40 H100 L110 13 Q112 10 115 10 Z" fill="#f0513a"/><path d="M51 40 H97 L71 89 Q68 100 54 100 H17 L51 40 Z" fill="#f0513a"/></svg></span>
       <div>
         <h2>TruMASO AI Agent</h2>
-        <p>Ask about features, pricing or booking a demo</p>
+        <p class="chat-status"><span class="chat-dot" aria-hidden="true"></span>Replies instantly</p>
       </div>
       <button type="button" class="chat-close" id="chat-close" aria-label="Close chat">
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
       </button>
     </div>
     <div class="chat-msgs" id="chat-msgs" aria-live="polite">
-      <div class="chat-msg assistant">Hi! I'm the TruMASO AI Agent. I can answer questions about TruMASO, walk you through features and pricing, and help you book a demo. What would you like to know?</div>
+      <div class="chat-msg assistant">Hi, I'm the TruMASO AI Agent. Ask me anything — pricing, the 15-day free trial, dispatch, IFTA, the driver app — or tap a topic below.</div>
+      <div class="chat-chips" id="chat-chips">
+        <button type="button" class="chat-chip">What does it cost?</button>
+        <button type="button" class="chat-chip">Start my free trial</button>
+        <button type="button" class="chat-chip">Book a demo</button>
+        <button type="button" class="chat-chip">Driver app</button>
+        <button type="button" class="chat-chip">Talk to a human</button>
+      </div>
     </div>
     <div class="chat-voice-status" id="chat-voice-status" role="status" aria-live="polite" hidden></div>
     <form class="chat-form" id="chat-form">
       <label class="chat-sr" for="chat-input">Type your message</label>
-      <input id="chat-input" type="text" placeholder="Type your message…" autocomplete="off" />
+      <input id="chat-input" type="text" placeholder="Ask about TruMASO…" autocomplete="off" />
       <button type="button" class="chat-mic" id="chat-mic" aria-label="Use voice input" aria-pressed="false" hidden>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.5a3 3 0 0 0-3 3V11a3 3 0 0 0 6 0V5.5a3 3 0 0 0-3-3Z" fill="currentColor"/><path d="M19 10v1.2a7 7 0 0 1-14 0V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 18.2V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
@@ -6399,9 +6421,10 @@
   var closeBtn = document.getElementById('chat-close');
   var micBtn = document.getElementById('chat-mic');
   var voiceStatus = document.getElementById('chat-voice-status');
+  var chips = document.getElementById('chat-chips');
   var ENDPOINT = 'https://app.trumaso.com/api/site-chat';
   var CAL = 'https://calendly.com/trumaso/30min';
-  var history = [{ role:'assistant', content:'Hi! I\'m the TruMASO AI Agent. I can answer questions about TruMASO, walk you through features and pricing, and help you book a demo. What would you like to know?' }];
+  var history = [{ role:'assistant', content:'Hi, I\'m the TruMASO AI Agent. Ask me anything \u2014 pricing, the 15-day free trial, dispatch, IFTA, the driver app \u2014 or tap a topic below.' }];
   var sending = false;
   var typingEl = null;
 
@@ -6841,6 +6864,23 @@
     if(player) vnToggle(player, rawText);
   }
 
+  /* ---------- Starter chips: tap one and it sends as the visitor's
+     message, through the same submit flow as typing (or dictating).
+     The chips hide once the first message is sent. ---------- */
+  if(chips){
+    chips.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.chat-chip') : null;
+      if(!b || sending) return;
+      input.value = b.textContent.replace(/^\s+|\s+$/g, '');
+      if(typeof form.requestSubmit === 'function'){ form.requestSubmit(); }
+      else if(document.createEvent){
+        var ev = document.createEvent('Event');
+        ev.initEvent('submit', true, true);
+        form.dispatchEvent(ev);
+      }
+    });
+  }
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
     clearVoiceAutoSend();
@@ -6848,6 +6888,7 @@
     if(listening){ voiceSuppressRestore = true; stopListening(); }
     var text = input.value.trim();
     if(!text || sending) return;
+    if(chips){ chips.hidden = true; }
     lastSentViaVoice = viaVoice;
     pendingVoice = false;
     addMsg('user', text);
