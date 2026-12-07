@@ -1017,6 +1017,53 @@
       .be-card .mock-head .t{color:#fff}
       .be-card .mock-head .r{color:#a9bed6}
 
+      /* ---------- navy blocks pass 2 — feature pages, selectively ----------
+         The home pass rolled out to the feature pages, but only where a
+         navy block earns its place on that page's main board: a header bar,
+         a footer/status band, a money total, a verdict row. Pages judged
+         and deliberately left as they are: AI Agent Calling (its agent
+         bubble and status pills are already navy — it is the reference
+         board), E-Signatures & Letters (quiet document boards; the letter
+         mock already carries a navy letterhead rule), Preventive
+         Maintenance (status-driven boards — the red Overdue flag must stay
+         the loudest signal), Integrations (the centrepiece diagram already
+         holds a large navy TruMASO block; the section ledgers are uniform
+         small cards), and the Who-we-serve pages (Operations, Fleet
+         Owners, Bookkeepers — composite summary boards of the feature
+         pages above). Coral stays the single accent; no royal blue. */
+      /* F1 · Dispatch — navy header bar on the week-view board */
+      #page-dispatch .winmock-head{background:var(--navy);border-bottom-color:var(--navy)}
+      #page-dispatch .winmock-head .t{color:#fff}
+      #page-dispatch .winmock-head .r{color:#a9bed6}
+      #page-dispatch .winmock-head .chip{background:transparent;border-color:rgba(255,255,255,.42);color:#dbe5f1}
+      #page-dispatch .winmock-head .chip.on{background:#fff;border-color:#fff;color:var(--navy)}
+      /* F2 · Load Profitability — navy footer band on the ranked board */
+      #page-profitability .board-foot{background:var(--navy);border-top-color:var(--navy);color:#c3d2e4}
+      /* F3 · Driver App — navy Payable band on the settlement ledger
+         (reuses .settle-navy from the home pass; the figure keeps a
+         navy-safe green instead of turning white) */
+      #page-driver-app .settle-navy .lrow.total .num{color:#8fd694!important}
+      /* F4 · IFTA — navy return-status strip on the tally board only;
+         the compliance checklist board beside it stays pale */
+      #page-ifta .tally-box .board-foot{background:var(--navy);border-top-color:var(--navy);color:#c3d2e4}
+      #page-ifta .tally-box .board-foot span:last-child{color:#8fd694!important}
+      /* F5 · HR & Payroll — navy "Payable this run" band on the pay statement */
+      .paystmt-navy .lrow.total{background:var(--navy)}
+      .paystmt-navy .lrow.total span:first-child{color:#fff}
+      #page-hr-payroll .paystmt-navy .lrow.total .num{color:#8fd694!important}
+      /* F6 · Analytics — navy header bar on the Lane Rates board */
+      .lane-navy .mock-head{background:var(--navy);border-bottom-color:var(--navy);border-radius:11px 11px 0 0}
+      .lane-navy .mock-head .t{color:#fff}
+      .lane-navy .mock-head .r{color:#a9bed6}
+      /* F7 · Customer Tracking — navy footer bar under the map
+         (the status-timeline mock further down the page keeps its pale foot) */
+      #page-tracking .trk-map .board-foot{background:var(--navy);border-top-color:var(--navy);color:#c3d2e4}
+      /* F8 · Compliance & Safety — the weight check's Gross verdict row
+         becomes a navy band; the green "Legal" chip sits on it unchanged */
+      .wt-gross-navy{background:var(--navy);border-radius:8px;padding:10px 12px}
+      .wt-gross-navy b{color:#fff!important}
+      .wt-gross-navy .num{color:#fff!important}
+
       /* ---------- TruMASO AI Agent chat widget ---------- */
       /* Fixed overlay only: it never enters page flow, so it cannot shift
          or block layout. The button stays pinned to the bottom-right
@@ -1199,7 +1246,7 @@
                 <span class="t">LOADS — RANKED BY PROFIT</span>
                 <span class="chip on">All tiers</span>
                 <span class="chip">Dry van</span>
-                <span class="r">Sample data</span>
+                
               </div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Auto-import on · DAT One connected</span></div>
               <div class="brow-list">
@@ -1340,7 +1387,7 @@
           </ul>
         </div>
         <div class="vis">
-          <div class="winpanel sm" role="img" aria-label="TruMASO dispatch board at work: a week calendar holds loads 890, 891 and 892, while down the left side the work steps light up in turn — load imported, costed at net plus $1,582, driver dispatched, live tracking, delivery confirmed. A detail card shows load 890 in transit from Dallas to Houston, driver pay $855 — 30 percent of gross — and its $489 break-even floor."><div class="winsteps" aria-hidden="true"><div class="wstep" style="--i:0"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8v7.4M6.9 7.1L10 10.2l3.1-3.1M3.5 13.5l1.3 3.7h10.4l1.3-3.7"/></svg>Load imported</span></div><div class="wstep" style="--i:1"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="11" height="14.4" rx="2"/><path d="M7.3 6.8h5.4M7.5 11h.1M10 11h.1M12.5 11h.1M7.5 14h.1M10 14h.1M12.5 14h.1" stroke-width="2.4"/></svg>Costed · net +$1,582</span></div><div class="wstep" style="--i:2"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.8h10.5v8.7H2.5zM13 8.8h2.8l1.9 2.7v3H13"/><circle cx="6.4" cy="15.8" r="1.5"/><circle cx="14.8" cy="15.8" r="1.5"/></svg>Driver dispatched</span></div><div class="wstep" style="--i:3"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 17.5S5 12.6 5 9a5 5 0 0 1 10 0c0 3.6-5 8.5-5 8.5z"/><circle cx="10" cy="9" r="1.8"/></svg>Live tracking</span></div><div class="wstep" style="--i:4"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M6.7 10.3l2.3 2.3 4.3-4.7"/></svg>Delivery confirmed</span></div></div><div class="winmock" aria-hidden="true"><div class="winmock-head"><span class="dots"><i></i><i></i><i></i></span><span class="t">DISPATCH — WEEK VIEW</span><span class="chip on">Live</span><span class="r">Sample data</span></div><div class="winbody"><div class="winrail"><span class="wicn on"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L10 4l7 6.5M5.5 9v8h9V9"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="12" rx="2"/><path d="M3.5 8.5h13M7 3v3M13 3v3"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.8h10.5v8.7H2.5zM13 8.8h2.8l1.9 2.7v3H13"/><circle cx="6.4" cy="15.8" r="1.5"/><circle cx="14.8" cy="15.8" r="1.5"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17.5S5 12.6 5 9a5 5 0 0 1 10 0c0 3.6-5 8.5-5 8.5z"/><circle cx="10" cy="9" r="1.8"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h5.5L15 6.5V17H6z"/><path d="M11.5 3v3.5H15M8.5 10.5h4M8.5 13.5h4"/></svg></span></div><div class="wincal"><div class="wday"><div class="wd-h">MON<b>1</b></div><div class="wskel"></div><div class="wskel short"></div><div class="wskel"></div></div><div class="wday"><div class="wd-h">TUE<b>2</b></div><div class="wcard hot"><b>#890</b>Dallas → Houston<span><i style="background:var(--green)"></i>$2,850 · Excellent</span></div><div class="wskel short"></div></div><div class="wday"><div class="wd-h">WED<b>3</b></div><div class="wcard"><b>#891</b>Fort Worth → San Antonio<span><i style="background:var(--good)"></i>$890 · Good</span></div><div class="wskel"></div></div><div class="wday"><div class="wd-h">THU<b>4</b></div><div class="wskel short"></div><div class="wcard"><b>#892</b>Dallas → Memphis<span><i style="background:var(--avg)"></i>$915 · Average</span></div></div><div class="wday"><div class="wd-h">FRI<b>5</b></div><div class="wskel"></div><div class="wskel short"></div><div class="wskel"></div></div></div></div></div><div class="wincard" aria-hidden="true"><div class="wc-head"><span class="wc-pulse"></span>IN TRANSIT</div><div class="wc-body"><b class="wc-lane">Load #890 — Dallas, TX → Houston, TX</b><div class="wc-row"><span>Driver pay (30% of gross)</span><b class="num">$855.00</b></div><div class="wc-row"><span>Break-Even Floor</span><b class="num">$489</b></div><div class="wc-stops"><div class="wc-stop"><span class="wc-sdot done">✓</span><span><b>Pickup — Dallas, TX</b><small>Picked up · on the road</small></span></div><div class="wc-stop"><span class="wc-sdot live"></span><span><b>Delivery — Houston, TX</b><small>In transit · tracking live</small></span></div></div></div></div></div>
+          <div class="winpanel sm" role="img" aria-label="TruMASO dispatch board at work: a week calendar holds loads 890, 891 and 892, while down the left side the work steps light up in turn — load imported, costed at net plus $1,582, driver dispatched, live tracking, delivery confirmed. A detail card shows load 890 in transit from Dallas to Houston, driver pay $855 — 30 percent of gross — and its $489 break-even floor."><div class="winsteps" aria-hidden="true"><div class="wstep" style="--i:0"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8v7.4M6.9 7.1L10 10.2l3.1-3.1M3.5 13.5l1.3 3.7h10.4l1.3-3.7"/></svg>Load imported</span></div><div class="wstep" style="--i:1"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="11" height="14.4" rx="2"/><path d="M7.3 6.8h5.4M7.5 11h.1M10 11h.1M12.5 11h.1M7.5 14h.1M10 14h.1M12.5 14h.1" stroke-width="2.4"/></svg>Costed · net +$1,582</span></div><div class="wstep" style="--i:2"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.8h10.5v8.7H2.5zM13 8.8h2.8l1.9 2.7v3H13"/><circle cx="6.4" cy="15.8" r="1.5"/><circle cx="14.8" cy="15.8" r="1.5"/></svg>Driver dispatched</span></div><div class="wstep" style="--i:3"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 17.5S5 12.6 5 9a5 5 0 0 1 10 0c0 3.6-5 8.5-5 8.5z"/><circle cx="10" cy="9" r="1.8"/></svg>Live tracking</span></div><div class="wstep" style="--i:4"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M6.7 10.3l2.3 2.3 4.3-4.7"/></svg>Delivery confirmed</span></div></div><div class="winmock" aria-hidden="true"><div class="winmock-head"><span class="dots"><i></i><i></i><i></i></span><span class="t">DISPATCH — WEEK VIEW</span><span class="chip on">Live</span></div><div class="winbody"><div class="winrail"><span class="wicn on"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L10 4l7 6.5M5.5 9v8h9V9"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="12" rx="2"/><path d="M3.5 8.5h13M7 3v3M13 3v3"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.8h10.5v8.7H2.5zM13 8.8h2.8l1.9 2.7v3H13"/><circle cx="6.4" cy="15.8" r="1.5"/><circle cx="14.8" cy="15.8" r="1.5"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17.5S5 12.6 5 9a5 5 0 0 1 10 0c0 3.6-5 8.5-5 8.5z"/><circle cx="10" cy="9" r="1.8"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h5.5L15 6.5V17H6z"/><path d="M11.5 3v3.5H15M8.5 10.5h4M8.5 13.5h4"/></svg></span></div><div class="wincal"><div class="wday"><div class="wd-h">MON<b>1</b></div><div class="wskel"></div><div class="wskel short"></div><div class="wskel"></div></div><div class="wday"><div class="wd-h">TUE<b>2</b></div><div class="wcard hot"><b>#890</b>Dallas → Houston<span><i style="background:var(--green)"></i>$2,850 · Excellent</span></div><div class="wskel short"></div></div><div class="wday"><div class="wd-h">WED<b>3</b></div><div class="wcard"><b>#891</b>Fort Worth → San Antonio<span><i style="background:var(--good)"></i>$890 · Good</span></div><div class="wskel"></div></div><div class="wday"><div class="wd-h">THU<b>4</b></div><div class="wskel short"></div><div class="wcard"><b>#892</b>Dallas → Memphis<span><i style="background:var(--avg)"></i>$915 · Average</span></div></div><div class="wday"><div class="wd-h">FRI<b>5</b></div><div class="wskel"></div><div class="wskel short"></div><div class="wskel"></div></div></div></div></div><div class="wincard" aria-hidden="true"><div class="wc-head"><span class="wc-pulse"></span>IN TRANSIT</div><div class="wc-body"><b class="wc-lane">Load #890 — Dallas, TX → Houston, TX</b><div class="wc-row"><span>Driver pay (30% of gross)</span><b class="num">$855.00</b></div><div class="wc-row"><span>Break-Even Floor</span><b class="num">$489</b></div><div class="wc-stops"><div class="wc-stop"><span class="wc-sdot done">✓</span><span><b>Pickup — Dallas, TX</b><small>Picked up · on the road</small></span></div><div class="wc-stop"><span class="wc-sdot live"></span><span><b>Delivery — Houston, TX</b><small>In transit · tracking live</small></span></div></div></div></div></div>
         </div>
       </div>
       <div class="cards5 mt-l">
@@ -1472,7 +1519,7 @@
         </div>
         <div class="vis">
           <div class="mock">
-            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">INVOICE #1042 — LOAD #890</span><span class="r">Sample data</span></div>
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">INVOICE #1042 — LOAD #890</span></div>
             <div style="padding:18px">
               <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
                 <div><div style="font-weight:800;color:var(--navy)">Dallas, TX → Houston, TX</div><div class="small">Delivered · POD signed · BOL attached</div></div>
@@ -1557,7 +1604,7 @@
         </div>
         <div class="vis">
           <div class="mock trk-map anim" style="--T:12s">
-            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">DISPATCH — LIVE TRACKING</span><span class="r">Sample data</span></div>
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">DISPATCH — LIVE TRACKING</span></div>
             <svg viewBox="0 0 460 240" width="100%" role="img" aria-label="Animated route map: truck markers move along routes from Dallas to Houston and Dallas to San Antonio, with pulsing live-position rings. An El Paso destination is flagged as a dead end. Fuel stops on the Dallas to Houston route show sample diesel prices — Pilot Flying J at Centerville is the lowest at $3.41 a gallon, Love's at Huntsville is $3.52, and TA at Houston is $3.57.">
               <rect width="460" height="240" fill="#edf1f7"/>
               <g stroke="#d3dce8" stroke-width="1"><path d="M0 60 H460 M0 120 H460 M0 180 H460 M80 0 V240 M170 0 V240 M260 0 V240 M350 0 V240"/></g>
@@ -1670,7 +1717,7 @@
         </div>
         <div class="vis">
           <div class="mock fuel-scene" role="img" aria-label="Fuel Finder sample illustration for Load 890, Dallas to Houston on I-45 South: three truck stops ranked by diesel price — Love's at Exit 229 in Corsicana at $3.89 a gallon marked skip, Pilot Flying J at Exit 164 in Centerville at $3.41 marked cheapest, and a travel center at Exit 118 in Huntsville at $3.57. The driver instruction sent is to fuel 85 gallons at Centerville, saving $40.80 against the first stop.">
-            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">FUEL FINDER — LOAD #890</span><span class="r">Sample data</span></div>
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">FUEL FINDER — LOAD #890</span></div>
             <div class="fuel-route fuel-route-navy" aria-hidden="true"><b>Dallas, TX</b><span class="fuel-track"><i></i><span class="fuel-truckdot"></span></span><b>Houston, TX</b><span class="num" style="margin-left:auto">I-45 S · 239 mi · range 180 mi</span></div>
             <div class="fuel-stops" aria-hidden="true">
               <div class="fuel-stop">
@@ -1715,7 +1762,7 @@
         </div>
         <div class="vis">
           <div class="mock ifta-navy">
-            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">IFTA — Q3 JURISDICTIONS</span><span class="r">Sample data</span></div>
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">IFTA — Q3 JURISDICTIONS</span></div>
             <div class="ledger" style="border:0;box-shadow:none">
               <div class="ifta-row"><div class="ifta-top"><span>Texas</span><span class="num"><span data-cu="8412" data-cu-kind="int">8,412</span> mi · <span data-cu="1402" data-cu-kind="int">1,402</span> gal</span></div><span class="ifta-bar"><i style="--w:100%"></i></span></div>
               <div class="ifta-row"><div class="ifta-top"><span>Oklahoma</span><span class="num"><span data-cu="1930" data-cu-kind="int">1,930</span> mi · <span data-cu="268" data-cu-kind="int">268</span> gal</span></div><span class="ifta-bar"><i style="--w:23%"></i></span></div>
@@ -1783,7 +1830,7 @@
         </div>
         <div class="vis">
           <div class="mock ai-call-scene anim" style="--T:12s" role="img" aria-label="Animated AI agent call: a broker's incoming call about Load 892, Dallas to Memphis, is answered instantly by the TruMASO AI agent, which replies that the load was picked up at 9:40 AM, is rolling on I-30 East, and has an ETA of tomorrow 8:00 AM. Steps light up in turn — call answered, load verified, ETA shared, office updated — and a summary is sent to dispatch.">
-            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">AI AGENT — LIVE CALL</span><span class="tagchip live">24/7</span><span class="r">Sample data</span></div>
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">AI AGENT — LIVE CALL</span><span class="tagchip live">24/7</span></div>
             <div style="padding:16px 18px 18px">
               <div class="ai-status-slot" aria-hidden="true">
                 <div class="ai-head ai-head-a"><span class="call-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><b>Incoming call · Broker</b> — Heartland Logistics</span></div>
@@ -1846,7 +1893,7 @@
         </div>
         <div class="vis">
           <div class="mock brief-scene anim" style="--T:12s" role="img" aria-label="Animated Morning Brief assembling at 6:00 AM: five lines check in one by one — 3 pickups and 2 deliveries today; Load 890 delivered yesterday at net plus $1,582; 2 Excellent loads waiting, best Fort Worth to San Antonio at net plus $269; yesterday 4 loads at net plus $3,240; and a heads-up that a trailer inspection is due in 6 days — ending with a Brief sent to Owner plus Dispatch pill.">
-            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">MORNING BRIEF · TODAY 6:00 AM</span><span class="r">Sample data</span></div>
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">MORNING BRIEF · TODAY 6:00 AM</span></div>
             <div style="padding:16px 18px 18px">
               <div class="brief-top brief-top-navy" aria-hidden="true">
                 <span class="brief-sun"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
@@ -1925,7 +1972,7 @@
         </div>
         <div class="vis be-anim">
           <div class="mock be-card">
-            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">LOAD #892 — DALLAS → MEMPHIS · LIVE NEGOTIATION</span><span class="r">Sample data</span></div>
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">LOAD #892 — DALLAS → MEMPHIS · LIVE NEGOTIATION</span></div>
             <div style="padding:18px">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
                 <div><div class="small">Broker's offer</div><div class="num be-offer" style="font-size:1.75rem;font-weight:600;color:var(--navy)">$1,250</div></div>
@@ -2054,8 +2101,8 @@
   </div>
   <div class="band-white" style="padding:12px 0 4px">
     <div class="wrap">
-      <div class="winpanel" role="img" aria-label="TruMASO dispatch board at work: a week calendar holds loads 890, 891 and 892, while down the left side the work steps light up in turn — load imported, costed at net plus $1,582, driver dispatched, live tracking, delivery confirmed. A detail card shows load 890 in transit from Dallas to Houston, driver pay $855 — 30 percent of gross — and its $489 break-even floor."><div class="winsteps" aria-hidden="true"><div class="wstep" style="--i:0"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8v7.4M6.9 7.1L10 10.2l3.1-3.1M3.5 13.5l1.3 3.7h10.4l1.3-3.7"/></svg>Load imported</span></div><div class="wstep" style="--i:1"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="11" height="14.4" rx="2"/><path d="M7.3 6.8h5.4M7.5 11h.1M10 11h.1M12.5 11h.1M7.5 14h.1M10 14h.1M12.5 14h.1" stroke-width="2.4"/></svg>Costed · net +$1,582</span></div><div class="wstep" style="--i:2"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.8h10.5v8.7H2.5zM13 8.8h2.8l1.9 2.7v3H13"/><circle cx="6.4" cy="15.8" r="1.5"/><circle cx="14.8" cy="15.8" r="1.5"/></svg>Driver dispatched</span></div><div class="wstep" style="--i:3"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 17.5S5 12.6 5 9a5 5 0 0 1 10 0c0 3.6-5 8.5-5 8.5z"/><circle cx="10" cy="9" r="1.8"/></svg>Live tracking</span></div><div class="wstep" style="--i:4"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M6.7 10.3l2.3 2.3 4.3-4.7"/></svg>Delivery confirmed</span></div></div><div class="winmock" aria-hidden="true"><div class="winmock-head"><span class="dots"><i></i><i></i><i></i></span><span class="t">DISPATCH — WEEK VIEW</span><span class="chip on">Live</span><span class="r">Sample data</span></div><div class="winbody"><div class="winrail"><span class="wicn on"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L10 4l7 6.5M5.5 9v8h9V9"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="12" rx="2"/><path d="M3.5 8.5h13M7 3v3M13 3v3"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.8h10.5v8.7H2.5zM13 8.8h2.8l1.9 2.7v3H13"/><circle cx="6.4" cy="15.8" r="1.5"/><circle cx="14.8" cy="15.8" r="1.5"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17.5S5 12.6 5 9a5 5 0 0 1 10 0c0 3.6-5 8.5-5 8.5z"/><circle cx="10" cy="9" r="1.8"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h5.5L15 6.5V17H6z"/><path d="M11.5 3v3.5H15M8.5 10.5h4M8.5 13.5h4"/></svg></span></div><div class="wincal"><div class="wday"><div class="wd-h">MON<b>1</b></div><div class="wskel"></div><div class="wskel short"></div><div class="wskel"></div></div><div class="wday"><div class="wd-h">TUE<b>2</b></div><div class="wcard hot"><b>#890</b>Dallas → Houston<span><i style="background:var(--green)"></i>$2,850 · Excellent</span></div><div class="wskel short"></div></div><div class="wday"><div class="wd-h">WED<b>3</b></div><div class="wcard"><b>#891</b>Fort Worth → San Antonio<span><i style="background:var(--good)"></i>$890 · Good</span></div><div class="wskel"></div></div><div class="wday"><div class="wd-h">THU<b>4</b></div><div class="wskel short"></div><div class="wcard"><b>#892</b>Dallas → Memphis<span><i style="background:var(--avg)"></i>$915 · Average</span></div></div><div class="wday"><div class="wd-h">FRI<b>5</b></div><div class="wskel"></div><div class="wskel short"></div><div class="wskel"></div></div></div></div></div><div class="wincard" aria-hidden="true"><div class="wc-head"><span class="wc-pulse"></span>IN TRANSIT</div><div class="wc-body"><b class="wc-lane">Load #890 — Dallas, TX → Houston, TX</b><div class="wc-row"><span>Driver pay (30% of gross)</span><b class="num">$855.00</b></div><div class="wc-row"><span>Break-Even Floor</span><b class="num">$489</b></div><div class="wc-stops"><div class="wc-stop"><span class="wc-sdot done">✓</span><span><b>Pickup — Dallas, TX</b><small>Picked up · on the road</small></span></div><div class="wc-stop"><span class="wc-sdot live"></span><span><b>Delivery — Houston, TX</b><small>In transit · tracking live</small></span></div></div></div></div></div>
-      <p class="small" style="margin-top:14px">One load’s whole life on one board — imported, costed, dispatched, tracked and delivered, with no check calls in between. Sample data.</p>
+      <div class="winpanel" role="img" aria-label="TruMASO dispatch board at work: a week calendar holds loads 890, 891 and 892, while down the left side the work steps light up in turn — load imported, costed at net plus $1,582, driver dispatched, live tracking, delivery confirmed. A detail card shows load 890 in transit from Dallas to Houston, driver pay $855 — 30 percent of gross — and its $489 break-even floor."><div class="winsteps" aria-hidden="true"><div class="wstep" style="--i:0"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8v7.4M6.9 7.1L10 10.2l3.1-3.1M3.5 13.5l1.3 3.7h10.4l1.3-3.7"/></svg>Load imported</span></div><div class="wstep" style="--i:1"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="2.8" width="11" height="14.4" rx="2"/><path d="M7.3 6.8h5.4M7.5 11h.1M10 11h.1M12.5 11h.1M7.5 14h.1M10 14h.1M12.5 14h.1" stroke-width="2.4"/></svg>Costed · net +$1,582</span></div><div class="wstep" style="--i:2"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.8h10.5v8.7H2.5zM13 8.8h2.8l1.9 2.7v3H13"/><circle cx="6.4" cy="15.8" r="1.5"/><circle cx="14.8" cy="15.8" r="1.5"/></svg>Driver dispatched</span></div><div class="wstep" style="--i:3"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 17.5S5 12.6 5 9a5 5 0 0 1 10 0c0 3.6-5 8.5-5 8.5z"/><circle cx="10" cy="9" r="1.8"/></svg>Live tracking</span></div><div class="wstep" style="--i:4"><span class="wnode"></span><span class="wpill"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M6.7 10.3l2.3 2.3 4.3-4.7"/></svg>Delivery confirmed</span></div></div><div class="winmock" aria-hidden="true"><div class="winmock-head"><span class="dots"><i></i><i></i><i></i></span><span class="t">DISPATCH — WEEK VIEW</span><span class="chip on">Live</span></div><div class="winbody"><div class="winrail"><span class="wicn on"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L10 4l7 6.5M5.5 9v8h9V9"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="12" rx="2"/><path d="M3.5 8.5h13M7 3v3M13 3v3"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.8h10.5v8.7H2.5zM13 8.8h2.8l1.9 2.7v3H13"/><circle cx="6.4" cy="15.8" r="1.5"/><circle cx="14.8" cy="15.8" r="1.5"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17.5S5 12.6 5 9a5 5 0 0 1 10 0c0 3.6-5 8.5-5 8.5z"/><circle cx="10" cy="9" r="1.8"/></svg></span><span class="wicn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h5.5L15 6.5V17H6z"/><path d="M11.5 3v3.5H15M8.5 10.5h4M8.5 13.5h4"/></svg></span></div><div class="wincal"><div class="wday"><div class="wd-h">MON<b>1</b></div><div class="wskel"></div><div class="wskel short"></div><div class="wskel"></div></div><div class="wday"><div class="wd-h">TUE<b>2</b></div><div class="wcard hot"><b>#890</b>Dallas → Houston<span><i style="background:var(--green)"></i>$2,850 · Excellent</span></div><div class="wskel short"></div></div><div class="wday"><div class="wd-h">WED<b>3</b></div><div class="wcard"><b>#891</b>Fort Worth → San Antonio<span><i style="background:var(--good)"></i>$890 · Good</span></div><div class="wskel"></div></div><div class="wday"><div class="wd-h">THU<b>4</b></div><div class="wskel short"></div><div class="wcard"><b>#892</b>Dallas → Memphis<span><i style="background:var(--avg)"></i>$915 · Average</span></div></div><div class="wday"><div class="wd-h">FRI<b>5</b></div><div class="wskel"></div><div class="wskel short"></div><div class="wskel"></div></div></div></div></div><div class="wincard" aria-hidden="true"><div class="wc-head"><span class="wc-pulse"></span>IN TRANSIT</div><div class="wc-body"><b class="wc-lane">Load #890 — Dallas, TX → Houston, TX</b><div class="wc-row"><span>Driver pay (30% of gross)</span><b class="num">$855.00</b></div><div class="wc-row"><span>Break-Even Floor</span><b class="num">$489</b></div><div class="wc-stops"><div class="wc-stop"><span class="wc-sdot done">✓</span><span><b>Pickup — Dallas, TX</b><small>Picked up · on the road</small></span></div><div class="wc-stop"><span class="wc-sdot live"></span><span><b>Delivery — Houston, TX</b><small>In transit · tracking live</small></span></div></div></div></div></div>
+      <p class="small" style="margin-top:14px">One load’s whole life on one board — imported, costed, dispatched, tracked and delivered, with no check calls in between.</p>
     </div>
   </div>
 
@@ -2066,7 +2113,7 @@
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="t">LOADS — LIVE IMPORT</span>
           <span class="tagchip live">DAT connected</span>
-          <span class="r">Sample data · animation loops</span>
+          <span class="r">Animation loops</span>
         </div>
         <div class="brow cyc" style="--d:0s">
           <span class="lid">#895</span>
@@ -2237,7 +2284,7 @@
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="t">OPERATIONS — LIVE BOARD</span>
           <span class="tagchip live">ELD live</span>
-          <span class="r">Sample data</span>
+          
         </div>
         <div style="padding:16px 18px;display:grid;gap:14px">
           <div style="display:flex;gap:12px;align-items:center;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;flex-wrap:wrap">
@@ -2254,9 +2301,9 @@
             <span class="tagchip live">Tracking</span>
           </div>
         </div>
-        <div class="board-foot"><span>One live board for trucks, drivers, loads and deadlines.</span><span>Sample data</span></div>
+        <div class="board-foot"><span>One live board for trucks, drivers, loads and deadlines.</span></div>
       </div>
-      <p class="small" style="margin-top:14px">The whole operation on one board — live locations, checklists and miles together. Sample data.</p>
+      <p class="small" style="margin-top:14px">The whole operation on one board — live locations, checklists and miles together.</p>
     </div>
   </div>
 
@@ -2341,7 +2388,7 @@
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="t">OWNER — PROFIT BOARD</span>
           <span class="tagchip live">Live</span>
-          <span class="r">Sample data</span>
+          
         </div>
         <div style="padding:16px 18px;display:grid;gap:14px">
           <div style="display:flex;gap:12px;align-items:center;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;flex-wrap:wrap">
@@ -2358,9 +2405,9 @@
             <span class="tagchip">Office-only</span>
           </div>
         </div>
-        <div class="board-foot"><span>The net and the floor on every load — before anyone books it.</span><span>Sample data</span></div>
+        <div class="board-foot"><span>The net and the floor on every load — before anyone books it.</span></div>
       </div>
-      <p class="small" style="margin-top:14px">Profit per load, the floor under it, and a P&amp;L that keeps truck purchases out of operating profit. Sample data.</p>
+      <p class="small" style="margin-top:14px">Profit per load, the floor under it, and a P&amp;L that keeps truck purchases out of operating profit.</p>
     </div>
   </div>
 
@@ -2445,7 +2492,7 @@
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="t">BOOKKEEPING — INVOICES &amp; SYNC</span>
           <span class="tagchip">QuickBooks synced</span>
-          <span class="r">Sample data</span>
+          
         </div>
         <div style="padding:16px 18px;display:grid;gap:14px">
           <div style="display:flex;gap:12px;align-items:center;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;flex-wrap:wrap">
@@ -2458,9 +2505,9 @@
             <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="chkdot" style="background:var(--blue);border-color:var(--blue);color:#fff">✓</span><div style="flex:1;min-width:0"><b style="color:var(--navy);font-size:.95rem">QuickBooks</b><div class="small">Invoices and contacts sync — no double entry at month-end</div></div><span class="tagchip">Synced ✓</span></div>
           </div>
         </div>
-        <div class="board-foot"><span>Invoices out on delivery day. Books that match the board.</span><span>Sample data</span></div>
+        <div class="board-foot"><span>Invoices out on delivery day. Books that match the board.</span></div>
       </div>
-      <p class="small" style="margin-top:14px">The invoice, the factor and the books — one flow, no double entry. Sample data.</p>
+      <p class="small" style="margin-top:14px">The invoice, the factor and the books — one flow, no double entry.</p>
     </div>
   </div>
 
@@ -2545,7 +2592,7 @@
           <span class="t">LOADS — RANKED BY PROFIT</span>
           <span class="chip on">All tiers</span>
           <span class="chip">Dry van</span>
-          <span class="r">Sample data · animation loops</span>
+          <span class="r">Animation loops</span>
         </div>
         <div class="brow cyc" style="--d:0s">
           <span class="lid">#890</span>
@@ -2625,7 +2672,7 @@
 
       <div class="vis mt-l">
         <div class="mock">
-          <div class="mock-head"><span class="t">NEGOTIATION — LOAD #892, DALLAS → MEMPHIS</span><span class="r">Sample data</span></div>
+          <div class="mock-head"><span class="t">NEGOTIATION — LOAD #892, DALLAS → MEMPHIS</span></div>
           <div style="padding:10px 18px 16px">
             <svg viewBox="0 0 460 150" width="100%" role="img" aria-label="Rate scale showing the break-even floor at $778, a broker offer of $700 below it marked Loss, an offer of $915 marked Average, and a target of $1,150.">
               <line x1="20" y1="86" x2="440" y2="86" stroke="#0f2a4a" stroke-width="2"/>
@@ -2717,7 +2764,7 @@
   <div class="band-white" style="padding:6px 0 10px">
     <div class="wrap">
       <div class="mock anim scanwrap" style="--T:13s;max-width:760px" role="img" aria-label="Animated invoice: a delivered load's invoice generates itself line by line, the broker approval check passes, and a Sent to factoring stamp lands on it.">
-        <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">INVOICE — AUTO-GENERATED FROM LOAD #890</span><span class="r">Sample data</span></div>
+        <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">INVOICE — AUTO-GENERATED FROM LOAD #890</span></div>
         <div style="padding:18px;position:relative">
           <div class="cyc" style="--d:0s;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
             <div><div style="font-weight:800;color:var(--navy);font-size:1.05rem">Invoice #1042 — Dallas, TX → Houston, TX</div><div class="small">Delivered · POD signed · BOL attached automatically</div></div>
@@ -2726,7 +2773,7 @@
           <div style="margin-top:14px;display:grid;gap:8px">
             <div class="cyc" style="--d:0.04s;display:flex;justify-content:space-between;background:var(--green-soft);border:1px solid #bcd8ba;border-radius:8px;padding:10px 12px;font-size:.9rem"><span><b style="color:var(--navy)">Broker check — OTR Solutions</b></span><span class="num" style="color:var(--green);font-weight:600">APPROVED ✓</span></div>
             <div class="cyc" style="--d:0.07s;display:flex;justify-content:space-between;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;font-size:.9rem"><span>Factoring at 3%</span><span class="num">−$85.50</span></div>
-            <div class="cyc" style="--d:0.1s;display:flex;justify-content:space-between;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;font-size:.9rem"><span>Net to you on submission</span><span class="num" style="font-weight:600;color:var(--navy)">$2,764.50</span></div>
+            <div class="cyc inv-net-navy" style="--d:0.1s;display:flex;justify-content:space-between;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;font-size:.9rem"><span>Net to you on submission</span><span class="num" style="font-weight:600;color:var(--navy)">$2,764.50</span></div>
             <div class="cyc" style="--d:0.13s;display:flex;justify-content:space-between;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;font-size:.9rem"><span>QuickBooks</span><span class="num" style="color:var(--green);font-weight:600">Synced ✓</span></div>
           </div>
           <span class="stamp" style="--d:0s">Sent to factoring ✓</span>
@@ -2796,7 +2843,7 @@
         </div>
         <div class="vis">
           <div class="mock anim" style="--T:11s">
-            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">P&amp;L — OCTOBER</span><span class="r">Sample data</span></div>
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">P&amp;L — OCTOBER</span></div>
             <div style="padding:16px 18px">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
                 <span style="font-weight:700;color:var(--navy)">Operating profit</span>
@@ -2875,8 +2922,8 @@
             <div style="margin-top:8px;border:1px solid var(--line);color:var(--navy);font-weight:600;text-align:center;border-radius:8px;padding:.6rem;font-size:.9rem">Photo: BOL / receipt</div>
           </div>
         </div>
-        <div class="mock anim" style="--T:12s;flex:1;min-width:280px" role="img" aria-label="Animated driver settlement: pay lines for two loads build one by one, an advance is deducted, and the payable total lands.">
-          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">SETTLEMENT — WEEK 48 · BUILDING ITSELF</span><span class="r">Sample data</span></div>
+        <div class="mock anim settle-navy" style="--T:12s;flex:1;min-width:280px" role="img" aria-label="Animated driver settlement: pay lines for two loads build one by one, an advance is deducted, and the payable total lands.">
+          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">SETTLEMENT — WEEK 48 · BUILDING ITSELF</span></div>
           <div class="ledger" style="border:0;box-shadow:none">
             <div class="lrow cyc" style="--d:0.01s"><span>Load #890 · DAL → HOU · 30% of $2,850</span><span class="num">$855.00</span></div>
             <div class="lrow cyc" style="--d:0.07s"><span>Load #905 · HOU → DAL · 30% of $1,475</span><span class="num">$442.50</span></div>
@@ -2990,7 +3037,7 @@
     <div class="wrap">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="tally-grid">
         <div class="mock tally-box" role="img" aria-label="Animated IFTA tally: jurisdiction miles count up state by state — Texas, Oklahoma, New Mexico weight-distance, Arkansas and Louisiana — until the return reads ready to file.">
-          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">IFTA — LIVE MILEAGE TALLY</span><span class="r">Sample data</span></div>
+          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">IFTA — LIVE MILEAGE TALLY</span></div>
           <div style="padding:16px 18px">
             <div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;font-size:.92rem"><span><b style="color:var(--navy)">Texas</b></span><span class="num"><span class="tally-num" data-target="8412">0</span> mi</span></div><div class="tally"><i data-w="100"></i></div></div>
             <div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;font-size:.92rem"><span><b style="color:var(--navy)">Oklahoma</b></span><span class="num"><span class="tally-num" data-target="1930">0</span> mi</span></div><div class="tally"><i data-w="23"></i></div></div>
@@ -3001,7 +3048,7 @@
           <div class="board-foot"><span>Fed by ELD + trip records as you run</span><span style="color:var(--green);font-weight:600">Return: ready to file</span></div>
         </div>
         <div class="mock anim" style="--T:12s" role="img" aria-label="Animated compliance checklist: items tick green one by one — annual inspection, medical card, registration, IFTA licence — ending with fleet compliant.">
-          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">COMPLIANCE — TRUCK 101</span><span class="r">Sample data</span></div>
+          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">COMPLIANCE — TRUCK 101</span></div>
           <div style="padding:16px 18px;display:grid;gap:11px">
             <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="--d:0.01s">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Annual inspection</b><div class="small">Current · renews in 74 days</div></div><span class="tagchip live">OK</span></div>
             <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="--d:0.06s">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Driver medical card</b><div class="small">Current · renews in 11 months</div></div><span class="tagchip live">OK</span></div>
@@ -3095,7 +3142,7 @@
   <div class="band-white" style="padding:6px 0 10px">
     <div class="wrap">
       <div class="mock ai-call-scene anim" style="--T:12s;max-width:760px" role="img" aria-label="Animated AI agent call: a broker's incoming call about Load 892, Dallas to Memphis, is answered instantly by the TruMASO AI agent, which replies that the load was picked up at 9:40 AM, is rolling on I-30 East, and has an ETA of tomorrow 8:00 AM. Steps light up in turn — call answered, load verified, ETA shared, office updated — and a summary is sent to dispatch.">
-        <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">AI AGENT — LIVE CALL</span><span class="tagchip live">24/7</span><span class="r">Sample data · animation loops</span></div>
+        <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">AI AGENT — LIVE CALL</span><span class="tagchip live">24/7</span><span class="r">Animation loops</span></div>
         <div style="padding:16px 18px 18px">
           <div class="ai-status-slot" aria-hidden="true">
             <div class="ai-head ai-head-a"><span class="call-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span><b>Incoming call · Broker</b> — Heartland Logistics</span></div>
@@ -3217,9 +3264,9 @@
   <div class="band-white" style="padding:6px 0 10px">
     <div class="wrap">
       <div class="mock brief-scene anim" style="--T:12s;max-width:760px" role="img" aria-label="Animated Morning Brief assembling at 6:00 AM: five lines check in one by one — 3 pickups and 2 deliveries today; Load 890 delivered yesterday at net plus $1,582; 2 Excellent loads waiting, best Fort Worth to San Antonio at net plus $269; yesterday 4 loads at net plus $3,240; and a heads-up that a trailer inspection is due in 6 days — ending with a Brief sent to Owner plus Dispatch pill.">
-        <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">MORNING BRIEF · TODAY 6:00 AM</span><span class="r">Sample data · animation loops</span></div>
+        <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">MORNING BRIEF · TODAY 6:00 AM</span><span class="r">Animation loops</span></div>
         <div style="padding:16px 18px 18px">
-          <div class="brief-top" aria-hidden="true">
+          <div class="brief-top brief-top-navy" aria-hidden="true">
             <span class="brief-sun"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
             <span><b>Good morning — here's today</b><span>Assembled overnight from your live board</span></span>
           </div>
@@ -3330,8 +3377,8 @@
   <div class="band-white" style="padding:6px 0 10px">
     <div class="wrap">
       <div class="mock fuel-scene" style="max-width:820px" role="img" aria-label="Fuel Finder for Load 890, Dallas to Houston on I-45 South, tank range 180 miles: Love's at Exit 229 Corsicana $3.89 marked skip; Pilot Flying J at Exit 164 Centerville $3.41 after card discount marked cheapest; a travel center at Exit 118 Huntsville $3.57; and Houston destination fuel at $3.66. Recommendation: fuel 85 gallons at Centerville and save $40.80 versus the first stop, with the driver notified in the app.">
-        <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">FUEL FINDER — LOAD #890 · DALLAS → HOUSTON</span><span class="r">Sample data</span></div>
-        <div class="fuel-route" aria-hidden="true"><b>Dallas, TX</b><span class="fuel-track"><i></i><span class="fuel-truckdot"></span></span><b>Houston, TX</b><span class="num" style="margin-left:auto">I-45 S · 239 mi · tank range 180 mi</span></div>
+        <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">FUEL FINDER — LOAD #890 · DALLAS → HOUSTON</span></div>
+        <div class="fuel-route fuel-route-navy" aria-hidden="true"><b>Dallas, TX</b><span class="fuel-track"><i></i><span class="fuel-truckdot"></span></span><b>Houston, TX</b><span class="num" style="margin-left:auto">I-45 S · 239 mi · tank range 180 mi</span></div>
         <div class="fuel-stops" aria-hidden="true">
           <div class="fuel-stop">
             <span class="fs-name">Love's Travel Stop — Corsicana<span class="fuel-skip-tag">Skip</span></span>
@@ -3442,7 +3489,7 @@
     <div class="wrap">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="tally-grid">
         <div class="mock anim" style="--T:12s" role="img" aria-label="Animated November pay run checklist: salaried staff, approved timesheets, driver load pay on both bases and approved expense claims tick in one by one until the run is ready to post.">
-          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">PAY RUN — NOVEMBER</span><span class="r">Sample data</span></div>
+          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">PAY RUN — NOVEMBER</span></div>
           <div style="padding:16px 18px;display:grid;gap:11px">
             <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="--d:0.01s">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Salaried staff</b><div class="small">Monthly · prorated by days in the period</div></div><span class="tagchip live">Priced</span></div>
             <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="--d:0.06s">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Approved timesheets</b><div class="small">40 h weeks · overtime past 40 h</div></div><span class="tagchip live">Priced</span></div>
@@ -3453,7 +3500,7 @@
           <div class="board-foot"><span>Every line priced from records you already have</span><span style="color:var(--green);font-weight:600">Ready to post</span></div>
         </div>
         <div class="mock anim" style="--T:12s" role="img" aria-label="Animated onboarding checklist for a new driver: application received, document checklist uploaded by the driver, offer letter signed, portal login active — each item ticking green in turn.">
-          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">ONBOARDING — NEW DRIVER</span><span class="r">Sample data</span></div>
+          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">ONBOARDING — NEW DRIVER</span></div>
           <div style="padding:16px 18px;display:grid;gap:11px">
             <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="--d:0.01s">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Application received</b><div class="small">Hiring pipeline · driver role</div></div><span class="tagchip live">Done</span></div>
             <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="--d:0.06s">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Document checklist</b><div class="small">Uploaded by the driver themselves</div></div><span class="tagchip live">Done</span></div>
@@ -3495,8 +3542,8 @@
           </ul>
         </div>
         <div class="vis">
-          <div class="ledger">
-            <div class="lhead"><b>Pay statement — November</b><span class="tagchip live">Sample data</span></div>
+          <div class="ledger paystmt-navy">
+            <div class="lhead"><b>Pay statement — November</b></div>
             <div class="lrow"><span>Load #890 · DAL → HOU · 30% of $2,850</span><span class="num">$855.00</span></div>
             <div class="lrow"><span>Load #912 · DAL → FTW · per-mile · 302 mi</span><span class="num">$226.50</span></div>
             <div class="lrow"><span>Approved expense claims · receipts attached</span><span class="num">$64.20</span></div>
@@ -3544,7 +3591,7 @@
     <div class="wrap">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="tally-grid">
         <div class="mock anim" style="--T:12s" role="img" aria-label="Animated signing flow for an offer letter: sent to signer, viewed, signed by the employee, countersigned by the company, and the signed PDF filed — each step ticking green in turn.">
-          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">SIGNING — OFFER LETTER</span><span class="r">Sample data</span></div>
+          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">SIGNING — OFFER LETTER</span></div>
           <div style="padding:16px 18px;display:grid;gap:11px">
             <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="--d:0.01s">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Sent to signer</b><div class="small">Link delivered by email</div></div></div>
             <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="--d:0.06s">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Viewed</b><div class="small">Opened on the signer's phone</div></div></div>
@@ -3555,7 +3602,7 @@
           <div class="board-foot"><span>Every signature carries its certificate</span><span style="color:var(--green);font-weight:600">Complete</span></div>
         </div>
         <div class="mock" role="img" aria-label="Template library list: offer letter, experience certificate, employment verification, warning letter and relieving letter, each marked as a template.">
-          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">LETTERS — TEMPLATE LIBRARY</span><span class="r">Sample data</span></div>
+          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">LETTERS — TEMPLATE LIBRARY</span></div>
           <div style="padding:16px 18px;display:grid;gap:11px">
             <div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Offer letter</b><div class="small">Generated from the person record</div></div><span class="tagchip">Template</span></div>
             <div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Experience certificate</b><div class="small">Dates &amp; role pulled from the record</div></div><span class="tagchip">Template</span></div>
@@ -3599,7 +3646,7 @@
         </div>
         <div class="vis">
           <div class="mock" role="img" aria-label="Sample experience certificate on company letterhead: the employee name, role and dates are pulled from the person record, and the letter is signed electronically with its certificate attached.">
-            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">LETTER — EXPERIENCE CERTIFICATE</span><span class="r">Sample data</span></div>
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">LETTER — EXPERIENCE CERTIFICATE</span></div>
             <div style="padding:20px 22px">
               <div style="border-bottom:2px solid var(--navy);padding-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><b style="color:var(--navy);font-size:1.05rem">Your Company Name</b><span class="small">Your letterhead · your logo</span></div>
               <p style="margin-top:14px;font-size:.92rem;color:var(--ink-soft)">To whom it may concern —</p>
@@ -3648,7 +3695,7 @@
     <div class="wrap">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="tally-grid">
         <div class="mock" role="img" aria-label="Maintenance due list: Truck 102 oil and filters due in 1,240 miles with a progress bar, Trailer 201 annual service marked overdue, Truck 101 brake inspection due in 9 days, Truck 104 coolant service OK.">
-          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">MAINTENANCE — DUE NEXT</span><span class="r">Sample data</span></div>
+          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">MAINTENANCE — DUE NEXT</span></div>
           <div style="padding:16px 18px;display:grid;gap:13px">
             <div><div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Truck 102 — Oil &amp; filters</b><div class="small">Due in 1,240 mi · interval 25,000 mi</div></div><span class="tagchip">1,240 mi</span></div><div class="tally"><i style="width:82%"></i></div></div>
             <div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Trailer 201 — Annual service</b><div class="small">Inspection &amp; service · was due 6 days ago</div></div><span class="tagchip" style="color:var(--loss);border-color:#e5b3a8;background:var(--loss-soft)">Overdue</span></div>
@@ -3658,7 +3705,7 @@
           <div class="board-foot"><span>Due items ride the Morning Brief until they're closed</span><span style="color:var(--loss);font-weight:600">1 overdue</span></div>
         </div>
         <div class="mock" role="img" aria-label="Completed service history: Truck 101 oil and filters, Trailer 202 annual inspection and Truck 103 brake pads, each with its cost written to the unit's repair record.">
-          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">SERVICE HISTORY — COMPLETED</span><span class="r">Sample data</span></div>
+          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">SERVICE HISTORY — COMPLETED</span></div>
           <div style="padding:16px 18px;display:grid;gap:11px">
             <div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Truck 101 · Oil &amp; filters</b><div class="small">Completed · written to the repair record</div></div><span class="num" style="font-weight:600;color:var(--navy)">$386.20</span></div>
             <div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Trailer 202 · Annual inspection</b><div class="small">Completed · certificate on the unit file</div></div><span class="num" style="font-weight:600;color:var(--navy)">$240.00</span></div>
@@ -3701,7 +3748,7 @@
         </div>
         <div class="vis">
           <div class="mock" role="img" aria-label="Truck 102 service history: oil and filters every 25,000 miles last done at 411,060 miles, brake inspection every 180 days, coolant service current, with the next due item shown at the foot.">
-            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">TRUCK 102 — SERVICE HISTORY</span><span class="r">Sample data</span></div>
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">TRUCK 102 — SERVICE HISTORY</span></div>
             <div style="padding:16px 18px;display:grid;gap:11px">
               <div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Oil &amp; filters</b><div class="small">Every 25,000 mi · last done at 411,060 mi</div></div><span class="tagchip">Due in 1,240 mi</span></div>
               <div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Brake inspection</b><div class="small">Every 180 days · last done 96 days ago</div></div><span class="tagchip live">Current</span></div>
@@ -3750,7 +3797,7 @@
     <div class="wrap">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="tally-grid">
         <div class="mock tally-box" role="img" aria-label="This week's performance tally: net profit, loads delivered and loaded miles count up once and stay at their final figures.">
-          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">THIS WEEK — PERFORMANCE</span><span class="r">Sample data</span></div>
+          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">THIS WEEK — PERFORMANCE</span></div>
           <div style="padding:16px 18px">
             <div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;font-size:.92rem"><span><b style="color:var(--navy)">Net profit</b></span><span class="num">$<span class="tally-num" data-target="18472">0</span></span></div><div class="tally"><i data-w="82"></i></div></div>
             <div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;font-size:.92rem"><span><b style="color:var(--navy)">Loads delivered</b></span><span class="num"><span class="tally-num" data-target="23">0</span></span></div><div class="tally"><i data-w="64"></i></div></div>
@@ -3758,8 +3805,8 @@
           </div>
           <div class="board-foot"><span>Same costing as the load board</span><span style="color:var(--green);font-weight:600">One model, everywhere</span></div>
         </div>
-        <div class="mock" role="img" aria-label="Lane rates from your own delivered history: Dallas to Houston over 26 loads, Dallas to Memphis over 18 loads, Fort Worth to San Antonio over 21 loads, each with its average rate per loaded mile.">
-          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">LANE RATES — YOUR HISTORY</span><span class="r">Sample data</span></div>
+        <div class="mock lane-navy" role="img" aria-label="Lane rates from your own delivered history: Dallas to Houston over 26 loads, Dallas to Memphis over 18 loads, Fort Worth to San Antonio over 21 loads, each with its average rate per loaded mile.">
+          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">LANE RATES — YOUR HISTORY</span></div>
           <div style="padding:16px 18px;display:grid;gap:11px">
             <div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Dallas → Houston</b><div class="small">26 delivered loads in your history</div></div><span class="num" style="font-weight:600;color:var(--navy)">$2.94<small style="display:block;font-weight:500;color:var(--ink-mute);font-size:.68rem;text-align:right">avg / loaded mi</small></span></div>
             <div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Dallas → Memphis</b><div class="small">18 delivered loads in your history</div></div><span class="num" style="font-weight:600;color:var(--navy)">$2.31<small style="display:block;font-weight:500;color:var(--ink-mute);font-size:.68rem;text-align:right">avg / loaded mi</small></span></div>
@@ -3801,7 +3848,7 @@
         </div>
         <div class="vis">
           <div class="mock" role="img" aria-label="Loads by profit tier this month: 9 Excellent, 7 Good, 4 Average and 2 Loss loads, shown as bars in the tier colours.">
-            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">LOADS BY PROFIT TIER — THIS MONTH</span><span class="r">Sample data</span></div>
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">LOADS BY PROFIT TIER — THIS MONTH</span></div>
             <div style="padding:16px 18px">
               <div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;font-size:.92rem"><span><b style="color:var(--navy)">Excellent</b></span><span class="num">9 loads</span></div><div class="tally"><i style="width:90%;background:var(--green)"></i></div></div>
               <div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;font-size:.92rem"><span><b style="color:var(--navy)">Good</b></span><span class="num">7 loads</span></div><div class="tally"><i style="width:70%;background:#69a85e"></i></div></div>
@@ -3849,7 +3896,7 @@
   <div class="band-white" style="padding:6px 0 10px">
     <div class="wrap">
       <div class="mock trk-map anim" style="--T:12s;max-width:820px" role="img" aria-label="Customer tracking view for Load 890: an animated route map from Dallas to Houston with one truck marker moving along the route, and a status pill reading In transit, ETA 19:40.">
-        <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">CUSTOMER TRACKING — LOAD #890</span><span class="r">Sample data</span></div>
+        <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">CUSTOMER TRACKING — LOAD #890</span></div>
         <svg viewBox="0 0 460 240" width="100%" aria-hidden="true">
           <rect width="460" height="240" fill="#edf1f7"/>
           <g stroke="#d3dce8" stroke-width="1"><path d="M0 60 H460 M0 120 H460 M0 180 H460 M80 0 V240 M170 0 V240 M260 0 V240 M350 0 V240"/></g>
@@ -3900,7 +3947,7 @@
         </div>
         <div class="vis anim" style="--T:12s">
           <div class="mock" role="img" aria-label="Customer status timeline for Load 890, Dallas to Houston: Booked, Picked Up and In Transit light up in turn, ending at Delivered — the same status chips the customer watches.">
-            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">LOAD #890 — CUSTOMER VIEW</span><span class="r">Sample data</span></div>
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">LOAD #890 — CUSTOMER VIEW</span></div>
             <div style="padding:16px">
               <div style="font-weight:800;color:var(--navy)">Dallas, TX → Houston, TX</div>
               <div class="small">The customer watches the same chips flip — no check calls.</div>
@@ -3954,13 +4001,13 @@
     <div class="wrap">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="tally-grid">
         <div class="mock" role="img" aria-label="Weight check for Load 890: cargo 44,500 pounds plus truck tare 20,000 and trailer tare 14,500 gives a gross of 79,000 of the 80,000 pound legal limit, marked legal with 1,000 pounds to spare. A heavier example at 46,200 pounds of cargo gives 80,700 and is marked overweight — cannot book.">
-          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">WEIGHT CHECK — LOAD #890</span><span class="r">Sample data</span></div>
+          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">WEIGHT CHECK — LOAD #890</span></div>
           <div style="padding:16px 18px">
             <div style="display:grid;gap:9px;font-size:.92rem">
               <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-soft)">Cargo</span><span class="num" style="font-weight:600;color:var(--navy)">44,500 lb</span></div>
               <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-soft)">Truck tare</span><span class="num">20,000 lb</span></div>
               <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-soft)">Trailer tare</span><span class="num">14,500 lb</span></div>
-              <div style="display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--navy);padding-top:10px"><span><b style="color:var(--navy)">Gross — of 80,000 lb legal</b></span><span style="display:inline-flex;gap:8px;align-items:center"><span class="num" style="font-weight:700;color:var(--navy)">79,000 lb</span><span class="tagchip live">Legal · 1,000 lb to spare</span></span></div>
+              <div class="wt-gross-navy" style="display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--navy);padding-top:10px"><span><b style="color:var(--navy)">Gross — of 80,000 lb legal</b></span><span style="display:inline-flex;gap:8px;align-items:center"><span class="num" style="font-weight:700;color:var(--navy)">79,000 lb</span><span class="tagchip live">Legal · 1,000 lb to spare</span></span></div>
             </div>
             <div style="margin-top:14px;background:var(--loss-soft);border:1px solid #e5b3a8;border-radius:10px;padding:11px 14px">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.9rem"><span style="color:var(--ink-soft)">Same truck, cargo <b style="color:var(--navy)">46,200 lb</b> → gross <b style="color:var(--navy)">80,700 lb</b></span><span class="tagchip" style="color:#fff;border-color:var(--loss);background:var(--loss)">Overweight — cannot book</span></div>
@@ -3969,7 +4016,7 @@
           <div class="board-foot"><span>Checked live, as the load is built</span><span>Buffer set by you</span></div>
         </div>
         <div class="mock" role="img" aria-label="Renewals coming up: registration for Truck 103 expires in 12 days, annual inspection for Trailer 202 is due in 30 days, and the insurance filing is current.">
-          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">RENEWALS — COMING UP</span><span class="r">Sample data</span></div>
+          <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">RENEWALS — COMING UP</span></div>
           <div style="padding:16px 18px;display:grid;gap:11px">
             <div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Registration — Truck 103</b><div class="small">Expires in 12 days · owner: office</div></div><span class="tagchip">12 days</span></div>
             <div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Annual inspection — Trailer 202</b><div class="small">Due in 30 days · book the shop now</div></div><span class="tagchip">30 days</span></div>
@@ -4010,7 +4057,7 @@
         </div>
         <div class="vis">
           <div class="mock anim" style="--T:12s" role="img" aria-label="Compliance checklist for Truck 103: registration and IRP cab card, annual inspection, insurance filing and weight-distance permits each tick green as current.">
-            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">COMPLIANCE — TRUCK 103</span><span class="r">Sample data</span></div>
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">COMPLIANCE — TRUCK 103</span></div>
             <div style="padding:16px 18px;display:grid;gap:11px">
               <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="--d:0.01s">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Registration &amp; IRP cab card</b><div class="small">Current · renews in 12 days — flagged</div></div><span class="tagchip live">OK</span></div>
               <div style="display:flex;gap:12px;align-items:center"><span class="chkdot" style="--d:0.06s">✓</span><div style="flex:1"><b style="color:var(--navy);font-size:.95rem">Annual inspection</b><div class="small">Current · renews in 8 months</div></div><span class="tagchip live">OK</span></div>
@@ -4098,7 +4145,7 @@
           </div>
           <div class="vis">
             <div class="mock">
-              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">DAT — LOAD IMPORT</span><span class="r">Sample data</span></div>
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">DAT — LOAD IMPORT</span></div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Pulling loads from your DAT account…</span></div>
               <div class="ledger" style="border:0;box-shadow:none">
                 <div class="lhead"><b>Latest arrivals</b><span class="tier tier-ex">Excellent</span></div>
@@ -4128,7 +4175,7 @@
           </div>
           <div class="vis">
             <div class="mock">
-              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">ELD — LIVE TRUCKS</span><span class="r">Sample data</span></div>
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">ELD — LIVE TRUCKS</span></div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Syncing locations from your ELD…</span></div>
               <div class="ledger" style="border:0;box-shadow:none">
                 <div class="lhead"><b>On the board now</b><span class="tagchip live">Live</span></div>
@@ -4158,7 +4205,7 @@
           </div>
           <div class="vis">
             <div class="mock">
-              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">FACTORING PACKET — LOAD #890</span><span class="r">Sample data</span></div>
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">FACTORING PACKET — LOAD #890</span></div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Assembling from the load's filed documents…</span></div>
               <div class="ledger" style="border:0;box-shadow:none">
                 <div class="lhead"><b>Packet contents</b><span class="tier tier-ex">Complete</span></div>
@@ -4188,7 +4235,7 @@
           </div>
           <div class="vis">
             <div class="mock">
-              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">QUICKBOOKS — CONNECTION</span><span class="r">Sample data</span></div>
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">QUICKBOOKS — CONNECTION</span></div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Guided setup — connect your QuickBooks Online…</span></div>
               <div class="ledger" style="border:0;box-shadow:none">
                 <div class="lhead"><b>What connects</b><span class="tagchip">Connect yours</span></div>
@@ -4218,7 +4265,7 @@
           </div>
           <div class="vis">
             <div class="mock">
-              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">RECONCILIATION — THIS WEEK</span><span class="r">Sample data</span></div>
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">RECONCILIATION — THIS WEEK</span></div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Importing bank activity via Plaid…</span></div>
               <div class="ledger" style="border:0;box-shadow:none">
                 <div class="lhead"><b>Matched automatically</b><span class="tagchip live">Live</span></div>
@@ -4248,14 +4295,14 @@
           </div>
           <div class="vis">
             <div class="mock fuel-scene">
-              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">FUEL FEED — I-45 CORRIDOR</span><span class="r">Sample data</span></div>
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">FUEL FEED — I-45 CORRIDOR</span></div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Fuel-price feed · sample prices</span></div>
               <div class="ledger" style="border:0;box-shadow:none">
                 <div class="lhead"><b>Sample prices on this corridor</b></div>
                 <div class="lrow"><span>Centerville — posted $3.49 · your card</span><span class="num" data-fuel-price="3.41" data-fuel-best="1"><span class="fp-val">$3.41</span></span></div>
                 <div class="lrow"><span>Huntsville — posted · your card</span><span class="num" data-fuel-price="3.57"><span class="fp-val">$3.57</span></span></div>
                 <div class="lrow"><span>Corsicana — posted · your card</span><span class="num" data-fuel-price="3.89"><span class="fp-val">$3.89</span></span></div>
-                <div class="lrow total"><span>Shown here</span><span class="num">Sample data</span></div>
+                
               </div>
             </div>
           </div>
@@ -4279,7 +4326,7 @@
           </div>
           <div class="vis">
             <div class="mock">
-              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">SENT — FROM YOUR DOMAIN</span><span class="r">Sample data</span></div>
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">SENT — FROM YOUR DOMAIN</span></div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Sending through your company mailbox…</span></div>
               <div class="ledger" style="border:0;box-shadow:none">
                 <div class="lhead"><b>Recent sends</b><span class="tagchip">Your domain</span></div>
@@ -4733,7 +4780,7 @@
             <div class="mock-head">
               <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="t">YOUR BOARD — DAY ONE</span>
-              <span class="r">Sample data</span>
+              
             </div>
             <div class="brow">
               <span class="lane">Dallas, TX <span class="arr">→</span> Houston, TX</span>
