@@ -101,7 +101,7 @@
       nav.main>a,nav.main .dd-btn{color:var(--ink);text-decoration:none;font-weight:600;font-size:.94rem;padding:.55rem .65rem;border-radius:6px;min-height:2.25rem;display:inline-flex;align-items:center;gap:5px;background:none;border:0;font-family:var(--sans);cursor:pointer}
       nav.main>a:hover,nav.main .dd-btn:hover{color:var(--navy);background:var(--pale)}
       nav.main>a.active{color:var(--blue)}
-      .car{font-size:.62rem;color:var(--coral)}
+      .car{font-size:1.24rem;color:var(--coral)}
       .dd{position:relative}
       .dd-panel{display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg);padding:18px;grid-template-columns:1fr 1fr;gap:6px 26px;min-width:430px;z-index:90}
       /* invisible hover bridge: fills the 8px gap (plus overlap) between the
@@ -120,7 +120,7 @@
       /* Current page inside a dropdown panel: same treatment as hover, but
          persistent — pale fill, coral inset bar, coral title — so the open
          menu always shows which page you are on. */
-      .dd-panel a.active{background:var(--blue-soft);box-shadow:inset 4px 0 0 var(--coral)}
+      .dd-panel a.active{background:var(--blue-soft)}
       .dd-panel a.active b{color:var(--coral-deep)}
       .dd-panel a.active span{color:var(--ink-soft)}
       /* Last page visited before returning home (e.g. via the back button):
@@ -128,7 +128,7 @@
          thick coral bar, coral title and a VISITED tag — so it is
          unmissable on a phone, where the old near-white pale fill was
          effectively invisible against the white header. */
-      .dd-panel a.was-active{background:var(--blue-soft);box-shadow:inset 4px 0 0 var(--coral);padding-right:5.4rem}
+      .dd-panel a.was-active{background:var(--blue-soft);padding-right:5.4rem}
       .dd-panel a.was-active b{color:var(--coral-deep)}
       .dd-panel a.was-active span{color:var(--ink-soft)}
       .dd-panel a.was-active::after{content:"✓ VISITED";position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:.6rem;font-weight:600;letter-spacing:.08em;color:var(--coral-deep);background:#fff;border:1px solid #f2c0b5;border-radius:999px;padding:.16rem .45rem}
