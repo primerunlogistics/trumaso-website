@@ -98,10 +98,13 @@
       .brand .word{display:block;font-weight:900;font-size:1.42rem;letter-spacing:.015em;color:var(--navy);line-height:1.3;padding-top:.16em}
       .brand .sub{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.35em;color:var(--coral);font-weight:600;margin-top:3px}
       nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto;align-items:center}
-      nav.main>a,nav.main .dd-btn{color:var(--ink);text-decoration:none;font-weight:600;font-size:.94rem;padding:.55rem .65rem;border-radius:6px;min-height:2.25rem;display:inline-flex;align-items:center;gap:5px;background:none;border:0;font-family:var(--sans);cursor:pointer}
+      nav.main>a,nav.main .dd-btn{color:var(--ink);text-decoration:none;font-weight:700;font-size:1.02rem;padding:.6rem .7rem;border-radius:6px;min-height:2.6rem;display:inline-flex;align-items:center;gap:8px;background:none;border:0;font-family:var(--sans);cursor:pointer}
       nav.main>a:hover,nav.main .dd-btn:hover{color:var(--navy);background:var(--pale)}
       nav.main>a.active{color:var(--blue)}
-      .car{font-size:.62rem;color:var(--coral)}
+      /* Dropdown caret: a large, clearly tappable chevron disc — sized to
+         match the header buttons, not a footnote glyph. Rotates open. */
+      .car{font-size:1.3rem;font-weight:800;line-height:1;color:var(--coral);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--pale);border:1px solid var(--line);transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
+      .dd.open .car{transform:rotate(180deg);background:var(--blue-soft);border-color:#f2c0b5}
       .dd{position:relative}
       .dd-panel{display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg);padding:18px;grid-template-columns:1fr 1fr;gap:6px 26px;min-width:430px;z-index:90}
       /* invisible hover bridge: fills the 8px gap (plus overlap) between the
@@ -109,26 +112,30 @@
       .dd-panel::before{content:"";position:absolute;left:-10px;right:-10px;top:-16px;height:16px}
       .dd.open .dd-panel{display:grid}
       nav.main .dd.open .dd-btn{color:var(--navy);background:var(--pale)}
-      .dd-panel a{display:block;text-decoration:none;padding:.7rem .75rem;border-radius:6px;min-height:0}
+      .dd-panel a{display:block;position:relative;text-decoration:none;padding:.7rem .75rem;border-radius:6px;min-height:0}
       .dd-panel a:hover,.dd-panel a:focus-visible{background:#e2eaf4;box-shadow:inset 3px 0 0 var(--coral);outline:none}
       .dd-panel a:hover b,.dd-panel a:focus-visible b{color:var(--coral)}
       .dd-panel a:hover span,.dd-panel a:focus-visible span{color:var(--ink-soft)}
       .dd-panel a:hover .ic,.dd-panel a:focus-visible .ic{background:var(--blue-soft);border-color:#f2c0b5;color:var(--coral)}
       .dd-panel .dd-side a:hover,.dd-panel .dd-side a:focus-visible{background:transparent;box-shadow:none;text-decoration:underline}
-      .dd-panel a b{display:block;color:var(--navy);font-size:.95rem}
-      .dd-panel a span{display:block;color:var(--ink-mute);font-size:.82rem;margin-top:1px}
+      .dd-panel a b{display:block;color:var(--navy);font-size:1.03rem}
+      .dd-panel a span{display:block;color:var(--ink-mute);font-size:.88rem;margin-top:1px}
       /* Current page inside a dropdown panel: same treatment as hover, but
          persistent — pale fill, coral inset bar, coral title — so the open
          menu always shows which page you are on. */
-      .dd-panel a.active{background:#e2eaf4;box-shadow:inset 3px 0 0 var(--coral)}
-      .dd-panel a.active b{color:var(--coral)}
+      .dd-panel a.active{background:var(--blue-soft);box-shadow:inset 4px 0 0 var(--coral)}
+      .dd-panel a.active b{color:var(--coral-deep)}
       .dd-panel a.active span{color:var(--ink-soft)}
       /* Last page visited before returning home (e.g. via the back button):
-         keeps its highlight in the menu so you can see where you were. */
-      .dd-panel a.was-active{background:var(--pale);box-shadow:inset 3px 0 0 var(--coral)}
-      .dd-panel a.was-active b{color:var(--coral)}
+         keeps a highlight as strong as the current-page one — coral tint,
+         thick coral bar, coral title and a VISITED tag — so it is
+         unmissable on a phone, where the old near-white pale fill was
+         effectively invisible against the white header. */
+      .dd-panel a.was-active{background:var(--blue-soft);box-shadow:inset 4px 0 0 var(--coral);padding-right:5.4rem}
+      .dd-panel a.was-active b{color:var(--coral-deep)}
       .dd-panel a.was-active span{color:var(--ink-soft)}
-      nav.main>a.was-active{color:var(--blue)}
+      .dd-panel a.was-active::after{content:"✓ VISITED";position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:.6rem;font-weight:600;letter-spacing:.08em;color:var(--coral-deep);background:#fff;border:1px solid #f2c0b5;border-radius:999px;padding:.16rem .45rem}
+      nav.main>a.was-active{color:var(--blue);background:var(--blue-soft);box-shadow:inset 0 -3px 0 var(--coral)}
       /* The dropdown whose panel holds the current / last-visited page gets
          a coral underline on its button, visible even while collapsed. */
       nav.main .dd.has-current>.dd-btn{box-shadow:inset 0 -3px 0 var(--coral)}
@@ -147,6 +154,10 @@
          Sign In's by construction, not by copied values. Only its visibility
          and placement live here. */
       .menu-btn{display:none;margin-left:auto;appearance:none;-webkit-appearance:none}
+      /* Menu, Sign In and Start free trial are one button family at one
+         size — larger than the old .btn-sm, and identical for all three
+         by sharing this single rule (specificity beats .btn-sm). */
+      .head-cta .btn,.menu-btn.btn{font-size:1.02rem;padding:.62rem 1.1rem;min-height:2.75rem}
 
       /* ---------- bands ---------- */
       .band{padding:74px 0}
@@ -840,9 +851,10 @@
         .band{padding:54px 0}
         nav.main{display:none;width:100%;flex-direction:column;align-items:stretch;margin-left:0;padding:10px 0}
         nav.main.open{display:flex}
-        nav.main>a,nav.main .dd-btn{width:100%;justify-content:space-between}
+        nav.main>a,nav.main .dd-btn{width:100%;justify-content:space-between;font-size:1.05rem;min-height:3rem;padding:.8rem .65rem}
         .dd-panel{position:static;transform:none;box-shadow:none;border:0;border-radius:0;min-width:0;padding:6px 0 10px 14px;grid-template-columns:1fr;background:transparent}
         .dd-panel::before{display:none}
+        .car{width:36px;height:36px;font-size:1.5rem}
         .dd.open .dd-panel{display:grid}
         .menu-btn{display:inline-flex}
         .head-cta{margin-left:auto}
@@ -5269,8 +5281,12 @@
   var NAVMAP = { 'compare-truckbase':'compare', 'compare-trucklogics':'compare', 'compare-ezloads':'compare' };
   var metaDesc = document.querySelector('meta[name="description"]');
   /* Nav key of the most recent non-home page visited this session; used to
-     keep that menu item marked after the reader returns home (back button). */
+     keep that menu item marked after the reader returns home (back button).
+     Persisted in sessionStorage (same throwaway session store the back-link
+     flag already uses) so the visited highlight survives a page reload,
+     not just in-page hash navigation. */
   var lastNavKey = '';
+  try{ lastNavKey = sessionStorage.getItem('trumaso-last-nav') || ''; }catch(e){}
 
   function route(){
     var parts = (location.hash || '#/home').replace(/^#\//,'').replace(/\/$/,'').split('/');
@@ -5283,7 +5299,10 @@
     document.title = PAGES[h].title;
     if(metaDesc) metaDesc.setAttribute('content', PAGES[h].desc);
     var navKey = NAVMAP[h] || h;
-    if(h !== 'home') lastNavKey = navKey;
+    if(h !== 'home'){
+      lastNavKey = navKey;
+      try{ sessionStorage.setItem('trumaso-last-nav', navKey); }catch(e){}
+    }
     var links = document.querySelectorAll('nav.main a[data-nav]');
     for(var j=0;j<links.length;j++){
       var k = links[j].getAttribute('data-nav');
