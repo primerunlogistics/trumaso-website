@@ -75,10 +75,9 @@
       .small{font-size:.86rem;color:var(--ink-mute)}
       .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);background:var(--pale);border:1px solid #b7c5d8;padding:.34rem .65rem;border-radius:999px}
       .eyebrow.blue{color:var(--navy-2);background:var(--blue-soft);border-color:#f2c0b5}
-      /* Headline highlight removed site-wide (was a coral underline plus a
-         pale coral hue wash behind the word — read as a copied pattern).
-         Highlighted words now render as plain headline text. */
-      .u-blue{box-shadow:none;border-bottom:0;background:transparent;color:inherit}
+      /* Headlines carry no highlight spans: the old coral underline plus
+         pale coral hue wash was removed from the CSS and unwrapped from
+         every H1, so headline text renders plain site-wide. */
 
       /* ---------- buttons ---------- */
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-weight:700;font-size:.97rem;text-decoration:none;border-radius:6px;padding:.68rem 1.2rem;border:1px solid transparent;cursor:pointer;min-height:2.8rem;line-height:1.15;text-align:center}
@@ -127,14 +126,11 @@
       .dd-panel a.active b{color:var(--coral-deep)}
       .dd-panel a.active span{color:var(--ink-soft)}
       /* Last page visited before returning home (e.g. via the back button):
-         keeps a highlight as strong as the current-page one — coral tint,
-         thick coral bar, coral title and a VISITED tag — so it is
-         unmissable on a phone, where the old near-white pale fill was
-         effectively invisible against the white header. */
-      .dd-panel a.was-active{background:var(--blue-soft);padding-right:5.4rem}
+         the coral-tint fill and coral title alone mark it — no tag; the
+         highlight itself says the page was visited. */
+      .dd-panel a.was-active{background:var(--blue-soft)}
       .dd-panel a.was-active b{color:var(--coral-deep)}
       .dd-panel a.was-active span{color:var(--ink-soft)}
-      .dd-panel a.was-active::after{content:"✓ VISITED";position:absolute;top:10px;right:10px;font-family:var(--mono);font-size:.6rem;font-weight:600;letter-spacing:.08em;color:var(--coral-deep);background:#fff;border:1px solid #f2c0b5;border-radius:999px;padding:.16rem .45rem}
       nav.main>a.was-active{color:var(--blue);background:var(--blue-soft);box-shadow:inset 0 -3px 0 var(--coral)}
       /* The dropdown whose panel holds the current / last-visited page gets
          a coral underline on its button, visible even while collapsed. */
@@ -859,16 +855,16 @@
         /* Phone menu caret ONLY (≤960px): the ▾ glyph renders at a fraction
            of its font size and read as a tiny coral speck at the row edge,
            so on phones the glyph is hidden and the caret is DRAWN instead —
-           a thick coral chevron (17px wide, 4px stroke), still coral, never
-           navy or white. The disc keeps the earlier build's 36px phone
-           size, and margin-right keeps the whole caret clearly inside the
-           row, well clear of the screen edge so it can never clip.
-           Desktop is untouched (small plain coral ▾ glyph, above). The
-           36px pale disc behind the phone chevron is declared here, in
-           the phone rules only, so the desktop caret carries no disc. */
-        .car{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border-radius:50%;background:var(--pale);border:1px solid var(--line);font-size:0;line-height:0;color:transparent;margin-right:18px;transition:transform .18s ease}
+           a coral chevron (13px wide, 3px stroke), still coral, never
+           navy or white. The disc is 28px, and margin-right keeps the
+           whole caret clearly inside the row, well clear of the screen
+           edge so it can never clip.
+           Desktop is untouched (plain coral ▾ glyph, above). The pale
+           disc behind the phone chevron is declared here, in the phone
+           rules only, so the desktop caret carries no disc. */
+        .car{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--pale);border:1px solid var(--line);font-size:0;line-height:0;color:transparent;margin-right:18px;transition:transform .18s ease}
         .dd.open .car{transform:rotate(180deg)}
-        .car::before{content:"";width:17px;height:17px;flex:none;border-right:4px solid var(--coral);border-bottom:4px solid var(--coral);transform:translateY(-4px) rotate(45deg)}
+        .car::before{content:"";width:13px;height:13px;flex:none;border-right:3px solid var(--coral);border-bottom:3px solid var(--coral);transform:translateY(-3px) rotate(45deg)}
         .dd.open .dd-panel{display:grid}
         .menu-btn{display:inline-flex}
         .head-cta{margin-left:auto}
@@ -1260,7 +1256,7 @@
       <div class="hero-grid">
         <div>
           <span class="eyebrow">TruMASO — Trucking Made Smart</span>
-          <h1 style="margin-top:18px">Too many systems. Too many clicks. Finally, a TMS that shows the <span class="u-blue">profit</span> before you book.</h1>
+          <h1 style="margin-top:18px">Too many systems. Too many clicks. Finally, a TMS that shows the profit before you book.</h1>
           <p class="lede">TruMASO is the profit-first TMS for trucking companies. Every load is costed and ranked the moment it lands — easy to use, mobile-friendly, and built so dispatchers and drivers actually like using it.</p>
           <div class="hero-ctas">
             <a class="btn btn-coral" href="#/trial">Start free — 15-day trial</a>
@@ -2125,7 +2121,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="solutions"><span class="page-back-arrow" aria-hidden="true">←</span> Solutions</a>
       <span class="eyebrow">Solutions · Dispatch</span>
-      <h1 style="margin-top:16px">Every truck, driver and load — <span class="u-blue">one live board</span></h1>
+      <h1 style="margin-top:16px">Every truck, driver and load — one live board</h1>
       <p class="lede">Loads stream in from DAT and rate cons, cost themselves on arrival, and line up by profit. Watch it happen:</p>
     </div>
   </div>
@@ -2303,7 +2299,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="who"><span class="page-back-arrow" aria-hidden="true">←</span> Who we serve</a>
       <span class="eyebrow">Who We Serve · Operations Managers</span>
-      <h1 style="margin-top:16px">Every truck, driver and deadline — <span class="u-blue">one live board</span></h1>
+      <h1 style="margin-top:16px">Every truck, driver and deadline — one live board</h1>
       <p class="lede">Every truck, driver and load on one live board, with ELD locations, per-truck compliance checklists, and jurisdiction miles tracked as you run — including the weight-distance states most other software forgets until the bill arrives.</p>
     </div>
   </div>
@@ -2407,7 +2403,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="who"><span class="page-back-arrow" aria-hidden="true">←</span> Who we serve</a>
       <span class="eyebrow">Who We Serve · Fleet Owners</span>
-      <h1 style="margin-top:16px">The number that decides everything — <span class="u-blue">profit per load, before it's booked</span></h1>
+      <h1 style="margin-top:16px">The number that decides everything — profit per load, before it's booked</h1>
       <p class="lede">You sign for the trucks, so you should see the number that decides everything: profit per load, before it's booked. TruMASO puts the net and the Break-Even Floor on every load, rolls it up into a P&amp;L that keeps truck purchases in a separate capital block, and never shows your margin to anyone who shouldn't see it.</p>
     </div>
   </div>
@@ -2511,7 +2507,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="who"><span class="page-back-arrow" aria-hidden="true">←</span> Who we serve</a>
       <span class="eyebrow">Who We Serve · Bookkeepers</span>
-      <h1 style="margin-top:16px">Invoices, factoring &amp; QuickBooks — <span class="u-blue">in sync, without double entry</span></h1>
+      <h1 style="margin-top:16px">Invoices, factoring &amp; QuickBooks — in sync, without double entry</h1>
       <p class="lede">Invoices go out the day the load delivers, factoring approval is checked before the truck rolls, receipts are scanned from the cab instead of fished out of a shoebox, and QuickBooks stays in sync without double entry at month-end.</p>
     </div>
   </div>
@@ -2610,7 +2606,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="solutions"><span class="page-back-arrow" aria-hidden="true">←</span> Solutions</a>
       <span class="eyebrow">Solutions · Load Profitability</span>
-      <h1 style="margin-top:16px">Software that answers one question first: <span class="u-blue">did this load make money?</span></h1>
+      <h1 style="margin-top:16px">Software that answers one question first: did this load make money?</h1>
       <p class="lede">Everything else a TMS does, TruMASO does too. But it starts where the money is decided — the moment a load is offered. New loads cost themselves the second they land:</p>
     </div>
   </div>
@@ -2787,7 +2783,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="solutions"><span class="page-back-arrow" aria-hidden="true">←</span> Solutions</a>
       <span class="eyebrow">Solutions · Invoicing &amp; Factoring</span>
-      <h1 style="margin-top:16px">The load delivers. <span class="u-blue">The invoice writes itself.</span></h1>
+      <h1 style="margin-top:16px">The load delivers. The invoice writes itself.</h1>
       <p class="lede">Delivery confirmation lands, the invoice builds from the load record with the POD attached, the broker check runs, and it's off to factoring — no re-typing, no chasing paper. Watch:</p>
     </div>
   </div>
@@ -2927,7 +2923,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="solutions"><span class="page-back-arrow" aria-hidden="true">←</span> Solutions</a>
       <span class="eyebrow">Solutions · Driver App</span>
-      <h1 style="margin-top:16px">Everything the driver needs. <span class="u-blue">Nothing they shouldn't see.</span></h1>
+      <h1 style="margin-top:16px">Everything the driver needs. Nothing they shouldn't see.</h1>
       <p class="lede">The load, the details, the gross, and their own pay — on their own basis. Your net, your floor and your margins never leave the office. And when the week ends, the settlement has already built itself:</p>
     </div>
   </div>
@@ -3059,7 +3055,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="solutions"><span class="page-back-arrow" aria-hidden="true">←</span> Solutions</a>
       <span class="eyebrow">Solutions · IFTA &amp; Compliance</span>
-      <h1 style="margin-top:16px">Miles tally themselves. <span class="u-blue">Quarter-end is a review, not a rescue.</span></h1>
+      <h1 style="margin-top:16px">Miles tally themselves. Quarter-end is a review, not a rescue.</h1>
       <p class="lede">As each truck runs, jurisdiction miles accumulate on the return — including the weight-distance states that bill separately. Watch a week of running pile up:</p>
     </div>
   </div>
@@ -3165,7 +3161,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="solutions"><span class="page-back-arrow" aria-hidden="true">←</span> Solutions</a>
       <span class="eyebrow">Solutions · AI Agent Calling</span>
-      <h1 style="margin-top:16px">Every call answered. <span class="u-blue">Every check call handled.</span></h1>
+      <h1 style="margin-top:16px">Every call answered. Every check call handled.</h1>
       <p class="lede">Your phone is part of the operation — brokers checking loads, drivers checking in, shippers asking questions, at all hours. TruMASO's AI agent answers those calls 24/7, works from your live board, and hands anything non-routine to your office with a summary. Watch a check call happen:</p>
     </div>
   </div>
@@ -3287,7 +3283,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="solutions"><span class="page-back-arrow" aria-hidden="true">←</span> Solutions</a>
       <span class="eyebrow">Solutions · Morning Brief</span>
-      <h1 style="margin-top:16px">Your whole operation, <span class="u-blue">briefed before your first coffee.</span></h1>
+      <h1 style="margin-top:16px">Your whole operation, briefed before your first coffee.</h1>
       <p class="lede">The day in a fleet is decided early — which trucks roll, which loads get booked, what money moved. Every morning TruMASO assembles one brief for the owner and dispatch from the live board and delivers it in the app and by email. Watch today's brief build itself:</p>
     </div>
   </div>
@@ -3400,7 +3396,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="solutions"><span class="page-back-arrow" aria-hidden="true">←</span> Solutions</a>
       <span class="eyebrow">Solutions · Fuel Finder</span>
-      <h1 style="margin-top:16px">The cheapest fuel on the route, <span class="u-blue">found before the truck rolls</span></h1>
+      <h1 style="margin-top:16px">The cheapest fuel on the route, found before the truck rolls</h1>
       <p class="lede">Diesel is the biggest line in every load's cost — and the price at the pump is not one price. It changes exit by exit. Fuel Finder scans each load's route, pulls <b style="color:var(--navy)">live prices</b> from fuel-price data feeds and your fuel-card network, and sends the driver to the cheapest stop the truck can actually reach. Watch it work a real corridor:</p>
     </div>
   </div>
@@ -3511,7 +3507,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="solutions"><span class="page-back-arrow" aria-hidden="true">←</span> Solutions</a>
       <span class="eyebrow">Solutions · HR &amp; Payroll</span>
-      <h1 style="margin-top:16px">From first application to payday — <span class="u-blue">one record per person.</span></h1>
+      <h1 style="margin-top:16px">From first application to payday — one record per person.</h1>
       <p class="lede">Applicants, employees and drivers live on one record in TruMASO: the hiring pipeline, offer letters, self-service onboarding, timesheets, attendance, leave, pay runs and pay statements — no separate HR spreadsheet, and nothing re-typed between systems. Watch a pay run assemble itself:</p>
     </div>
   </div>
@@ -3613,7 +3609,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="solutions"><span class="page-back-arrow" aria-hidden="true">←</span> Solutions</a>
       <span class="eyebrow">Solutions · E-Signatures &amp; Letters</span>
-      <h1 style="margin-top:16px">Letters out in minutes. <span class="u-blue">Signatures back the same day.</span></h1>
+      <h1 style="margin-top:16px">Letters out in minutes. Signatures back the same day.</h1>
       <p class="lede">Offer letters and standard company letters are generated from templates on your own letterhead, sent for electronic signature, countersigned by the company, and filed as signed PDFs — no printer, no scanner, no chasing paper. Watch an offer letter complete its round trip:</p>
     </div>
   </div>
@@ -3717,7 +3713,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="solutions"><span class="page-back-arrow" aria-hidden="true">←</span> Solutions</a>
       <span class="eyebrow">Solutions · Preventive Maintenance</span>
-      <h1 style="margin-top:16px">Maintenance on schedule, <span class="u-blue">not on the roadside.</span></h1>
+      <h1 style="margin-top:16px">Maintenance on schedule, not on the roadside.</h1>
       <p class="lede">Every truck and trailer carries its own service schedule — by miles, by days, or whichever comes first. Due and overdue items surface while they're still errands, and every completed service lands in the unit's history. Here's the next week, already sorted:</p>
     </div>
   </div>
@@ -3819,7 +3815,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="solutions"><span class="page-back-arrow" aria-hidden="true">←</span> Solutions</a>
       <span class="eyebrow">Solutions · Analytics &amp; Lane Intelligence</span>
-      <h1 style="margin-top:16px">Your own history, <span class="u-blue">priced and ranked.</span></h1>
+      <h1 style="margin-top:16px">Your own history, priced and ranked.</h1>
       <p class="lede">TruMASO turns the loads you have already run into the numbers that judge the next one: weekly performance, dollars per loaded mile, profit by tier and by truck — plus lane rates, break-even floors and a round-trip view built from your history, not a national average. Watch this week add up:</p>
     </div>
   </div>
@@ -3919,7 +3915,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="solutions"><span class="page-back-arrow" aria-hidden="true">←</span> Solutions</a>
       <span class="eyebrow">Solutions · Customer Tracking</span>
-      <h1 style="margin-top:16px">Send one link. <span class="u-blue">The check calls stop.</span></h1>
+      <h1 style="margin-top:16px">Send one link. The check calls stop.</h1>
       <p class="lede">Every load can carry a public tracking link for the shipper or customer: live status and progress on one clean page — with none of your rates, your profit, your driver's pay, your broker or your internal notes anywhere on it. This is exactly what they see:</p>
     </div>
   </div>
@@ -4023,7 +4019,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="solutions"><span class="page-back-arrow" aria-hidden="true">←</span> Solutions</a>
       <span class="eyebrow">Solutions · Compliance &amp; Safety</span>
-      <h1 style="margin-top:16px">Legal weight, <span class="u-blue">checked before the truck rolls.</span></h1>
+      <h1 style="margin-top:16px">Legal weight, checked before the truck rolls.</h1>
       <p class="lede">Per-truck compliance checklists keep registrations, inspections, insurance and permits current with renewal alerts — and the weight guardrail checks cargo plus truck plus trailer against the 80,000 lb legal gross while you dispatch. An overweight load cannot be booked. Both checks, side by side:</p>
     </div>
   </div>
@@ -4128,7 +4124,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="integrations"><span class="page-back-arrow" aria-hidden="true">←</span> Integrations</a>
       <span class="eyebrow">Integrations</span>
-      <h1 style="margin-top:16px">Your accounts. Your connections. <span class="u-blue">Nobody else's.</span></h1>
+      <h1 style="margin-top:16px">Your accounts. Your connections. Nobody else's.</h1>
       <p class="lede">Every company on TruMASO connects its <b style="color:var(--navy)">own</b> ELD, factoring, bank, accounting and load-board accounts. Your DAT login pulls your loads. Your factor sees your invoices. Your mail sends from your domain. Nothing is shared, pooled or resold — companies are isolated from each other by design.</p>
     </div>
   </div>
@@ -4389,7 +4385,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="resources"><span class="page-back-arrow" aria-hidden="true">←</span> Resources</a>
       <span class="eyebrow">Pricing</span>
-      <h1 style="margin-top:16px">Priced by the truck. <span class="u-blue">Printed on the page.</span></h1>
+      <h1 style="margin-top:16px">Priced by the truck. Printed on the page.</h1>
       <p class="lede">Most TMS vendors make you sit through a demo to learn what they cost. We think that's backwards. Here's the whole model: a real free tier, a real trial, and paid plans that scale with your truck count — your bill changes when you buy a truck, not when freight gets good.</p>
     </div>
   </div>
@@ -4492,7 +4488,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="resources"><span class="page-back-arrow" aria-hidden="true">←</span> Resources</a>
       <span class="eyebrow">Compare</span>
-      <h1 style="margin-top:16px">Honest comparisons, <span class="u-blue">written by us</span></h1>
+      <h1 style="margin-top:16px">Honest comparisons, written by us</h1>
       <p class="lede">Most "alternatives" pages are written by whoever ranks first on Google. These are written by the people who'd have to win your business — with the competitors' real published numbers, including the places they're ahead of us. If another system fits you better, we'd rather you find out here.</p>
       <div class="subnav">
         <a href="#/compare" class="on">All comparisons</a>
@@ -4684,7 +4680,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="resources"><span class="page-back-arrow" aria-hidden="true">←</span> Resources</a>
       <span class="eyebrow">About</span>
-      <h1 style="margin-top:16px">A TMS built around <span class="u-blue">one honest number</span></h1>
+      <h1 style="margin-top:16px">A TMS built around one honest number</h1>
       <p class="lede">TruMASO is transportation management software for US motor carriers running 1–500+ trucks. It exists because of a gap anyone who has dispatched a fleet knows well: the big systems are built and priced for 500-truck fleets, and the basic tools dispatch loads fine — then leave the profit question to a spreadsheet and a prayer.</p>
     </div>
   </div>
