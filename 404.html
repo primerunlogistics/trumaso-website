@@ -72,6 +72,12 @@
       h3{font-size:1.16rem;font-weight:700}
       p{margin:0}
       .lede{font-size:1.13rem;color:var(--ink-soft);max-width:62ch}
+      /* Bold lead-in words inside a lede are dark navy, never the accent:
+         accent bold on the pale page tints measures ~3:1, far under the
+         4.5:1 floor; navy on the same tints measures 12:1+. (The trial
+         hero's lede sits on navy and keeps its white bold via the more
+         specific .trial-hero .lede b rule below.) */
+      .lede b{color:var(--navy)}
       .small{font-size:.86rem;color:var(--ink-mute)}
       .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--navy);border:1px solid var(--navy);padding:.34rem .65rem;border-radius:999px}
       .eyebrow.blue{color:#fff;background:var(--navy);border-color:var(--navy)}
@@ -509,7 +515,7 @@
       .subnav a{font-family:var(--mono);font-size:.8rem;font-weight:600;text-decoration:none;border:1px solid var(--line);padding:.5rem .8rem;border-radius:999px;color:var(--navy);background:#fff;min-height:2.25rem;display:inline-flex;align-items:center}
       .subnav a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
       .verdict{border-left:4px solid var(--blue);background:var(--blue-soft);border-top:1px solid #f2c0b5;border-right:1px solid #f2c0b5;border-bottom:1px solid #f2c0b5;border-radius:0 10px 10px 0;padding:20px 22px;color:var(--ink-soft)}
-      .verdict b.t{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:6px}
+      .verdict b.t{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);display:block;margin-bottom:6px}
 
       /* steps */
       .steps{counter-reset:step;border-top:2px solid var(--navy)}
@@ -568,7 +574,7 @@
       .prose li b{color:var(--navy)}
       .prose .sheet{margin-top:16px}
       .legal-summary{border:1px solid #f2c0b5;background:var(--blue-soft);border-radius:10px;padding:18px 20px;color:var(--ink);max-width:72ch}
-      .legal-summary .ls-label{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--coral-deep);display:block;margin-bottom:6px}
+      .legal-summary .ls-label{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);display:block;margin-bottom:6px}
       .legal-summary p{color:var(--ink);margin-top:0;max-width:none}
       .legal-meta{font-size:.92rem}
       .legal-cross{margin-top:44px;border-top:2px solid var(--navy);padding-top:20px;max-width:72ch}
@@ -1211,7 +1217,7 @@
               <a href="#/hr-payroll" data-nav="hr-payroll"><b>HR &amp; Payroll</b><span>People, onboarding, timesheets &amp; pay runs</span></a>
               <a href="#/esign-letters" data-nav="esign-letters"><b>E-Signatures &amp; Letters</b><span>Offers signed online, letters on letterhead</span></a>
               <a href="#/tracking" data-nav="tracking"><b>Customer Tracking</b><span>A live tracking link for every load</span></a>
-              <a href="#/pricing" data-nav="pricing"><b>Pricing</b><span>Free up to 2 trucks · per-truck plans</span></a>
+              <a href="#/pricing" data-nav="solutions-pricing"><b>Pricing</b><span>Free up to 2 trucks · per-truck plans</span></a>
               <div class="dd-side"><b>Start with the board.</b> Every solution runs off the same profit-ranked load board — see it on the <a href="#/profitability" style="display:inline;padding:0;color:var(--blue);font-weight:700">Load Profitability</a> page.</div>
             </div>
           </div>
@@ -1219,7 +1225,7 @@
             <button class="dd-btn" type="button">Who We Serve <span class="car">▾</span></button>
             <div class="dd-panel">
               <a href="#/fleet-owners" data-nav="fleet-owners"><b>Fleet owners</b><span>Know the profit before you book</span></a>
-              <a href="#/dispatch" data-nav="dispatch"><b>Dispatchers</b><span>The best load is always on top</span></a>
+              <a href="#/dispatch" data-nav="dispatchers"><b>Dispatchers</b><span>The best load is always on top</span></a>
               <a href="#/operations" data-nav="operations"><b>Operations managers</b><span>Every truck, one live board</span></a>
               <a href="#/bookkeepers" data-nav="bookkeepers"><b>Bookkeepers</b><span>Invoices, factoring &amp; QuickBooks in sync</span></a>
               <div class="dd-side"><b>Built for 1–500+ trucks.</b> Owner-operators to fleets of all sizes — if you dispatch it and bill it yourself, TruMASO fits.</div>
@@ -1228,13 +1234,13 @@
           <div class="dd" data-menu="integrations">
             <button class="dd-btn" type="button">Integrations <span class="car">▾</span></button>
             <div class="dd-panel">
-              <a href="#/integrations/dat" data-nav="integrations"><b>DAT</b><span>Load boards, pulled in &amp; costed</span></a>
-              <a href="#/integrations/eld" data-nav="integrations"><b>Geotab · Motive · Samsara</b><span>ELD &amp; live truck locations</span></a>
-              <a href="#/integrations/factoring" data-nav="integrations"><b>OTR Solutions</b><span>Factoring approval before you book</span></a>
-              <a href="#/integrations/quickbooks" data-nav="integrations"><b>QuickBooks</b><span>Invoices &amp; contacts in sync</span></a>
-              <a href="#/integrations/bank-fuel" data-nav="integrations"><b>Bank &amp; fuel cards</b><span>Expenses reconciled automatically</span></a>
-              <a href="#/integrations/fuel" data-nav="integrations"><b>Live fuel prices</b><span>Price feeds + your card discounts, on route</span></a>
-              <a href="#/integrations/mailbox" data-nav="integrations"><b>Your own mailbox</b><span>Mail from your company domain</span></a>
+              <a href="#/integrations/dat" data-nav="integrations/dat"><b>DAT</b><span>Load boards, pulled in &amp; costed</span></a>
+              <a href="#/integrations/eld" data-nav="integrations/eld"><b>Geotab · Motive · Samsara</b><span>ELD &amp; live truck locations</span></a>
+              <a href="#/integrations/factoring" data-nav="integrations/factoring"><b>OTR Solutions</b><span>Factoring approval before you book</span></a>
+              <a href="#/integrations/quickbooks" data-nav="integrations/quickbooks"><b>QuickBooks</b><span>Invoices &amp; contacts in sync</span></a>
+              <a href="#/integrations/bank-fuel" data-nav="integrations/bank-fuel"><b>Bank &amp; fuel cards</b><span>Expenses reconciled automatically</span></a>
+              <a href="#/integrations/fuel" data-nav="integrations/fuel"><b>Live fuel prices</b><span>Price feeds + your card discounts, on route</span></a>
+              <a href="#/integrations/mailbox" data-nav="integrations/mailbox"><b>Your own mailbox</b><span>Mail from your company domain</span></a>
               <div class="dd-side"><b>Your accounts, your data.</b> Every company connects its own accounts — nothing shared or pooled.</div>
             </div>
           </div>
@@ -1245,7 +1251,7 @@
               <a href="#/compare" data-nav="compare"><b>Compare TruMASO</b><span>Honest side-by-sides with other TMS tools</span></a>
               <a href="#/about" data-nav="about"><b>About</b><span>What TruMASO is and who it's for</span></a>
               <a href="#/contact" data-nav="contact"><b>Contact</b><span>Talk to a person at sales@trumaso.com</span></a>
-              <a href="#/pricing" data-nav="pricing"><b>Pricing FAQ</b><span>Free tier, trial &amp; per-truck plans</span></a>
+              <a href="#/pricing" data-nav="pricing-faq"><b>Pricing FAQ</b><span>Free tier, trial &amp; per-truck plans</span></a>
               <div class="dd-side"><b>Switching?</b> CSV import mappings for Truckbase, ezLoads, TruckLogics, Tailwind and McLeod exports are built in.</div>
             </div>
           </div>
@@ -5304,13 +5310,44 @@
   var ALIAS = { 'features':'profitability', 'demo':'pricing', 'switch':'dispatch' };
   var NAVMAP = { 'compare-truckbase':'compare', 'compare-trucklogics':'compare', 'compare-ezloads':'compare' };
   var metaDesc = document.querySelector('meta[name="description"]');
-  /* Nav key of the most recent non-home page visited this session; used to
-     keep that menu item marked after the reader returns home (back button).
-     Persisted in sessionStorage (same throwaway session store the back-link
-     flag already uses) so the visited highlight survives a page reload,
-     not just in-page hash navigation. */
+  /* The visited highlight is keyed on ONE stored value: the data-nav key
+     of the single header nav link the reader actually used. Every header
+     nav link carries a data-nav key that is unique to that link (the
+     Integrations items are "integrations/dat", "integrations/eld", …;
+     the two links that point at #/dispatch are "dispatch" and
+     "dispatchers"; the three that point at #/pricing are
+     "solutions-pricing", "pricing" and "pricing-faq"), so a key can match
+     exactly one link in exactly one panel — never every item that happens
+     to share an href. The key is captured from the clicked link itself
+     (see the click listener below), not reconstructed from the route:
+     a route string cannot say WHICH of several same-href links was used.
+     When a page is reached without a header-link click (deep link,
+     reload, in-content link), route() falls back to the first header link
+     whose href names that route — still exactly one link. Persisted in
+     sessionStorage (same throwaway session store the back-link flag
+     already uses) so the highlight survives a page reload. */
   var lastNavKey = '';
-  try{ lastNavKey = sessionStorage.getItem('trumaso-last-nav') || ''; }catch(e){}
+  try{ lastNavKey = sessionStorage.getItem('trumaso-last-nav-target') || ''; }catch(e){}
+  function storeNavKey(key){
+    lastNavKey = key;
+    try{ sessionStorage.setItem('trumaso-last-nav-target', key); }catch(e){}
+  }
+  /* Capture the exact link used: any click on a header nav link stores
+     that link's own key, so the visited highlight names the item the
+     reader actually opened — including when the click changes nothing
+     (link to the page already showing) and when it is the back-button
+     return that follows. */
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('nav.main a[data-nav]') : null;
+    if(a) storeNavKey(a.getAttribute('data-nav') || '');
+  });
+  /* A nav link's route target: its href minus the "#/" prefix, so
+     "#/integrations/dat" -> "integrations/dat" and "#/pricing" -> "pricing".
+     Used only to find candidate links for a route in the fallback above;
+     the highlight itself is matched on the stored key, never on this. */
+  function navTargetOf(a){
+    return (a.getAttribute('href') || '').replace(/^#\//,'').replace(/\/$/,'');
+  }
 
   function route(){
     var parts = (location.hash || '#/home').replace(/^#\//,'').replace(/\/$/,'').split('/');
@@ -5323,20 +5360,49 @@
     document.title = PAGES[h].title;
     if(metaDesc) metaDesc.setAttribute('content', PAGES[h].desc);
     var navKey = NAVMAP[h] || h;
-    if(h !== 'home'){
-      lastNavKey = navKey;
-      try{ sessionStorage.setItem('trumaso-last-nav', navKey); }catch(e){}
-    }
+    /* The current route's target, in the same shape navTargetOf() returns
+       for a link: page alone, or page + "/" + section when the hash names
+       a section (e.g. #/integrations/dat). Used only to resolve which
+       single link represents this route. */
+    var curTarget = section ? navKey + '/' + section : navKey;
     var links = document.querySelectorAll('nav.main a[data-nav]');
-    for(var j=0;j<links.length;j++){
-      var k = links[j].getAttribute('data-nav');
-      var isCur = k === navKey;
-      links[j].classList.toggle('active', isCur);
-      /* Back on home, keep the page you just came from marked (was-active)
-         so the menu still shows which tab you were on. */
-      links[j].classList.toggle('was-active', h === 'home' && lastNavKey !== '' && k === lastNavKey);
-      if(isCur) links[j].setAttribute('aria-current', 'page');
-      else links[j].removeAttribute('aria-current');
+    /* Resolve THE one link for this route. First choice: the link whose
+       key is already stored — the one the reader actually clicked — when
+       it points at this route. Otherwise the first link whose href names
+       the route, preferring a top-level link over a panel item (so
+       #/pricing resolves to the top-level Pricing link, not a panel's).
+       Because data-nav keys are unique per link, at most one link can be
+       resolved, and at most one can carry the highlight. */
+    var curLink = null;
+    if(h !== 'home'){
+      var navEl = document.getElementById('main-nav');
+      var passes = [true, false];
+      for(var p=0;p<passes.length && !curLink;p++){
+        for(var j=0;j<links.length;j++){
+          var topLevel = links[j].parentNode === navEl;
+          if(topLevel !== passes[p]) continue;
+          if(lastNavKey !== '' && links[j].getAttribute('data-nav') === lastNavKey && navTargetOf(links[j]) === curTarget){ curLink = links[j]; break; }
+        }
+      }
+      for(var q=0;q<passes.length && !curLink;q++){
+        for(var k=0;k<links.length;k++){
+          var top2 = links[k].parentNode === navEl;
+          if(top2 !== passes[q]) continue;
+          if(navTargetOf(links[k]) === curTarget){ curLink = links[k]; break; }
+        }
+      }
+      if(curLink) storeNavKey(curLink.getAttribute('data-nav') || '');
+    }
+    for(var m=0;m<links.length;m++){
+      var isCur = links[m] === curLink;
+      links[m].classList.toggle('active', isCur);
+      /* Back on home, keep the item you just came from marked (was-active)
+         so the menu still shows which tab you were on. Matched on the
+         stored key alone, so exactly one item — the one actually
+         visited — can carry it, in every panel including Integrations. */
+      links[m].classList.toggle('was-active', h === 'home' && lastNavKey !== '' && links[m].getAttribute('data-nav') === lastNavKey);
+      if(isCur) links[m].setAttribute('aria-current', 'page');
+      else links[m].removeAttribute('aria-current');
     }
     var navDds = document.querySelectorAll('nav.main .dd');
     for(var d=0;d<navDds.length;d++){
@@ -6075,7 +6141,11 @@
      section, then follows its #/home href. After routing lands on home
      (hashchange) — or on a fresh page load with the flag still set — the
      flag is consumed and that header menu section is expanded: on small
-     screens the mobile nav is opened first so the section is visible. */
+     screens the mobile nav is opened first so the section is visible.
+     The history normalization further down makes the browser's own
+     back gesture (an edge swipe) land on that same state, so the flag
+     path is now only the fallback for stacks that could not be
+     normalized. */
   var KEY = 'trumaso-open-menu';
   var pending = null;
   function storeFlag(menu){
@@ -6114,22 +6184,140 @@
     var b = dd.querySelector('.dd-btn');
     if(b) b.setAttribute('aria-expanded', 'true');
   }
+  /* ---------- One back step to the parent section, for every back path ----------
+     A sub-menu page must sit directly on top of its parent-section
+     entry — the home route carrying that section in its history
+     state — so ONE browser back step (an edge swipe, the browser's
+     back button) lands on home with that section's menu reopened:
+     the same end state the flag navigation above produces, never
+     plain home, and never out of the site while an in-site step
+     exists. Entering a sub-menu page normalizes the stack when it
+     has to: the current entry is replaced by the parent entry and
+     the sub-menu page is pushed back on top of it. The back-arrow
+     and the centre swipe (which clicks the back-arrow) share that
+     same single step: when the parent entry already sits directly
+     below, they call history.back() — the exact step the browser's
+     own back gesture takes — and only when it does not (a stack
+     this session could not normalize) do they fall back to the
+     flag + #/home navigation. Entries below an existing entry
+     never change, so the belowParent marker stored in a sub-menu
+     entry's state stays true for that entry's whole life. */
+  var cameFromState = null; /* state of the entry the latest push came from */
+  var navWasPop = false;    /* set by popstate, consumed on hashchange */
+  var backStepAt = 0;       /* guards against a double-fired back step */
+
+  function hashParts(){
+    return (location.hash || '#/home').replace(/^#\//,'').replace(/\/$/,'').split('/');
+  }
+  /* The parent section of the page now showing, or null when it is
+     not a sub-menu page — the same rule the swipe handler uses,
+     including the section landing page itself (Integrations at
+     #/integrations, no sub-section in the hash) having no parent
+     menu to go back to. */
+  function currentSubMenu(){
+    var active = document.querySelector('.page.active');
+    if(!active) return null;
+    var back = active.querySelector('.page-back');
+    if(!back) return null;
+    var menu = back.getAttribute('data-back-menu');
+    if(!menu) return null;
+    if(active.id.replace(/^page-/,'') === menu && !hashParts()[1]) return null;
+    return menu;
+  }
+  function isParentState(st, menu){
+    return !!(st && st.tmNav === 'parent' && st.menu === menu);
+  }
+  function isNormalizedSub(st, menu){
+    return !!(st && st.tmNav === 'sub' && st.menu === menu && st.belowParent);
+  }
+  function currentState(){
+    try{ return history.state; }catch(e){ return null; }
+  }
+  /* After every landing (route() has already run): when this is a
+     sub-menu page whose entry below is not its parent entry, rebuild
+     the top of the stack so it is. When the entry below already is
+     the parent entry, just stamp this entry so the back paths know
+     one history.back() is the right step. */
+  function settleSubEntry(wasPop){
+    var menu = currentSubMenu();
+    var st = currentState();
+    if(!menu || isNormalizedSub(st, menu)){ cameFromState = st; return; }
+    if(!wasPop && isParentState(cameFromState, menu)){
+      var stamped = { tmNav:'sub', menu:menu, belowParent:true };
+      try{ history.replaceState(stamped, ''); }catch(e){}
+      cameFromState = stamped;
+      return;
+    }
+    if(wasPop){
+      /* Landed by back/forward on an entry this session never
+         normalized (a stack restored from an older visit): leave the
+         entries around it untouched — rewriting here would strand
+         the forward entries. The back paths use the flag fallback
+         for this entry instead. */
+      cameFromState = st;
+      return;
+    }
+    var subHash = location.hash;
+    try{
+      history.replaceState({ tmNav:'parent', menu:menu }, '', '#/home');
+      history.pushState({ tmNav:'sub', menu:menu, belowParent:true }, '', subHash || '#/home');
+    }catch(e){}
+    cameFromState = { tmNav:'sub', menu:menu, belowParent:true };
+  }
+
   var backs = document.querySelectorAll('.page-back');
   for(var i=0;i<backs.length;i++){
-    backs[i].addEventListener('click', function(){
+    backs[i].addEventListener('click', function(e){
       var menu = this.getAttribute('data-back-menu');
-      if(menu) storeFlag(menu);
+      if(!menu) return;
+      var page = this.closest ? this.closest('.page') : null;
+      if(page && page.classList.contains('active') && isNormalizedSub(currentState(), menu)){
+        /* The parent entry is directly below: take the browser's own
+           one step back — the identical step an edge swipe takes. */
+        e.preventDefault();
+        if(Date.now() - backStepAt < 600) return;
+        backStepAt = Date.now();
+        history.back();
+      } else {
+        storeFlag(menu);
+      }
     });
   }
+  /* Landing on a parent entry by back/forward: hand its section to
+     the flag reader below so the menu reopens on the hashchange that
+     follows, exactly as after a back-arrow tap. A popstate can fire
+     without a hashchange (parent entry and plain home share the
+     #/home hash), so a fresh in-site link click — the only way this
+     site pushes a new entry — clears the pop marker again. */
+  window.addEventListener('popstate', function(){
+    navWasPop = true;
+    var st = currentState();
+    if(st && st.tmNav === 'parent' && st.menu) pending = st.menu;
+  });
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.closest && e.target.closest('a[href^="#/"]')) navWasPop = false;
+  }, true);
   window.addEventListener('hashchange', function(){
     var menu = readFlag();
     if(menu) openMenuSection(menu);
   });
+  window.addEventListener('hashchange', function(){
+    var wasPop = navWasPop;
+    navWasPop = false;
+    settleSubEntry(wasPop);
+  });
   /* fresh load with a flag left by a back click: consume it on home */
   var startMenu = readFlag();
+  if(!startMenu){
+    var startState = currentState();
+    if(startState && startState.tmNav === 'parent') startMenu = startState.menu;
+  }
   if(startMenu && (location.hash === '' || location.hash === '#/' || location.hash === '#/home')){
     openMenuSection(startMenu);
   }
+  /* fresh load on a sub-menu page (a deep link, or a restored stack):
+     normalize beneath it before the first back gesture can happen */
+  settleSubEntry(false);
 })();
 </script>
 <script>
