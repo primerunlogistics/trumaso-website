@@ -5456,6 +5456,111 @@
   });
   window.addEventListener('hashchange', ddCloseAll);
 
+  /* ---------- swipe navigation between sub-menu pages ----------
+     On a feature page that belongs to a header menu section (its
+     .page-back link names the section via data-back-menu), a clear
+     horizontal swipe walks that section's dropdown-panel list in order:
+     swipe right → NEXT sub-menu page, swipe left → PREVIOUS. Navigation
+     is a plain location.hash change, so the normal page transition, the
+     back-arrow header and the visited highlight behave exactly as with
+     a tap. The list stops at both ends — no wrap-around. Touch only:
+     mouse and trackpad input never fire these handlers, so desktop is
+     unaffected. */
+  var SWIPE_MIN = 60;    /* px of horizontal travel required */
+  var SWIPE_RATIO = 2;   /* horizontal travel must be >= 2x vertical */
+  var swStart = null;    /* {x, y, ok} for the touch in progress */
+  var swLockUntil = 0;   /* brief lockout after a swipe navigation */
+
+  function swipeListFor(pageEl){
+    var back = pageEl.querySelector('.page-back');
+    if(!back) return null;
+    var menu = back.getAttribute('data-back-menu');
+    if(!menu) return null;
+    var dd = document.querySelector('.dd[data-menu="' + menu + '"]');
+    if(!dd) return null;
+    /* direct-child panel links only: the .dd-side note's inline link is
+       not a sub-menu entry */
+    var links = dd.querySelectorAll('.dd-panel > a');
+    var hrefs = [];
+    for(var i=0;i<links.length;i++) hrefs.push(links[i].getAttribute('href'));
+    return hrefs.length ? hrefs : null;
+  }
+
+  function swipeIndex(hrefs){
+    var parts = (location.hash || '#/home').replace(/^#\//,'').replace(/\/$/,'').split('/');
+    var h = parts[0];
+    if(ALIAS[h]) h = ALIAS[h];
+    var full = '#/' + h + (parts.length > 1 && parts[1] ? '/' + parts[1] : '');
+    var idx = hrefs.indexOf(full);
+    if(idx >= 0) return idx;
+    /* sub-pages highlighted under a parent item (compare-* → compare) */
+    idx = hrefs.indexOf('#/' + (NAVMAP[h] || h));
+    if(idx >= 0) return idx;
+    /* A section landing page whose entries are its own in-page
+       sub-sections (Integrations: #/integrations/dat, /eld, …) sits
+       just before its first entry when no sub-section is in the hash. */
+    if(!parts[1]){
+      var prefix = '#/' + h + '/';
+      var nested = true;
+      for(var i=0;i<hrefs.length;i++){
+        if(hrefs[i].indexOf(prefix) !== 0){ nested = false; break; }
+      }
+      if(nested) return -1;
+    }
+    return null; /* current page is not in this section's list */
+  }
+
+  function swipeNavigate(dir){
+    var active = document.querySelector('.page.active');
+    if(!active) return;
+    var hrefs = swipeListFor(active);
+    if(!hrefs) return;
+    var idx = swipeIndex(hrefs);
+    if(idx === null) return;
+    var next = idx + dir;
+    if(next < 0 || next >= hrefs.length) return; /* stop at the ends */
+    swLockUntil = Date.now() + 400;
+    location.hash = hrefs[next];
+  }
+
+  /* A swipe only counts when it starts on plain page content: never in
+     the header/menu, the chat widget, a form field, or any element that
+     scrolls horizontally itself (boards, tables, carousels). */
+  function swipeBlockedStart(target){
+    if(!target || !target.closest) return true;
+    if(target.closest('header.site, #chat-panel, .chatw')) return true;
+    if(target.closest('input, textarea, select, [contenteditable]')) return true;
+    var el = target;
+    while(el && el !== document.body){
+      if(el.clientWidth && el.scrollWidth > el.clientWidth + 1){
+        var ox = window.getComputedStyle(el).overflowX;
+        if(ox === 'auto' || ox === 'scroll') return true;
+      }
+      el = el.parentElement;
+    }
+    return false;
+  }
+
+  document.addEventListener('touchstart', function(e){
+    if(e.touches.length !== 1){ swStart = null; return; }
+    var t = e.touches[0];
+    swStart = { x: t.clientX, y: t.clientY, ok: !swipeBlockedStart(e.target) };
+  }, { passive: true });
+  document.addEventListener('touchend', function(e){
+    var s = swStart;
+    swStart = null;
+    if(!s || !s.ok) return;
+    if(Date.now() < swLockUntil) return;
+    var t = e.changedTouches && e.changedTouches[0];
+    if(!t) return;
+    var dx = t.clientX - s.x;
+    var dy = t.clientY - s.y;
+    if(Math.abs(dx) < SWIPE_MIN) return;
+    if(Math.abs(dx) < Math.abs(dy) * SWIPE_RATIO) return;
+    swipeNavigate(dx > 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener('touchcancel', function(){ swStart = null; }, { passive: true });
+
   /* ---------- Who We Serve accordion: single-open (tab-switcher behavior) ---------- */
   var accItems = document.querySelectorAll('details.acc');
   accItems.forEach(function(item){
