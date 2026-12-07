@@ -117,6 +117,21 @@
       .dd-panel .dd-side a:hover,.dd-panel .dd-side a:focus-visible{background:transparent;box-shadow:none;text-decoration:underline}
       .dd-panel a b{display:block;color:var(--navy);font-size:.95rem}
       .dd-panel a span{display:block;color:var(--ink-mute);font-size:.82rem;margin-top:1px}
+      /* Current page inside a dropdown panel: same treatment as hover, but
+         persistent — pale fill, coral inset bar, coral title — so the open
+         menu always shows which page you are on. */
+      .dd-panel a.active{background:#e2eaf4;box-shadow:inset 3px 0 0 var(--coral)}
+      .dd-panel a.active b{color:var(--coral)}
+      .dd-panel a.active span{color:var(--ink-soft)}
+      /* Last page visited before returning home (e.g. via the back button):
+         keeps its highlight in the menu so you can see where you were. */
+      .dd-panel a.was-active{background:var(--pale);box-shadow:inset 3px 0 0 var(--coral)}
+      .dd-panel a.was-active b{color:var(--coral)}
+      .dd-panel a.was-active span{color:var(--ink-soft)}
+      nav.main>a.was-active{color:var(--blue)}
+      /* The dropdown whose panel holds the current / last-visited page gets
+         a coral underline on its button, visible even while collapsed. */
+      nav.main .dd.has-current>.dd-btn{box-shadow:inset 0 -3px 0 var(--coral)}
       .dd-panel .dd-side{grid-column:1/-1;background:var(--pale);border-radius:8px;padding:12px 14px;font-size:.88rem;color:var(--ink-soft)}
       .dd-panel .dd-side b{color:var(--navy)}
       /* Solutions panel only: three columns, centered under the header so the
@@ -4873,7 +4888,7 @@
           <a href="https://www.linkedin.com/company/trumaso" target="_blank" rel="noopener" aria-label="TruMASO on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a>
           <a href="https://www.facebook.com/61597433394763" target="_blank" rel="noopener" aria-label="TruMASO on Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
           <a href="https://www.instagram.com/trumasotms" target="_blank" rel="noopener" aria-label="TruMASO on Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg></a>
-          <a href="https://www.youtube.com/channel/UChDvFNP549-FT6cYZCmfN1A" target="_blank" rel="noopener" aria-label="TruMASO on YouTube"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="5" width="20.4" height="14" rx="4" fill="currentColor"/><path d="M10.1 9.2v5.6c0 .42.46.68.82.45l4.7-2.8a.55.55 0 0 0 0-.9l-4.7-2.8a.55.55 0 0 0-.82.45z" fill="#0f2a4a"/></svg></a>
+          <a href="https://www.youtube.com/@TruMASO" target="_blank" rel="noopener" aria-label="TruMASO on YouTube"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="5" width="20.4" height="14" rx="4" fill="currentColor"/><path d="M10.1 9.2v5.6c0 .42.46.68.82.45l4.7-2.8a.55.55 0 0 0 0-.9l-4.7-2.8a.55.55 0 0 0-.82.45z" fill="#0f2a4a"/></svg></a>
         </div>
         <p style="font-size:.93rem;max-width:36ch;margin-top:12px">The TMS for carriers running 1–500+ trucks. Every load costed, ranked by profit, with its break-even floor on the card.</p>
         <p style="font-size:.93rem;margin-top:12px"><a href="mailto:sales@trumaso.com">sales@trumaso.com</a></p>
@@ -5037,6 +5052,9 @@
   var ALIAS = { 'features':'profitability', 'demo':'pricing', 'switch':'dispatch' };
   var NAVMAP = { 'compare-truckbase':'compare', 'compare-trucklogics':'compare', 'compare-ezloads':'compare' };
   var metaDesc = document.querySelector('meta[name="description"]');
+  /* Nav key of the most recent non-home page visited this session; used to
+     keep that menu item marked after the reader returns home (back button). */
+  var lastNavKey = '';
 
   function route(){
     var parts = (location.hash || '#/home').replace(/^#\//,'').replace(/\/$/,'').split('/');
@@ -5049,8 +5067,22 @@
     document.title = PAGES[h].title;
     if(metaDesc) metaDesc.setAttribute('content', PAGES[h].desc);
     var navKey = NAVMAP[h] || h;
+    if(h !== 'home') lastNavKey = navKey;
     var links = document.querySelectorAll('nav.main a[data-nav]');
-    for(var j=0;j<links.length;j++){ links[j].classList.toggle('active', links[j].getAttribute('data-nav') === navKey); }
+    for(var j=0;j<links.length;j++){
+      var k = links[j].getAttribute('data-nav');
+      var isCur = k === navKey;
+      links[j].classList.toggle('active', isCur);
+      /* Back on home, keep the page you just came from marked (was-active)
+         so the menu still shows which tab you were on. */
+      links[j].classList.toggle('was-active', h === 'home' && lastNavKey !== '' && k === lastNavKey);
+      if(isCur) links[j].setAttribute('aria-current', 'page');
+      else links[j].removeAttribute('aria-current');
+    }
+    var navDds = document.querySelectorAll('nav.main .dd');
+    for(var d=0;d<navDds.length;d++){
+      navDds[d].classList.toggle('has-current', !!navDds[d].querySelector('a.active, a.was-active'));
+    }
     var nav = document.getElementById('main-nav');
     if(nav) nav.classList.remove('open');
     var mb = document.getElementById('menu-btn');
@@ -5068,6 +5100,12 @@
     menuBtn.addEventListener('click', function(){
       var open = mainNav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      /* On phones, expand the section holding the current (or just-visited)
+         page so its highlight is visible the moment the menu opens. */
+      if(open && window.matchMedia && window.matchMedia('(max-width: 960px)').matches){
+        var cur = mainNav.querySelector('.dd.has-current');
+        if(cur && !cur.classList.contains('open')) ddOpen(cur, false);
+      }
     });
   }
   /* Header dropdowns — hover intent (desktop) + click-to-pin (all pointers).
