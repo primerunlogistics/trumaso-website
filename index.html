@@ -98,15 +98,10 @@
       .brand .word{display:block;font-weight:900;font-size:1.42rem;letter-spacing:.015em;color:var(--navy);line-height:1.3;padding-top:.16em}
       .brand .sub{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.35em;color:var(--coral);font-weight:600;margin-top:3px}
       nav.main{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto;align-items:center}
-      nav.main>a,nav.main .dd-btn{color:var(--ink);text-decoration:none;font-weight:700;font-size:1.02rem;padding:.6rem .7rem;border-radius:6px;min-height:2.6rem;display:inline-flex;align-items:center;gap:8px;background:none;border:0;font-family:var(--sans);cursor:pointer}
+      nav.main>a,nav.main .dd-btn{color:var(--ink);text-decoration:none;font-weight:600;font-size:.94rem;padding:.55rem .65rem;border-radius:6px;min-height:2.25rem;display:inline-flex;align-items:center;gap:5px;background:none;border:0;font-family:var(--sans);cursor:pointer}
       nav.main>a:hover,nav.main .dd-btn:hover{color:var(--navy);background:var(--pale)}
       nav.main>a.active{color:var(--blue)}
-      /* Dropdown caret: the coral ▾ glyph centred on a pale disc — 30px on
-         desktop (36px in the phone menu, see the ≤960px rules). The disc
-         gives the glyph a consistent size and alignment; the glyph itself
-         is the visible mark and stays coral. Rotates when open. */
-      .car{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--pale);border:1px solid var(--line);color:var(--coral);font-size:1.05rem;font-weight:700;line-height:1;transition:transform .18s ease}
-      .dd.open .car{transform:rotate(180deg)}
+      .car{font-size:.62rem;color:var(--coral)}
       .dd{position:relative}
       .dd-panel{display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg);padding:18px;grid-template-columns:1fr 1fr;gap:6px 26px;min-width:430px;z-index:90}
       /* invisible hover bridge: fills the 8px gap (plus overlap) between the
@@ -120,8 +115,8 @@
       .dd-panel a:hover span,.dd-panel a:focus-visible span{color:var(--ink-soft)}
       .dd-panel a:hover .ic,.dd-panel a:focus-visible .ic{background:var(--blue-soft);border-color:#f2c0b5;color:var(--coral)}
       .dd-panel .dd-side a:hover,.dd-panel .dd-side a:focus-visible{background:transparent;box-shadow:none;text-decoration:underline}
-      .dd-panel a b{display:block;color:var(--navy);font-size:1.03rem}
-      .dd-panel a span{display:block;color:var(--ink-mute);font-size:.88rem;margin-top:1px}
+      .dd-panel a b{display:block;color:var(--navy);font-size:.95rem}
+      .dd-panel a span{display:block;color:var(--ink-mute);font-size:.82rem;margin-top:1px}
       /* Current page inside a dropdown panel: same treatment as hover, but
          persistent — pale fill, coral inset bar, coral title — so the open
          menu always shows which page you are on. */
@@ -149,17 +144,15 @@
       @media (min-width:961px){
         .dd[data-menu="solutions"]{position:static}
         .dd-panel.dd-wide{grid-template-columns:repeat(3,1fr);width:min(920px,calc(100vw - 32px));top:calc(100% - 20px)}
+        /* Desktop top-level nav stays plain text: no coral underline under
+           the current section's button and no tint box on the last-visited
+           link. The phone menu (≤960px) keeps its stronger visited
+           treatments from the shared rules above. */
+        nav.main .dd.has-current>.dd-btn{box-shadow:none}
+        nav.main>a.was-active{background:none;box-shadow:none}
       }
       .head-cta{display:flex;gap:9px;flex:none;align-items:center}
-      /* The phone Menu button carries the same .btn .btn-pale .btn-sm classes
-         as Sign In, so its height, padding, border weight and radius are
-         Sign In's by construction, not by copied values. Only its visibility
-         and placement live here. */
-      .menu-btn{display:none;margin-left:auto;appearance:none;-webkit-appearance:none}
-      /* Menu, Sign In and Start free trial are one button family at one
-         size — larger than the old .btn-sm, and identical for all three
-         by sharing this single rule (specificity beats .btn-sm). */
-      .head-cta .btn,.menu-btn.btn{font-size:1.02rem;padding:.62rem 1.1rem;min-height:2.75rem}
+      .menu-btn{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:.45rem .7rem;font-weight:700;color:var(--navy);cursor:pointer;font-family:var(--sans)}
 
       /* ---------- bands ---------- */
       .band{padding:74px 0}
@@ -864,9 +857,11 @@
            navy or white. The disc keeps the earlier build's 36px phone
            size, and margin-right keeps the whole caret clearly inside the
            row, well clear of the screen edge so it can never clip.
-           Desktop is untouched (coral glyph on the pale disc, above).
-           Open-state rotation comes from the shared .dd.open .car rule. */
-        .car{width:36px;height:36px;font-size:0;line-height:0;color:transparent;margin-right:18px}
+           Desktop is untouched (small plain coral ▾ glyph, above). The
+           36px pale disc behind the phone chevron is declared here, in
+           the phone rules only, so the desktop caret carries no disc. */
+        .car{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border-radius:50%;background:var(--pale);border:1px solid var(--line);font-size:0;line-height:0;color:transparent;margin-right:18px;transition:transform .18s ease}
+        .dd.open .car{transform:rotate(180deg)}
         .car::before{content:"";width:17px;height:17px;flex:none;border-right:4px solid var(--coral);border-bottom:4px solid var(--coral);transform:translateY(-4px) rotate(45deg)}
         .dd.open .dd-panel{display:grid}
         .menu-btn{display:inline-flex}
@@ -1185,7 +1180,7 @@
           <svg width="55" height="30" viewBox="0 0 184 100" aria-hidden="true"><path d="M34 0 H105 L88 30 H0 L14 9 Q20 1 34 0 Z" fill="#0f2a4a"/><path d="M115 10 H184 L177 29 Q175 40 159 40 H100 L110 13 Q112 10 115 10 Z" fill="#f0513a"/><path d="M51 40 H97 L71 89 Q68 100 54 100 H17 L51 40 Z" fill="#f0513a"/></svg>
           <span><span class="word">TruMASO</span><span class="sub">TRUCKING MADE SMART</span></span>
         </a>
-        <button class="btn btn-pale btn-sm menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
         <nav class="main" id="main-nav" aria-label="Main">
           <div class="dd" data-menu="solutions">
             <button class="dd-btn" type="button">Solutions <span class="car">▾</span></button>
@@ -6145,6 +6140,7 @@
     msgs.appendChild(d);
     if(role === 'assistant'){ attachVoiceNote(d, text); }
     scrollMsgs();
+    return d;
   }
   function addError(){
     var d = document.createElement('div');
@@ -6153,6 +6149,7 @@
     msgs.appendChild(d);
     attachVoiceNote(d, d.textContent);
     scrollMsgs();
+    maybeAutoRead(d, d.textContent);
   }
   function showTyping(){
     typingEl = document.createElement('div');
@@ -6196,6 +6193,8 @@
   var voiceErrored = false;
   var voiceSuppressRestore = false;
   var voiceAutoSendTimer = null;
+  var pendingVoice = false;      /* the input currently holds an unsent mic transcript */
+  var lastSentViaVoice = false;  /* the most recent sent message came through the mic */
   function clearVoiceAutoSend(){
     if(voiceAutoSendTimer){ clearTimeout(voiceAutoSendTimer); voiceAutoSendTimer = null; }
   }
@@ -6245,6 +6244,9 @@
   function startListening(){
     if(!SpeechRecognitionCtor) return;
     clearVoiceAutoSend();
+    /* Talking again silences any reply still being read aloud. */
+    if(typeof stopSpeech === 'function'){ stopSpeech(); }
+    pendingVoice = false;
     voiceErrored = false;
     voiceSuppressRestore = false;
     voiceFinal = '';
@@ -6278,6 +6280,7 @@
       var wasError = voiceErrored;
       var suppress = voiceSuppressRestore;
       var finalText = voiceFinal ? voiceFinal.replace(/^\s+|\s+$/g, '') : '';
+      if(finalText) pendingVoice = true;
       voiceSuppressRestore = false;
       setListeningUI(false);
       recognition = null;
@@ -6305,6 +6308,11 @@
       micBtn.hidden = true;
     }
   }
+  /* Typing — or hand-editing a dictated transcript — makes the next send
+     a typed message, so its reply is not auto-read. Recognition fills
+     the input programmatically, which never fires 'input', so plain
+     dictation is unaffected. */
+  input.addEventListener('input', function(){ pendingVoice = false; });
 
   /* ---------- Listen: voice-note playback of assistant replies ----------
      Each assistant reply carries a compact voice-note player: a round
@@ -6537,12 +6545,29 @@
   var greetingBubble = msgs.querySelector('.chat-msg.assistant');
   if(greetingBubble){ attachVoiceNote(greetingBubble, history[0].content); }
 
+  /* ---------- Auto-read: voice in, voice out ----------
+     When the visitor's most recent message came through the mic, the
+     assistant's reply starts playing on its voice note the moment it
+     arrives — same speech pipeline, same playing state (pause icon,
+     filling waveform) as a tap on the player, no tap needed. A typed
+     message turns auto-read back off (see the submit handler); the
+     tap-to-play voice note stays on every reply either way. Starting
+     the mic again or closing the panel stops the speech at once. */
+  function maybeAutoRead(bubble, rawText){
+    if(!lastSentViaVoice || !isOpen() || !synth || !bubble) return;
+    var player = bubble.querySelector('.chat-vn');
+    if(player) vnToggle(player, rawText);
+  }
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
     clearVoiceAutoSend();
+    var viaVoice = pendingVoice || listening;
     if(listening){ voiceSuppressRestore = true; stopListening(); }
     var text = input.value.trim();
     if(!text || sending) return;
+    lastSentViaVoice = viaVoice;
+    pendingVoice = false;
     addMsg('user', text);
     history.push({ role:'user', content:text });
     var messages = history.slice(-10);
@@ -6573,8 +6598,9 @@
       done();
       reply = String(reply || '');
       if(reply.trim()){
-        addMsg('assistant', reply);
+        var bubble = addMsg('assistant', reply);
         history.push({ role:'assistant', content:reply });
+        maybeAutoRead(bubble, reply);
       } else {
         addError();
       }
