@@ -101,16 +101,12 @@
       nav.main>a,nav.main .dd-btn{color:var(--ink);text-decoration:none;font-weight:700;font-size:1.02rem;padding:.6rem .7rem;border-radius:6px;min-height:2.6rem;display:inline-flex;align-items:center;gap:8px;background:none;border:0;font-family:var(--sans);cursor:pointer}
       nav.main>a:hover,nav.main .dd-btn:hover{color:var(--navy);background:var(--pale)}
       nav.main>a.active{color:var(--blue)}
-      /* Dropdown caret: a solid navy disc with a thick white chevron drawn
-         in CSS — NOT the ▾ text glyph, which renders at a fraction of its
-         font size, and NOT a thin coral mark on pale, which washed out to
-         near-invisible on phones. White on solid navy is the highest
-         contrast the palette offers; the disc turns solid coral when the
-         menu is open. Rotates open. */
-      .car{font-size:0;line-height:0;color:transparent;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border-radius:50%;background:var(--navy);border:2px solid var(--navy);transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
-      .car::before{content:"";width:11px;height:11px;flex:none;border-right:3.5px solid #fff;border-bottom:3.5px solid #fff;transform:translateY(-3px) rotate(45deg)}
-      nav.main .dd-btn:hover .car,nav.main .dd-btn:focus-visible .car{background:var(--navy-2);border-color:var(--navy-2)}
-      .dd.open .car{transform:rotate(180deg);background:var(--coral);border-color:var(--coral-deep)}
+      /* Dropdown caret: the coral ▾ glyph centred on a pale disc — 30px on
+         desktop (36px in the phone menu, see the ≤960px rules). The disc
+         gives the glyph a consistent size and alignment; the glyph itself
+         is the visible mark and stays coral. Rotates when open. */
+      .car{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--pale);border:1px solid var(--line);color:var(--coral);font-size:1.05rem;font-weight:700;line-height:1;transition:transform .18s ease}
+      .dd.open .car{transform:rotate(180deg)}
       .dd{position:relative}
       .dd-panel{display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg);padding:18px;grid-template-columns:1fr 1fr;gap:6px 26px;min-width:430px;z-index:90}
       /* invisible hover bridge: fills the 8px gap (plus overlap) between the
@@ -287,16 +283,16 @@
       details.acc{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:12px;overflow:hidden}
       details.acc summary{cursor:pointer;font-weight:700;color:var(--navy);padding:17px 20px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;background:var(--pale-3);font-size:1.05rem}
       details.acc summary::-webkit-details-marker{display:none}
-      details.acc summary::after{content:"+";font-family:var(--mono);font-size:1.4rem;font-weight:700;color:#fff;background:var(--navy);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;line-height:1}
-      details.acc[open ] summary::after{content:"–";background:var(--coral)}
+      details.acc summary::after{content:"+";font-family:var(--mono);font-size:1.35rem;color:var(--blue);flex:none;line-height:1}
+      details.acc[open ] summary::after{content:"–"}
       details.acc[open ] summary{background:var(--blue-soft)}
       details.acc .a{padding:16px 20px 20px;color:var(--ink-soft);max-width:70ch}
       details.acc .a b{color:var(--navy)}
       details.faq{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:10px;overflow:hidden}
       details.faq summary{cursor:pointer;font-weight:700;color:var(--navy);padding:15px 18px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;background:var(--pale)}
       details.faq summary::-webkit-details-marker{display:none}
-      details.faq summary::after{content:"+";font-family:var(--mono);font-size:1.4rem;font-weight:700;color:#fff;background:var(--navy);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;line-height:1}
-      details.faq[open ] summary::after{content:"–";background:var(--coral)}
+      details.faq summary::after{content:"+";font-family:var(--mono);font-size:1.3rem;color:var(--blue);flex:none;line-height:1}
+      details.faq[open ] summary::after{content:"–"}
       details.faq[open ] summary{background:var(--blue-soft)}
       details.faq .a{padding:14px 18px 18px;color:var(--ink-soft);max-width:74ch}
 
@@ -861,9 +857,17 @@
         .dd-panel{position:static;transform:none;box-shadow:none;border:0;border-radius:0;min-width:0;padding:6px 0 10px 14px;grid-template-columns:1fr;background:transparent}
         .dd-panel::before{display:none}
         nav.main .dd-btn{padding-top:.5rem;padding-bottom:.5rem}
-        .car{width:44px;height:44px;border-width:2px}
-        .car::before{width:13px;height:13px;border-right-width:4px;border-bottom-width:4px;transform:translateY(-4px) rotate(45deg)}
-        details.acc summary::after,details.faq summary::after{width:40px;height:40px;font-size:1.55rem}
+        /* Phone menu caret ONLY (≤960px): the ▾ glyph renders at a fraction
+           of its font size and read as a tiny coral speck at the row edge,
+           so on phones the glyph is hidden and the caret is DRAWN instead —
+           a thick coral chevron (17px wide, 4px stroke), still coral, never
+           navy or white. The disc keeps the earlier build's 36px phone
+           size, and margin-right keeps the whole caret clearly inside the
+           row, well clear of the screen edge so it can never clip.
+           Desktop is untouched (coral glyph on the pale disc, above).
+           Open-state rotation comes from the shared .dd.open .car rule. */
+        .car{width:36px;height:36px;font-size:0;line-height:0;color:transparent;margin-right:18px}
+        .car::before{content:"";width:17px;height:17px;flex:none;border-right:4px solid var(--coral);border-bottom:4px solid var(--coral);transform:translateY(-4px) rotate(45deg)}
         .dd.open .dd-panel{display:grid}
         .menu-btn{display:inline-flex}
         .head-cta{margin-left:auto}
@@ -880,7 +884,7 @@
         .foot-grid>*:first-child{margin-bottom:6px}
         .foot-grid>div:not(:first-child){border-top:1px solid rgba(255,255,255,.14)}
         .foot-grid h4{margin:0;padding:13px 2px;font-size:.95rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-        .foot-grid h4::after{content:'';width:11px;height:11px;border-right:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(45deg);transition:transform .2s ease;flex:none;margin-right:4px}
+        .foot-grid h4::after{content:'';width:8px;height:8px;border-right:2px solid #93a9c4;border-bottom:2px solid #93a9c4;transform:rotate(45deg);transition:transform .2s ease;flex:none;margin-right:4px}
         .foot-grid>div.open h4::after{transform:rotate(-135deg)}
         .foot-grid ul{display:none;padding:0 2px 12px}
         .foot-grid>div.open ul{display:block}
