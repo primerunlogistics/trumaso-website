@@ -879,36 +879,41 @@
       /* scroll reveal — .rv is added by script to home sections only */
       .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
       .rv.in{opacity:1;transform:none}
-      /* hero board working filters */
-      .bfilters{display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 16px;border-bottom:1px solid var(--line-soft)}
-      .bf-group{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
-      button.chip{cursor:pointer}
-      button.chip:hover{border-color:var(--navy);color:var(--navy)}
-      button.chip.on:hover{color:#fff}
-      button.chip:focus-visible{outline:2px solid var(--coral);outline-offset:1px}
-      .brow-hide{opacity:0;transform:translateY(6px)}
-      .brow-gone{display:none!important}
-      .brow-empty{padding:14px 16px;font-size:.86rem;color:var(--ink-soft);display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line-soft)}
-      .brow-empty[hidden]{display:none}
-      .brow-empty button{background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;font-family:var(--sans);font-size:.86rem;padding:.2rem .3rem;min-height:0;text-decoration:underline}
-      /* load profitability ticket sliders */
-      .tk-panel{margin-top:14px;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:16px 18px 12px}
-      .tk-panel .field{margin-bottom:12px}
-      .tk-actions{display:flex;justify-content:flex-end}
+      /* load profitability ticket — compact so the whole ticket, sliders
+         included, fits one screen alongside its text column */
+      .band-tight{padding:52px 0}
+      .tk-ledger .lhead{padding:.6rem 1rem}
+      .tk-ledger .lrow{padding:.4rem 1rem}
+      .tk-panel{margin-top:10px;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:10px 14px}
+      .tk-fields{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:4px 16px;align-items:end}
+      .tk-panel .field{margin-bottom:0}
+      .tk-panel .field label{margin-bottom:2px}
+      .tk-panel .field input[type=range]{min-height:1.3rem}
+      .tk-actions{display:flex;justify-content:flex-end;padding-bottom:1px}
+      @media (max-width:720px){
+        .tk-fields{grid-template-columns:1fr 1fr}
+        .tk-actions{justify-content:flex-start}
+      }
       /* round-trip route visual */
       .rt-svg{display:block;width:100%;height:auto;margin-bottom:14px}
       .rt-svg .rt-path{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
       .rt-svg .rt-out{stroke:var(--coral)}
       .rt-svg .rt-back{stroke:var(--navy)}
       .rt-svg text{font-family:var(--mono)}
-      .rt-svg .rt-lab{opacity:1;transition:opacity .45s ease}
-      .rv .rt-svg .rt-path{stroke-dashoffset:100;transition:stroke-dashoffset .7s ease}
-      .rv .rt-svg .rt-back{transition-delay:.4s}
-      .rv.in .rt-svg .rt-path{stroke-dashoffset:0}
-      .rv .rt-svg .rt-lab{opacity:0}
-      .rv .rt-svg .rt-lab-out{transition-delay:.55s}
-      .rv .rt-svg .rt-lab-back{transition-delay:.9s}
-      .rv.in .rt-svg .rt-lab{opacity:1}
+      .rt-svg .rt-lab{opacity:1}
+      /* round-trip route: a continuous loop, not a one-shot reveal — the
+         outbound leg draws, the backhaul leg draws, both hold, then the
+         cycle fades and starts over (phase offsets baked into the
+         keyframes so the legs stay staggered on every repeat) */
+      .rt-loop .rt-path{stroke-dasharray:100;stroke-dashoffset:100;animation:rtDrawOut 11s ease-in-out infinite}
+      .rt-loop .rt-back{animation-name:rtDrawBack}
+      @keyframes rtDrawOut{0%{stroke-dashoffset:100}16%,84%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:100}}
+      @keyframes rtDrawBack{0%,12%{stroke-dashoffset:100}28%,84%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:100}}
+      .rt-loop .rt-lab{opacity:0;animation:rtLabOut 11s ease-in-out infinite}
+      .rt-loop .rt-lab-out{animation-name:rtLabOut}
+      .rt-loop .rt-lab-back{animation-name:rtLabBack}
+      @keyframes rtLabOut{0%,10%{opacity:0}18%,84%{opacity:1}94%,100%{opacity:0}}
+      @keyframes rtLabBack{0%,22%{opacity:0}30%,84%{opacity:1}94%,100%{opacity:0}}
       /* invoicing — broker check stamps in as APPROVED */
       .inv-approved{display:inline-block}
       .inv-pre .inv-approved{opacity:0}
@@ -942,8 +947,8 @@
       .rv.in .pl-bar i{width:var(--w)}
       @media (prefers-reduced-motion:reduce){
         .rv{opacity:1;transform:none;transition:none}
-        .rv .rt-svg .rt-path{stroke-dashoffset:0;transition:none}
-        .rv .rt-svg .rt-lab{opacity:1;transition:none}
+        .rt-loop .rt-path{stroke-dashoffset:0;animation:none}
+        .rt-loop .rt-lab{opacity:1;animation:none}
         .inv-stamp .inv-approved{animation:none}
         .rv .ifta-bar i,.rv .pl-bar i{width:var(--w);transition:none}
       }
@@ -1128,39 +1133,37 @@
               <div class="mock-head">
                 <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="t">LOADS — RANKED BY PROFIT</span>
+                <span class="chip on">All tiers</span>
+                <span class="chip">Dry van</span>
                 <span class="r">Sample data</span>
-              </div>
-              <div class="bfilters">
-                <span class="bf-group" data-fgroup="tier" role="group" aria-label="Filter loads by profit tier"><button type="button" class="chip on" data-tier="all" aria-pressed="true">All tiers</button><button type="button" class="chip" data-tier="ex" aria-pressed="false">Excellent</button><button type="button" class="chip" data-tier="good" aria-pressed="false">Good</button><button type="button" class="chip" data-tier="avg" aria-pressed="false">Average</button><button type="button" class="chip" data-tier="loss" aria-pressed="false">Loss</button><button type="button" class="chip" data-tier="call" aria-pressed="false">Call for rate</button></span>
-                <span class="bf-group" data-fgroup="equip" role="group" aria-label="Filter loads by equipment"><button type="button" class="chip" data-equip="all" aria-pressed="false">All equipment</button><button type="button" class="chip on" data-equip="dryvan" aria-pressed="true">Dry van</button><button type="button" class="chip" data-equip="reefer" aria-pressed="false">Reefer</button></span>
               </div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Auto-import on · DAT One connected</span></div>
               <div class="brow-list">
               <div class="brow" data-tier="ex" data-equip="dryvan">
                 <span class="lid">#890</span>
                 <span class="lane">Dallas, TX <span class="arr">→</span> Houston, TX</span>
-                <span class="gross">$2,850<small class="pos" data-cu="1582" data-cu-kind="net">net +$1,582</small></span>
+                <span class="gross">$2,850<small class="pos">net +$1,582</small></span>
                 <span class="tier tier-ex">Excellent</span>
                 <span class="meta">Dry van · 302 mi incl. deadhead · lands: Houston — Strong</span>
               </div>
               <div class="brow" data-tier="good" data-equip="dryvan">
                 <span class="lid">#891</span>
                 <span class="lane">Fort Worth, TX <span class="arr">→</span> San Antonio, TX</span>
-                <span class="gross">$890<small class="pos" data-cu="258" data-cu-kind="net">net +$258</small></span>
+                <span class="gross">$890<small class="pos">net +$258</small></span>
                 <span class="tier tier-good">Good</span>
                 <span class="meta">Dry van · 312 mi incl. deadhead · lands: San Antonio — Strong</span>
               </div>
               <div class="brow" data-tier="avg" data-equip="dryvan">
                 <span class="lid">#892</span>
                 <span class="lane">Dallas, TX <span class="arr">→</span> Memphis, TN</span>
-                <span class="gross">$915<small class="pos" data-cu="92" data-cu-kind="net">net +$92</small></span>
+                <span class="gross">$915<small class="pos">net +$92</small></span>
                 <span class="tier tier-avg">Average</span>
                 <span class="meta">Dry van · 481 mi incl. deadhead · lands: Memphis — Thin</span>
               </div>
               <div class="brow" data-tier="loss" data-equip="dryvan">
                 <span class="lid">#893</span>
                 <span class="lane">Irving, TX <span class="arr">→</span> Oklahoma City, OK</span>
-                <span class="gross">$310<small class="neg" data-cu="-24" data-cu-kind="net">net −$24</small></span>
+                <span class="gross">$310<small class="neg">net −$24</small></span>
                 <span class="tier tier-loss">Loss</span>
                 <span class="meta">Dry van · 214 mi incl. deadhead · under the $346 floor</span>
               </div>
@@ -1172,10 +1175,9 @@
                 <span class="meta">Dry van · floor $521 — know it before you quote</span>
               </div>
               </div>
-              <div class="brow-empty" hidden><span>No loads match this filter on the sample board.</span><button type="button" class="brow-empty-reset">Reset filters</button></div>
               <div class="board-foot"><span>Sorted by profit inside each tier — biggest money first.</span><span>Floor = break-even rate</span></div>
             </div>
-            <span class="pill js-netpill" style="top:-18px;right:22px"><span class="dot" style="background:var(--green)"></span>Load #890 net <span class="num" style="color:var(--green)" data-cu="1582" data-cu-kind="moneyplus">+$1,582</span></span>
+            <span class="pill js-netpill" style="top:-18px;right:22px"><span class="dot" style="background:var(--green)"></span>Load #890 net <span class="num" style="color:var(--green)">+$1,582</span></span>
             <span class="pill" style="bottom:4px;left:-20px">Break-Even Floor <span class="num js-floorval">$489</span> <small>· $1.62/mi</small></span>
             <span class="pill" style="bottom:4px;right:34px"><span class="dot" style="background:var(--coral)"></span>Destination Outlook — Houston <span class="num" style="color:var(--green)">STRONG</span></span>
           </div>
@@ -1288,7 +1290,7 @@
   </div>
 
   <!-- 5a. SHOWCASE — LOAD PROFITABILITY & DISPATCH -->
-  <div class="band band-white">
+  <div class="band band-white band-tight">
     <div class="wrap">
       <div class="split">
         <div class="txt">
@@ -1304,7 +1306,7 @@
           <div class="cta-row mt-m"><a class="btn btn-navy btn-sm" href="#/profitability">Load Profitability →</a><a class="btn btn-pale btn-sm" href="#/dispatch">Dispatch →</a></div>
         </div>
         <div class="vis">
-          <div class="ledger">
+          <div class="ledger tk-ledger">
             <div class="lhead"><b>Load #890 — Dallas, TX → Houston, TX</b><span class="tier tier-ex tk-tier">Excellent</span></div>
             <div class="lrow"><span>Gross (linehaul)</span><span class="num tk-gross">$2,850.00</span></div>
             <div class="lrow"><span>Fuel — 302 mi incl. 63 mi deadhead</span><span class="num tk-fuel">−$214.00</span></div>
@@ -1319,10 +1321,12 @@
             <div class="lrow"><span>Destination Outlook — Houston</span><span class="num" style="color:var(--green);font-weight:600">STRONG</span></div>
           </div>
           <div class="tk-panel">
-            <div class="field"><label>Gross rate <output id="tk-o-gross">$2,850</output></label><input type="range" id="tk-gross" min="400" max="6000" step="25" value="2850" aria-label="Gross rate" /></div>
-            <div class="field"><label>Fuel price <output id="tk-o-fuel">$3.89/gal</output></label><input type="range" id="tk-fuel" min="2.50" max="6.00" step="0.01" value="3.89" aria-label="Fuel price" /></div>
-            <div class="field"><label>Driver % <output id="tk-o-pay">30%</output></label><input type="range" id="tk-pay" min="0" max="45" step="1" value="30" aria-label="Driver pay percent of gross" /></div>
-            <div class="tk-actions"><button type="button" class="btn btn-pale btn-sm" id="tk-reset">Reset</button></div>
+            <div class="tk-fields">
+              <div class="field"><label>Gross rate <output id="tk-o-gross">$2,850</output></label><input type="range" id="tk-gross" min="400" max="6000" step="25" value="2850" aria-label="Gross rate" /></div>
+              <div class="field"><label>Fuel price <output id="tk-o-fuel">$3.89/gal</output></label><input type="range" id="tk-fuel" min="2.50" max="6.00" step="0.01" value="3.89" aria-label="Fuel price" /></div>
+              <div class="field"><label>Driver % <output id="tk-o-pay">30%</output></label><input type="range" id="tk-pay" min="0" max="45" step="1" value="30" aria-label="Driver pay percent of gross" /></div>
+              <div class="tk-actions"><button type="button" class="btn btn-pale btn-sm" id="tk-reset">Reset</button></div>
+            </div>
           </div>
           <p class="small mt-s">Sample load, shown with the same costing model the live product uses.</p>
         </div>
@@ -1343,7 +1347,7 @@
             <li><b>Dead-end destinations change the verdict</b> on the outbound load</li>
           </ul>
         </div>
-        <div class="vis anim" style="--T:11s">
+        <div class="vis anim rt-loop" style="--T:11s">
           <svg class="rt-svg" viewBox="0 0 560 132" role="img" aria-label="Route diagram: Load 890 runs out from Dallas to Houston netting plus $1,582, and backhaul 905 returns from Houston to Dallas netting plus $661.">
             <path class="rt-path rt-out" pathLength="100" d="M62 66 C 190 8, 370 8, 498 66" />
             <path class="rt-path rt-back" pathLength="100" d="M498 66 C 370 124, 190 124, 62 66" />
@@ -5434,24 +5438,47 @@
     } else { show(2); }
   });
 
-  /* ---------- Round-trip net counter ---------- */
+  /* ---------- Round-trip net counter — loops with the route animation:
+     counts up, holds on the final total in step with the cards' cycle,
+     then counts again for as long as the section is on screen ---------- */
   document.querySelectorAll('.rt-num').forEach(function(el){
     var target = +el.getAttribute('data-target');
     function setFinal(){ el.textContent = '+$' + target.toLocaleString('en-US'); }
     if(REDUCED){ setFinal(); return; }
-    var started = false, start = null, DUR = 500;
+    var raf = null, timer = null, start = null, running = false, DUR = 900, HOLD = 10100;
     function frame(ts){
+      if(!running) return;
       if(!start) start = ts;
       var local = Math.min(1, (ts - start) / DUR);
       var ease = 1 - (1-local)*(1-local);
       el.textContent = '+$' + Math.round(target * ease).toLocaleString('en-US');
-      if(local < 1) requestAnimationFrame(frame);
-      else setFinal();
+      if(local < 1){ raf = requestAnimationFrame(frame); }
+      else {
+        setFinal();
+        timer = setTimeout(function(){
+          if(!running) return;
+          start = null;
+          raf = requestAnimationFrame(frame);
+        }, HOLD);
+      }
+    }
+    function startLoop(){
+      if(running) return;
+      running = true; start = null;
+      raf = requestAnimationFrame(frame);
+    }
+    function stopLoop(){
+      running = false;
+      if(raf) cancelAnimationFrame(raf);
+      if(timer) clearTimeout(timer);
+      raf = null; timer = null;
+      setFinal();
     }
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(entries){
         entries.forEach(function(en){
-          if(en.isIntersecting && !started){ started = true; requestAnimationFrame(frame); }
+          if(en.isIntersecting) startLoop();
+          else stopLoop();
         });
       }, {threshold: 0.05}).observe(el);
     } else { setFinal(); }
@@ -6507,78 +6534,6 @@
       });
     }, {threshold: 0.08, rootMargin: '0px 0px 60px 0px'});
     rvEls.forEach(function(el){ rvIO.observe(el); });
-  }
-
-  /* ----- hero board: working tier / equipment filters ----- */
-  var board = document.getElementById('hero-board');
-  if(board){
-    var listEl = board.querySelector('.brow-list');
-    var emptyEl = board.querySelector('.brow-empty');
-    var state = {tier: 'all', equip: 'dryvan'};
-    var TIERMAP = {'tier-ex':'ex', 'tier-good':'good', 'tier-avg':'avg', 'tier-loss':'loss', 'tier-call':'call'};
-    function rowTier(r){
-      var dt = r.getAttribute('data-tier');
-      if(dt) return dt;
-      var t = r.querySelector('.tier');
-      if(t){ for(var k in TIERMAP){ if(t.classList.contains(k)) return TIERMAP[k]; } }
-      return 'call';
-    }
-    function rowEquip(r){ return r.getAttribute('data-equip') || 'dryvan'; }
-    function applyFilters(){
-      var visible = 0;
-      board.querySelectorAll('.brow').forEach(function(r){
-        var match = (state.tier === 'all' || rowTier(r) === state.tier) &&
-                    (state.equip === 'all' || rowEquip(r) === state.equip);
-        if(match){
-          visible++;
-          r.classList.remove('brow-gone');
-          void r.offsetWidth;
-          r.classList.remove('brow-hide');
-        } else {
-          r.classList.add('brow-hide');
-          setTimeout(function(){ if(r.classList.contains('brow-hide')) r.classList.add('brow-gone'); }, 260);
-        }
-      });
-      if(emptyEl) emptyEl.hidden = visible !== 0;
-      if(listEl) listEl.style.height = 'auto';
-    }
-    function setChip(group, btn){
-      group.querySelectorAll('button.chip').forEach(function(b){
-        var on = b === btn;
-        b.classList.toggle('on', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-    }
-    var groups = board.querySelectorAll('.bf-group');
-    groups.forEach(function(group){
-      var kind = group.getAttribute('data-fgroup');
-      group.querySelectorAll('button.chip').forEach(function(btn){
-        btn.addEventListener('click', function(){
-          setChip(group, btn);
-          state[kind] = kind === 'tier' ? btn.getAttribute('data-tier') : btn.getAttribute('data-equip');
-          applyFilters();
-        });
-      });
-    });
-    var resetBtn = board.querySelector('.brow-empty-reset');
-    if(resetBtn){
-      resetBtn.addEventListener('click', function(){
-        state.tier = 'all'; state.equip = 'dryvan';
-        groups.forEach(function(group){
-          var kind = group.getAttribute('data-fgroup');
-          var want = kind === 'tier' ? 'all' : 'dryvan';
-          group.querySelectorAll('button.chip').forEach(function(b){
-            var v = kind === 'tier' ? b.getAttribute('data-tier') : b.getAttribute('data-equip');
-            if(v === want) setChip(group, b);
-          });
-        });
-        applyFilters();
-      });
-    }
-    /* loads arriving from the live import simulation pick up the active filter */
-    if(listEl && 'MutationObserver' in window){
-      new MutationObserver(function(){ applyFilters(); }).observe(listEl, {childList: true});
-    }
   }
 
   /* ----- Load #890 ticket: live sliders on the board's costing model ----- */
