@@ -281,7 +281,10 @@
       .stat:last-child{border-right:0}
       .stat b{display:block;font-size:1.55rem;font-weight:900;color:var(--navy);letter-spacing:-.02em}
       .stat b em{font-style:normal;color:var(--blue)}
-      .stat span{font-size:.88rem;color:var(--ink-soft)}
+      /* Direct child only: the label under the figure. A bare .stat span
+         descendant rule also caught the count-up number span nested inside
+         .stat b, shrinking "15" to .88rem next to the 1.55rem "Days". */
+      .stat>span{font-size:.88rem;color:var(--ink-soft)}
 
       /* accordions */
       details.acc{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:12px;overflow:hidden}
@@ -364,7 +367,7 @@
       .trial-stat:last-child{border-right:0}
       .trial-stat b{display:block;font-size:1.28rem;font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.15}
       .trial-stat b em{font-style:normal;color:#ff8a76}
-      .trial-stat span{font-size:.8rem;color:#a9bed6}
+      .trial-stat>span{font-size:.8rem;color:#a9bed6}
       .trial-body{background:linear-gradient(180deg,var(--pale-3) 0%,#fff 240px);padding:28px 0 60px}
       .trial-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px;align-items:start}
       .trial-grid> *{min-width:0}
@@ -437,7 +440,7 @@
       .pcol.hot{background:var(--pale-3);border:2px solid var(--coral);box-shadow:var(--shadow)}
       .pcol .pname{font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute)}
       .pcol.hot .pname{color:var(--coral-deep)}
-      .pcol .price{font-family:var(--mono);font-size:2rem;font-weight:600;margin:10px 0 2px;color:var(--navy)}
+      .pcol .price{font-family:var(--sans);font-size:2rem;font-weight:800;letter-spacing:-.02em;margin:10px 0 2px;color:var(--navy)}
       .pcol .per{font-size:.85rem;color:var(--ink-mute)}
       .pcol ul{list-style:none;margin:18px 0 22px;padding:0;font-size:.93rem}
       .pcol ul li{padding:.34rem 0 .34rem 1.35rem;position:relative;color:var(--ink-soft)}
@@ -1331,7 +1334,6 @@
               </div>
               <div class="board-foot"><span>Sorted by profit inside each tier — biggest money first.</span><span>Floor = break-even rate</span></div>
             </div>
-            <span class="pill js-netpill" style="top:-18px;right:22px"><span class="dot" style="background:var(--green)"></span>Load #890 net <span class="num" style="color:var(--green)">+$1,582</span></span>
             <span class="pill" style="bottom:4px;left:-20px">Break-Even Floor <span class="num js-floorval">$489</span> <small>· $1.62/mi</small></span>
             <span class="pill" style="bottom:4px;right:34px"><span class="dot" style="background:var(--coral)"></span>Destination Outlook — Houston <span class="num" style="color:var(--green)">STRONG</span></span>
           </div>
@@ -5800,7 +5802,6 @@
     if(!board) return;
     var statusEl = board.querySelector('.imp-status');
     var bar = board.querySelector('.impbar');
-    var netPill = document.querySelector('.js-netpill');
     var floorEl = document.querySelector('.js-floorval');
     var listEl = board.querySelector('.brow-list');
     /* Lock the rows strip to its natural 5-row height so a row swap can never
@@ -5898,11 +5899,6 @@
     }
 
     function costing(){
-      if(netPill){
-        netPill.classList.remove('pill-pulse');
-        void netPill.offsetWidth;
-        netPill.classList.add('pill-pulse');
-      }
       if(floorEl){
         var cur = parseInt(floorEl.textContent.replace(/[^0-9]/g, ''), 10) || 489;
         countTo(floorEl, cur, cycle % 2 === 0 ? 492 : 489, fmt, 600);
