@@ -73,8 +73,13 @@
       p{margin:0}
       .lede{font-size:1.13rem;color:var(--ink-soft);max-width:62ch}
       .small{font-size:.86rem;color:var(--ink-mute)}
-      .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);background:var(--pale);border:1px solid #b7c5d8;padding:.34rem .65rem;border-radius:999px}
-      .eyebrow.blue{color:var(--navy-2);background:var(--blue-soft);border-color:#f2c0b5}
+      .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--navy);border:1px solid var(--navy);padding:.34rem .65rem;border-radius:999px}
+      .eyebrow.blue{color:#fff;background:var(--navy);border-color:var(--navy)}
+      /* Excluded from the navy unification: the page-hero breadcrumb chip
+         next to the back link keeps its pale style, and the board-internal
+         Load evaluator label keeps its white pill. */
+      .phero .eyebrow{color:var(--navy);background:var(--pale);border-color:#b7c5d8}
+      .eval .eyebrow{color:var(--navy);background:#fff;border-color:#f2c0b5}
       /* Headlines carry no highlight spans: the old coral underline plus
          pale coral hue wash was removed from the CSS and unwrapped from
          every H1, so headline text renders plain site-wide. */
