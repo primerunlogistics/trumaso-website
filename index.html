@@ -860,18 +860,23 @@
         /* Phone menu caret ONLY (≤960px): the ▾ glyph renders at a fraction
            of its font size and read as a tiny coral speck at the row edge,
            so on phones the glyph is hidden and the caret is DRAWN instead —
-           a coral chevron (13px wide, 3px stroke), still coral, never
-           navy or white. The disc is 28px, and margin-right keeps the
+           a coral chevron (11px wide, 2.5px stroke), still coral, never
+           navy or white. The disc is 24px, and margin-right keeps the
            whole caret clearly inside the row, well clear of the screen
            edge so it can never clip.
            Desktop is untouched (plain coral ▾ glyph, above). The pale
            disc behind the phone chevron is declared here, in the phone
            rules only, so the desktop caret carries no disc. */
-        .car{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--pale);border:1px solid var(--line);font-size:0;line-height:0;color:transparent;margin-right:18px;transition:transform .18s ease}
+        .car{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;border-radius:50%;background:var(--pale);border:1px solid var(--line);font-size:0;line-height:0;color:transparent;margin-right:18px;transition:transform .18s ease}
         .dd.open .car{transform:rotate(180deg)}
-        .car::before{content:"";width:13px;height:13px;flex:none;border-right:3px solid var(--coral);border-bottom:3px solid var(--coral);transform:translateY(-3px) rotate(45deg)}
+        .car::before{content:"";width:11px;height:11px;flex:none;border-right:2.5px solid var(--coral);border-bottom:2.5px solid var(--coral);transform:translateY(-2.5px) rotate(45deg)}
         .dd.open .dd-panel{display:grid}
-        .menu-btn{display:inline-flex}
+        .menu-btn{display:inline-flex;align-items:center;justify-content:center}
+        /* ONE shared sizing rule for all three phone header buttons —
+           Menu, Sign In and Start free trial — identical font-size,
+           font-weight, padding and min-height, so the Menu button can
+           never drift smaller than the other two again. */
+        .menu-btn,.head-cta .btn{font-size:.9rem;font-weight:700;padding:.48rem .9rem;min-height:2.45rem}
         .head-cta{margin-left:auto}
       }
       @media (max-width:560px){
