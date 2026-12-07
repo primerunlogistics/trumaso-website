@@ -875,6 +875,79 @@
         html{scroll-behavior:auto}
       }
 
+      /* ---------- home page: interactive product moments ---------- */
+      /* scroll reveal — .rv is added by script to home sections only */
+      .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+      .rv.in{opacity:1;transform:none}
+      /* hero board working filters */
+      .bfilters{display:flex;flex-wrap:wrap;gap:8px 20px;padding:10px 16px;border-bottom:1px solid var(--line-soft)}
+      .bf-group{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+      button.chip{cursor:pointer}
+      button.chip:hover{border-color:var(--navy);color:var(--navy)}
+      button.chip.on:hover{color:#fff}
+      button.chip:focus-visible{outline:2px solid var(--coral);outline-offset:1px}
+      .brow-hide{opacity:0;transform:translateY(6px)}
+      .brow-gone{display:none!important}
+      .brow-empty{padding:14px 16px;font-size:.86rem;color:var(--ink-soft);display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line-soft)}
+      .brow-empty[hidden]{display:none}
+      .brow-empty button{background:none;border:0;color:var(--blue);font-weight:700;cursor:pointer;font-family:var(--sans);font-size:.86rem;padding:.2rem .3rem;min-height:0;text-decoration:underline}
+      /* load profitability ticket sliders */
+      .tk-panel{margin-top:14px;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:10px;padding:16px 18px 12px}
+      .tk-panel .field{margin-bottom:12px}
+      .tk-actions{display:flex;justify-content:flex-end}
+      /* round-trip route visual */
+      .rt-svg{display:block;width:100%;height:auto;margin-bottom:14px}
+      .rt-svg .rt-path{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}
+      .rt-svg .rt-out{stroke:var(--coral)}
+      .rt-svg .rt-back{stroke:var(--navy)}
+      .rt-svg text{font-family:var(--mono)}
+      .rt-svg .rt-lab{opacity:1;transition:opacity .45s ease}
+      .rv .rt-svg .rt-path{stroke-dashoffset:100;transition:stroke-dashoffset .7s ease}
+      .rv .rt-svg .rt-back{transition-delay:.4s}
+      .rv.in .rt-svg .rt-path{stroke-dashoffset:0}
+      .rv .rt-svg .rt-lab{opacity:0}
+      .rv .rt-svg .rt-lab-out{transition-delay:.55s}
+      .rv .rt-svg .rt-lab-back{transition-delay:.9s}
+      .rv.in .rt-svg .rt-lab{opacity:1}
+      /* invoicing — broker check stamps in as APPROVED */
+      .inv-approved{display:inline-block}
+      .inv-pre .inv-approved{opacity:0}
+      .inv-stamp .inv-approved{animation:invpop .5s ease both}
+      @keyframes invpop{0%{opacity:0;transform:scale(1.6) rotate(-9deg)}60%{opacity:1;transform:scale(.94) rotate(-2deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+      /* driver app — confirm delivery */
+      .drv-confirm{display:block;width:100%;margin-top:14px;background:var(--coral);color:#fff;font-weight:700;text-align:center;border:1px solid var(--coral-deep);border-radius:8px;padding:.6rem;font-size:.9rem;font-family:var(--sans);cursor:pointer;min-height:2.8rem;line-height:1.2}
+      .drv-confirm:hover{background:#e0442c}
+      .drv-confirm.done,.drv-confirm.done:hover{background:var(--green);border-color:#145c27;cursor:default}
+      .drv-confirm:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+      .drv-stamp{position:absolute;right:12px;top:118px;transform:rotate(-9deg);border:2.5px solid var(--green);color:var(--green);font-family:var(--mono);font-weight:600;font-size:.72rem;letter-spacing:.07em;padding:.3rem .55rem;border-radius:6px;background:rgba(255,255,255,.93);text-transform:uppercase;white-space:nowrap}
+      .drv-stamp[hidden]{display:none}
+      .set-del-tag{color:var(--green);font-weight:600;font-size:.84rem;white-space:nowrap}
+      .set-del-tag[hidden]{display:none}
+      .set-flash{animation:tickflash .9s ease}
+      /* IFTA jurisdiction bars */
+      .ifta-row{padding:.62rem 1.1rem;border-bottom:1px dashed var(--line)}
+      .ifta-top{display:flex;justify-content:space-between;gap:18px;align-items:baseline}
+      .ifta-top span:first-child{color:var(--ink-soft)}
+      .ifta-bar{display:block;height:5px;background:var(--pale-2);border-radius:99px;margin-top:7px;overflow:hidden}
+      .ifta-bar i{display:block;height:100%;width:var(--w);background:var(--navy);border-radius:99px}
+      .ifta-bar i.coral{background:var(--coral)}
+      .rv .ifta-bar i{width:0;transition:width .7s ease .15s}
+      .rv.in .ifta-bar i{width:var(--w)}
+      /* P&L row bars */
+      .ledger .lrow.has-bar{position:relative;padding-bottom:.85rem}
+      .pl-bar{position:absolute;left:1.1rem;right:1.1rem;bottom:3px;height:3px;background:var(--pale-2);border-radius:99px;overflow:hidden}
+      .pl-bar i{display:block;height:100%;width:var(--w);background:#9db1c7;border-radius:99px}
+      .pl-bar i.rev{background:var(--navy)}
+      .rv .pl-bar i{width:0;transition:width .7s ease .15s}
+      .rv.in .pl-bar i{width:var(--w)}
+      @media (prefers-reduced-motion:reduce){
+        .rv{opacity:1;transform:none;transition:none}
+        .rv .rt-svg .rt-path{stroke-dashoffset:0;transition:none}
+        .rv .rt-svg .rt-lab{opacity:1;transition:none}
+        .inv-stamp .inv-approved{animation:none}
+        .rv .ifta-bar i,.rv .pl-bar i{width:var(--w);transition:none}
+      }
+
       /* ---------- TruMASO AI Agent chat widget ---------- */
       /* Fixed overlay only: it never enters page flow, so it cannot shift
          or block layout. The button stays pinned to the bottom-right
@@ -1051,45 +1124,47 @@
         </div>
         <div>
           <div class="stack hero-vis">
-            <div class="mock" id="hero-board" role="img" aria-label="TruMASO load board showing loads ranked by profit tier: Dallas to Houston rated Excellent with net plus $1,582, Fort Worth to San Antonio Good, Dallas to Memphis Average, Irving to Oklahoma City a Loss, and Plano to Little Rock marked call for rate. Floating callouts show the Break-Even Floor of $489 and a Houston Destination Outlook of Strong.">
+            <div class="mock" id="hero-board" role="group" aria-label="TruMASO load board showing loads ranked by profit tier: Dallas to Houston rated Excellent with net plus $1,582, Fort Worth to San Antonio Good, Dallas to Memphis Average, Irving to Oklahoma City a Loss, and Plano to Little Rock marked call for rate. Floating callouts show the Break-Even Floor of $489 and a Houston Destination Outlook of Strong.">
               <div class="mock-head">
                 <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="t">LOADS — RANKED BY PROFIT</span>
-                <span class="chip on">All tiers</span>
-                <span class="chip">Dry van</span>
                 <span class="r">Sample data</span>
+              </div>
+              <div class="bfilters">
+                <span class="bf-group" data-fgroup="tier" role="group" aria-label="Filter loads by profit tier"><button type="button" class="chip on" data-tier="all" aria-pressed="true">All tiers</button><button type="button" class="chip" data-tier="ex" aria-pressed="false">Excellent</button><button type="button" class="chip" data-tier="good" aria-pressed="false">Good</button><button type="button" class="chip" data-tier="avg" aria-pressed="false">Average</button><button type="button" class="chip" data-tier="loss" aria-pressed="false">Loss</button><button type="button" class="chip" data-tier="call" aria-pressed="false">Call for rate</button></span>
+                <span class="bf-group" data-fgroup="equip" role="group" aria-label="Filter loads by equipment"><button type="button" class="chip" data-equip="all" aria-pressed="false">All equipment</button><button type="button" class="chip on" data-equip="dryvan" aria-pressed="true">Dry van</button><button type="button" class="chip" data-equip="reefer" aria-pressed="false">Reefer</button></span>
               </div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Auto-import on · DAT One connected</span></div>
               <div class="brow-list">
-              <div class="brow">
+              <div class="brow" data-tier="ex" data-equip="dryvan">
                 <span class="lid">#890</span>
                 <span class="lane">Dallas, TX <span class="arr">→</span> Houston, TX</span>
-                <span class="gross">$2,850<small class="pos">net +$1,582</small></span>
+                <span class="gross">$2,850<small class="pos" data-cu="1582" data-cu-kind="net">net +$1,582</small></span>
                 <span class="tier tier-ex">Excellent</span>
                 <span class="meta">Dry van · 302 mi incl. deadhead · lands: Houston — Strong</span>
               </div>
-              <div class="brow">
+              <div class="brow" data-tier="good" data-equip="dryvan">
                 <span class="lid">#891</span>
                 <span class="lane">Fort Worth, TX <span class="arr">→</span> San Antonio, TX</span>
-                <span class="gross">$890<small class="pos">net +$258</small></span>
+                <span class="gross">$890<small class="pos" data-cu="258" data-cu-kind="net">net +$258</small></span>
                 <span class="tier tier-good">Good</span>
                 <span class="meta">Dry van · 312 mi incl. deadhead · lands: San Antonio — Strong</span>
               </div>
-              <div class="brow">
+              <div class="brow" data-tier="avg" data-equip="dryvan">
                 <span class="lid">#892</span>
                 <span class="lane">Dallas, TX <span class="arr">→</span> Memphis, TN</span>
-                <span class="gross">$915<small class="pos">net +$92</small></span>
+                <span class="gross">$915<small class="pos" data-cu="92" data-cu-kind="net">net +$92</small></span>
                 <span class="tier tier-avg">Average</span>
                 <span class="meta">Dry van · 481 mi incl. deadhead · lands: Memphis — Thin</span>
               </div>
-              <div class="brow">
+              <div class="brow" data-tier="loss" data-equip="dryvan">
                 <span class="lid">#893</span>
                 <span class="lane">Irving, TX <span class="arr">→</span> Oklahoma City, OK</span>
-                <span class="gross">$310<small class="neg">net −$24</small></span>
+                <span class="gross">$310<small class="neg" data-cu="-24" data-cu-kind="net">net −$24</small></span>
                 <span class="tier tier-loss">Loss</span>
                 <span class="meta">Dry van · 214 mi incl. deadhead · under the $346 floor</span>
               </div>
-              <div class="brow">
+              <div class="brow" data-tier="call" data-equip="dryvan">
                 <span class="lid">#894</span>
                 <span class="lane">Plano, TX <span class="arr">→</span> Little Rock, AR</span>
                 <span class="gross">—<small>no rate posted</small></span>
@@ -1097,9 +1172,10 @@
                 <span class="meta">Dry van · floor $521 — know it before you quote</span>
               </div>
               </div>
+              <div class="brow-empty" hidden><span>No loads match this filter on the sample board.</span><button type="button" class="brow-empty-reset">Reset filters</button></div>
               <div class="board-foot"><span>Sorted by profit inside each tier — biggest money first.</span><span>Floor = break-even rate</span></div>
             </div>
-            <span class="pill js-netpill" style="top:-18px;right:22px"><span class="dot" style="background:var(--green)"></span>Load #890 net <span class="num" style="color:var(--green)">+$1,582</span></span>
+            <span class="pill js-netpill" style="top:-18px;right:22px"><span class="dot" style="background:var(--green)"></span>Load #890 net <span class="num" style="color:var(--green)" data-cu="1582" data-cu-kind="moneyplus">+$1,582</span></span>
             <span class="pill" style="bottom:4px;left:-20px">Break-Even Floor <span class="num js-floorval">$489</span> <small>· $1.62/mi</small></span>
             <span class="pill" style="bottom:4px;right:34px"><span class="dot" style="background:var(--coral)"></span>Destination Outlook — Houston <span class="num" style="color:var(--green)">STRONG</span></span>
           </div>
@@ -1113,7 +1189,7 @@
   <div class="band-white" style="padding:6px 0 10px">
     <div class="wrap">
       <div class="stats">
-        <div class="stat"><b>15 <em>Days</em></b><span>free trial — every feature switched on, your real loads</span></div>
+        <div class="stat"><b><span data-cu="15" data-cu-kind="int">15</span> <em>Days</em></b><span>free trial — every feature switched on, your real loads</span></div>
         <div class="stat"><b><em>$0</em></b><span>for fleets up to 2 trucks — core product, no expiry</span></div>
         <div class="stat"><b>1–500+ <em>Trucks</em></b><span>the fleet size TruMASO is built and priced for</span></div>
         <div class="stat"><b><em>No</em> Per-User Fees</b><span>owners, dispatchers, office and drivers all included</span></div>
@@ -1229,18 +1305,24 @@
         </div>
         <div class="vis">
           <div class="ledger">
-            <div class="lhead"><b>Load #890 — Dallas, TX → Houston, TX</b><span class="tier tier-ex">Excellent</span></div>
-            <div class="lrow"><span>Gross (linehaul)</span><span class="num">$2,850.00</span></div>
-            <div class="lrow"><span>Fuel — 302 mi incl. 63 mi deadhead</span><span class="num">−$214.00</span></div>
-            <div class="lrow"><span>Driver pay — 30% of gross</span><span class="num">−$855.00</span></div>
-            <div class="lrow"><span>Factoring — 3% (OTR Solutions)</span><span class="num">−$85.50</span></div>
+            <div class="lhead"><b>Load #890 — Dallas, TX → Houston, TX</b><span class="tier tier-ex tk-tier">Excellent</span></div>
+            <div class="lrow"><span>Gross (linehaul)</span><span class="num tk-gross">$2,850.00</span></div>
+            <div class="lrow"><span>Fuel — 302 mi incl. 63 mi deadhead</span><span class="num tk-fuel">−$214.00</span></div>
+            <div class="lrow"><span>Driver pay — <span class="tk-pct">30%</span> of gross</span><span class="num tk-driver">−$855.00</span></div>
+            <div class="lrow"><span>Factoring — 3% (OTR Solutions)</span><span class="num tk-fact">−$85.50</span></div>
             <div class="lrow"><span>Maintenance reserve</span><span class="num">−$51.50</span></div>
             <div class="lrow"><span>Insurance allocation</span><span class="num">−$38.00</span></div>
             <div class="lrow"><span>Tolls &amp; other</span><span class="num">−$24.00</span></div>
-            <div class="lrow"><span>Total cost at this rate</span><span class="num">$1,268.00</span></div>
-            <div class="lrow total"><span>Net on this load</span><span class="num" style="color:var(--green)">+$1,582.00</span></div>
-            <div class="lrow"><span>Break-Even Floor</span><span class="num"><b>$489</b> · $1.62/mi</span></div>
+            <div class="lrow"><span>Total cost at this rate</span><span class="num tk-total">$1,268.00</span></div>
+            <div class="lrow total"><span>Net on this load</span><span class="num tk-net" style="color:var(--green)">+$1,582.00</span></div>
+            <div class="lrow"><span>Break-Even Floor</span><span class="num"><b class="tk-floor">$489</b> · <span class="tk-floormi">$1.62/mi</span></span></div>
             <div class="lrow"><span>Destination Outlook — Houston</span><span class="num" style="color:var(--green);font-weight:600">STRONG</span></div>
+          </div>
+          <div class="tk-panel">
+            <div class="field"><label>Gross rate <output id="tk-o-gross">$2,850</output></label><input type="range" id="tk-gross" min="400" max="6000" step="25" value="2850" aria-label="Gross rate" /></div>
+            <div class="field"><label>Fuel price <output id="tk-o-fuel">$3.89/gal</output></label><input type="range" id="tk-fuel" min="2.50" max="6.00" step="0.01" value="3.89" aria-label="Fuel price" /></div>
+            <div class="field"><label>Driver % <output id="tk-o-pay">30%</output></label><input type="range" id="tk-pay" min="0" max="45" step="1" value="30" aria-label="Driver pay percent of gross" /></div>
+            <div class="tk-actions"><button type="button" class="btn btn-pale btn-sm" id="tk-reset">Reset</button></div>
           </div>
           <p class="small mt-s">Sample load, shown with the same costing model the live product uses.</p>
         </div>
@@ -1262,6 +1344,24 @@
           </ul>
         </div>
         <div class="vis anim" style="--T:11s">
+          <svg class="rt-svg" viewBox="0 0 560 132" role="img" aria-label="Route diagram: Load 890 runs out from Dallas to Houston netting plus $1,582, and backhaul 905 returns from Houston to Dallas netting plus $661.">
+            <path class="rt-path rt-out" pathLength="100" d="M62 66 C 190 8, 370 8, 498 66" />
+            <path class="rt-path rt-back" pathLength="100" d="M498 66 C 370 124, 190 124, 62 66" />
+            <polygon points="498,66 484,60 486,74" fill="#f0513a" />
+            <polygon points="62,66 76,60 74,74" fill="#0f2a4a" />
+            <circle cx="62" cy="66" r="7" fill="#0f2a4a" />
+            <circle cx="498" cy="66" r="7" fill="#fff" stroke="#0f2a4a" stroke-width="2.5" />
+            <text x="62" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="#0f2a4a">DAL</text>
+            <text x="498" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="#0f2a4a">HOU</text>
+            <g class="rt-lab rt-lab-out">
+              <text x="280" y="20" text-anchor="middle" font-size="11.5" fill="#41546d">OUT · #890</text>
+              <text x="280" y="38" text-anchor="middle" font-size="13" font-weight="600" fill="#1e7b34">net +$1,582</text>
+            </g>
+            <g class="rt-lab rt-lab-back">
+              <text x="280" y="106" text-anchor="middle" font-size="11.5" fill="#41546d">BACK · #905</text>
+              <text x="280" y="124" text-anchor="middle" font-size="13" font-weight="600" fill="#1e7b34">net +$661</text>
+            </g>
+          </svg>
           <div class="mock cyc" style="--d:0.01s">
             <div style="padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
               <div><div style="font-weight:800;color:var(--navy)">Outbound · #890 Dallas → Houston</div><div class="small">Gross $2,850 · 302 mi · Excellent</div></div>
@@ -1275,7 +1375,7 @@
               <span class="num" style="font-weight:600;color:var(--green);font-size:1.05rem">net +$661</span>
             </div>
           </div>
-          <div class="mock cyc" style="--d:0.12s;border-color:var(--coral);background:#fff">
+          <div class="mock cyc rt-total" style="--d:0.12s;border-color:var(--coral);background:#fff">
             <div style="padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
               <span style="font-weight:800;color:var(--navy)">Round-trip net · DAL ⇄ HOU</span>
               <span class="num rt-num" data-target="2243" style="font-weight:600;color:var(--green);font-size:1.3rem">+$2,243</span>
@@ -1311,7 +1411,7 @@
                 <span class="num" style="font-size:1.3rem;font-weight:600;color:var(--navy)">$2,850.00</span>
               </div>
               <div style="margin-top:14px;display:grid;gap:8px">
-                <div style="display:flex;justify-content:space-between;background:var(--green-soft);border:1px solid #bcd8ba;border-radius:8px;padding:10px 12px;font-size:.9rem"><span><b style="color:var(--navy)">Broker check — OTR Solutions</b></span><span class="num" style="color:var(--green);font-weight:600">APPROVED ✓</span></div>
+                <div class="inv-check-row" style="display:flex;justify-content:space-between;background:var(--green-soft);border:1px solid #bcd8ba;border-radius:8px;padding:10px 12px;font-size:.9rem"><span><b style="color:var(--navy)">Broker check — OTR Solutions</b></span><span class="num inv-approved" style="color:var(--green);font-weight:600">APPROVED ✓</span></div>
                 <div style="display:flex;justify-content:space-between;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;font-size:.9rem"><span>Factoring at 3%</span><span class="num">−$85.50</span></div>
                 <div style="display:flex;justify-content:space-between;background:var(--pale-3);border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;font-size:.9rem"><span>Net to you on submission</span><span class="num" style="font-weight:600;color:var(--navy)">$2,764.50</span></div>
               </div>
@@ -1340,26 +1440,27 @@
         </div>
         <div class="vis">
           <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
-            <div class="mock" style="width:230px;flex:none;border-radius:22px;overflow:hidden">
+            <div class="mock" style="width:230px;flex:none;border-radius:22px;overflow:hidden;position:relative">
               <div style="background:var(--navy);color:#fff;padding:12px 16px;font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.08em">MY LOAD — #890</div>
+              <span class="drv-stamp" hidden>Delivered</span>
               <div style="padding:16px">
                 <div style="font-weight:800;color:var(--navy)">Dallas, TX → Houston, TX</div>
-                <div class="small" style="margin-top:2px">Dry van · pickup today 14:00</div>
+                <div class="small drv-status" style="margin-top:2px">Dry van · pickup today 14:00</div>
                 <div style="border-top:1px dashed var(--line);margin-top:12px;padding-top:12px;display:grid;gap:7px;font-size:.9rem">
                   <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-soft)">Gross</span><span class="num" style="font-weight:600;color:var(--navy)">$2,850</span></div>
                   <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-soft)">My pay — 30%</span><span class="num" style="font-weight:600;color:var(--green)">$855.00</span></div>
                   <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-soft)">Miles</span><span class="num">302</span></div>
                 </div>
-                <div style="margin-top:14px;background:var(--coral);color:#fff;font-weight:700;text-align:center;border-radius:8px;padding:.6rem;font-size:.9rem">Confirm delivery</div>
+                <button type="button" class="drv-confirm">Confirm delivery</button>
               </div>
             </div>
             <div class="mock" style="flex:1;min-width:230px">
               <div class="mock-head"><span class="t">SETTLEMENT — WEEK 48</span><span class="r">Sample</span></div>
               <div class="ledger" style="border:0;box-shadow:none">
-                <div class="lrow"><span>Load #890 · DAL → HOU</span><span class="num">$855.00</span></div>
+                <div class="lrow"><span>Load #890 · DAL → HOU <span class="set-del-tag" hidden>· Delivered ✓</span></span><span class="num">$855.00</span></div>
                 <div class="lrow"><span>Load #905 · HOU → DAL</span><span class="num">$442.50</span></div>
                 <div class="lrow"><span>Fuel advances</span><span class="num">−$300.00</span></div>
-                <div class="lrow total"><span>Payable</span><span class="num">$997.50</span></div>
+                <div class="lrow total"><span>Payable</span><span class="num set-payable">$997.50</span></div>
               </div>
             </div>
           </div>
@@ -1548,11 +1649,11 @@
           <div class="mock">
             <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">IFTA — Q3 JURISDICTIONS</span><span class="r">Sample data</span></div>
             <div class="ledger" style="border:0;box-shadow:none">
-              <div class="lrow"><span>Texas</span><span class="num">8,412 mi · 1,402 gal</span></div>
-              <div class="lrow"><span>Oklahoma</span><span class="num">1,930 mi · 268 gal</span></div>
-              <div class="lrow"><span>New Mexico — weight-distance</span><span class="num">764 mi · permit ✓</span></div>
-              <div class="lrow"><span>Arkansas</span><span class="num">688 mi · 121 gal</span></div>
-              <div class="lrow"><span>Louisiana</span><span class="num">512 mi · 96 gal</span></div>
+              <div class="ifta-row"><div class="ifta-top"><span>Texas</span><span class="num"><span data-cu="8412" data-cu-kind="int">8,412</span> mi · <span data-cu="1402" data-cu-kind="int">1,402</span> gal</span></div><span class="ifta-bar"><i style="--w:100%"></i></span></div>
+              <div class="ifta-row"><div class="ifta-top"><span>Oklahoma</span><span class="num"><span data-cu="1930" data-cu-kind="int">1,930</span> mi · <span data-cu="268" data-cu-kind="int">268</span> gal</span></div><span class="ifta-bar"><i style="--w:23%"></i></span></div>
+              <div class="ifta-row"><div class="ifta-top"><span>New Mexico — weight-distance</span><span class="num"><span data-cu="764" data-cu-kind="int">764</span> mi · permit ✓</span></div><span class="ifta-bar"><i class="coral" style="--w:9%"></i></span></div>
+              <div class="ifta-row"><div class="ifta-top"><span>Arkansas</span><span class="num"><span data-cu="688" data-cu-kind="int">688</span> mi · <span data-cu="121" data-cu-kind="int">121</span> gal</span></div><span class="ifta-bar"><i style="--w:8%"></i></span></div>
+              <div class="ifta-row"><div class="ifta-top"><span>Louisiana</span><span class="num"><span data-cu="512" data-cu-kind="int">512</span> mi · <span data-cu="96" data-cu-kind="int">96</span> gal</span></div><span class="ifta-bar"><i style="--w:6%"></i></span></div>
               <div class="lrow total"><span>Return status</span><span class="num" style="color:var(--green)">Ready to file</span></div>
             </div>
           </div>
@@ -1581,12 +1682,12 @@
         <div class="vis">
           <div class="ledger">
             <div class="lhead"><b>P&amp;L — this month (sample)</b><span class="tagchip live">QuickBooks synced</span></div>
-            <div class="lrow"><span>Revenue</span><span class="num">$48,210</span></div>
-            <div class="lrow"><span>Fuel</span><span class="num">−$11,940</span></div>
-            <div class="lrow"><span>Driver pay</span><span class="num">−$14,463</span></div>
-            <div class="lrow"><span>Factoring</span><span class="num">−$1,446</span></div>
-            <div class="lrow"><span>Maintenance, insurance, tolls</span><span class="num">−$5,318</span></div>
-            <div class="lrow total"><span>Operating profit</span><span class="num" style="color:var(--green)">+$15,043</span></div>
+            <div class="lrow has-bar"><span>Revenue</span><span class="num">$48,210</span><span class="pl-bar"><i class="rev" style="--w:100%"></i></span></div>
+            <div class="lrow has-bar"><span>Fuel</span><span class="num">−$11,940</span><span class="pl-bar"><i style="--w:25%"></i></span></div>
+            <div class="lrow has-bar"><span>Driver pay</span><span class="num">−$14,463</span><span class="pl-bar"><i style="--w:30%"></i></span></div>
+            <div class="lrow has-bar"><span>Factoring</span><span class="num">−$1,446</span><span class="pl-bar"><i style="--w:3%"></i></span></div>
+            <div class="lrow has-bar"><span>Maintenance, insurance, tolls</span><span class="num">−$5,318</span><span class="pl-bar"><i style="--w:11%"></i></span></div>
+            <div class="lrow total"><span>Operating profit</span><span class="num" style="color:var(--green)" data-cu="15043" data-cu-kind="moneyplus">+$15,043</span></div>
             <div class="lrow"><span>Capital (CapEx) — memo only</span><span class="num">shown separately</span></div>
           </div>
         </div>
@@ -1831,8 +1932,8 @@
         <div class="vis">
           <div class="stats" style="grid-template-columns:1fr 1fr">
             <div class="stat"><b><em>$0</em></b><span>Starter — 1–2 trucks, core product, no expiry</span></div>
-            <div class="stat"><b>15 <em>Days</em></b><span>Trial — everything on, any fleet up to 50 trucks</span></div>
-            <div class="stat"><b>4 <em>Brackets</em></b><span>Paid plans by truck count: 3–10 · 11–25 · 26–50 · 50+</span></div>
+            <div class="stat"><b><span data-cu="15" data-cu-kind="int">15</span> <em>Days</em></b><span>Trial — everything on, any fleet up to 50 trucks</span></div>
+            <div class="stat"><b><span data-cu="4" data-cu-kind="int">4</span> <em>Brackets</em></b><span>Paid plans by truck count: 3–10 · 11–25 · 26–50 · 50+</span></div>
             <div class="stat"><b><em>$0</em> Extra</b><span>per user, per load, or per integration — ever</span></div>
           </div>
         </div>
@@ -1844,7 +1945,7 @@
   <div class="band band-white">
     <div class="wrap">
       <h2>Questions, answered straight</h2>
-      <div class="mt-m" style="max-width:860px">
+      <div class="mt-m faq-wrap" style="max-width:860px">
         <details class="faq"><summary>What exactly does TruMASO do?</summary><div class="a">It's a transportation management system (TMS) for carriers running 1–500+ trucks: a profit-ranked load board, dispatch, driver app, invoicing and factoring checks, IFTA and weight-distance tracking, settlements, an AI agent that answers calls and handles broker check calls 24/7, a Morning Brief that opens every day with the whole operation in five lines, a Fuel Finder that sends drivers to the cheapest diesel on their route at live prices, and a P&amp;L — in one system, fed by your own DAT, ELD, factoring, bank and QuickBooks accounts.</div></details>
         <details class="faq"><summary>How is the profit on a load calculated?</summary><div class="a">Gross minus the full cost of running it: fuel on total miles (loaded plus deadhead) at your price and the truck's MPG, driver pay on that driver's own basis (% of gross or per-mile), factoring at your rate, plus maintenance and insurance allocations and route tolls. The result is the net and a tier — Excellent, Good, Average, Loss, or Call for rate. Try it yourself in the evaluator above.</div></details>
         <details class="faq"><summary>What is the Break-Even Floor?</summary><div class="a">The exact gross below which a load loses money, shown in dollars and per mile on every load. Because driver pay and factoring are percentages, the floor solves for the rate where net hits exactly $0 — it's the number you negotiate with when a broker counters.</div></details>
@@ -6334,6 +6435,267 @@
   window.addEventListener('scroll', onScroll, { passive:true });
   window.addEventListener('resize', onScroll);
   lift();
+})();
+</script>
+<script>
+/* ---------- Home page: interactive product moments ----------
+   Everything here is scoped to #page-home. Sample figures in the markup
+   are the defaults; scripts only animate toward them or recompute the
+   Load #890 ticket from its own costing model (302 mi, 5.5 MPG, driver %
+   of gross, 3% factoring, $51.50 maintenance, $38 insurance, $24 tolls). */
+(function(){
+  var home = document.getElementById('page-home');
+  if(!home) return;
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HAS_IO = 'IntersectionObserver' in window;
+  function commas(n){ return Math.round(Math.abs(n)).toLocaleString('en-US'); }
+  function fmtCU(el, v){
+    var kind = el.getAttribute('data-cu-kind');
+    if(kind === 'net') return 'net ' + (v < 0 ? '−$' : '+$') + commas(v);
+    if(kind === 'moneyplus') return (v < 0 ? '−$' : '+$') + commas(v);
+    return commas(v);
+  }
+  function animateCU(el, target){
+    if(REDUCED){ el.textContent = fmtCU(el, target); return; }
+    var start = null;
+    function frame(ts){
+      if(!start) start = ts;
+      var p = Math.min(1, (ts - start) / 700);
+      var e = 1 - (1 - p) * (1 - p);
+      el.textContent = fmtCU(el, target * e);
+      if(p < 1) requestAnimationFrame(frame);
+      else el.textContent = fmtCU(el, target);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ----- count-ups: board nets, stats, IFTA figures, operating profit ----- */
+  var cuEls = Array.prototype.slice.call(home.querySelectorAll('[data-cu]'));
+  if(!REDUCED) cuEls.forEach(function(el){ el.textContent = fmtCU(el, 0); });
+  if(HAS_IO && !REDUCED){
+    var cuIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          animateCU(en.target, parseFloat(en.target.getAttribute('data-cu')));
+          cuIO.unobserve(en.target);
+        }
+      });
+    }, {threshold: 0.35});
+    cuEls.forEach(function(el){ cuIO.observe(el); });
+  }
+
+  /* ----- gentle scroll reveal, once, home sections only ----- */
+  var rvEls = Array.prototype.slice.call(home.querySelectorAll('.split, .stats, .cards5, .eval, .vs3, .cta-banner, .faq-wrap'));
+  rvEls.forEach(function(el){ el.classList.add('rv'); });
+  function reveal(el){
+    el.classList.add('in');
+    /* round-trip: once the legs have drawn, pulse the combined total */
+    var total = el.querySelector('.rt-total');
+    if(total && !REDUCED){
+      setTimeout(function(){
+        total.classList.remove('pill-pulse');
+        void total.offsetWidth;
+        total.classList.add('pill-pulse');
+      }, 1050);
+    }
+  }
+  if(!HAS_IO || REDUCED){ rvEls.forEach(reveal); }
+  else {
+    var rvIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ reveal(en.target); rvIO.unobserve(en.target); }
+      });
+    }, {threshold: 0.08, rootMargin: '0px 0px 60px 0px'});
+    rvEls.forEach(function(el){ rvIO.observe(el); });
+  }
+
+  /* ----- hero board: working tier / equipment filters ----- */
+  var board = document.getElementById('hero-board');
+  if(board){
+    var listEl = board.querySelector('.brow-list');
+    var emptyEl = board.querySelector('.brow-empty');
+    var state = {tier: 'all', equip: 'dryvan'};
+    var TIERMAP = {'tier-ex':'ex', 'tier-good':'good', 'tier-avg':'avg', 'tier-loss':'loss', 'tier-call':'call'};
+    function rowTier(r){
+      var dt = r.getAttribute('data-tier');
+      if(dt) return dt;
+      var t = r.querySelector('.tier');
+      if(t){ for(var k in TIERMAP){ if(t.classList.contains(k)) return TIERMAP[k]; } }
+      return 'call';
+    }
+    function rowEquip(r){ return r.getAttribute('data-equip') || 'dryvan'; }
+    function applyFilters(){
+      var visible = 0;
+      board.querySelectorAll('.brow').forEach(function(r){
+        var match = (state.tier === 'all' || rowTier(r) === state.tier) &&
+                    (state.equip === 'all' || rowEquip(r) === state.equip);
+        if(match){
+          visible++;
+          r.classList.remove('brow-gone');
+          void r.offsetWidth;
+          r.classList.remove('brow-hide');
+        } else {
+          r.classList.add('brow-hide');
+          setTimeout(function(){ if(r.classList.contains('brow-hide')) r.classList.add('brow-gone'); }, 260);
+        }
+      });
+      if(emptyEl) emptyEl.hidden = visible !== 0;
+      if(listEl) listEl.style.height = 'auto';
+    }
+    function setChip(group, btn){
+      group.querySelectorAll('button.chip').forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    var groups = board.querySelectorAll('.bf-group');
+    groups.forEach(function(group){
+      var kind = group.getAttribute('data-fgroup');
+      group.querySelectorAll('button.chip').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          setChip(group, btn);
+          state[kind] = kind === 'tier' ? btn.getAttribute('data-tier') : btn.getAttribute('data-equip');
+          applyFilters();
+        });
+      });
+    });
+    var resetBtn = board.querySelector('.brow-empty-reset');
+    if(resetBtn){
+      resetBtn.addEventListener('click', function(){
+        state.tier = 'all'; state.equip = 'dryvan';
+        groups.forEach(function(group){
+          var kind = group.getAttribute('data-fgroup');
+          var want = kind === 'tier' ? 'all' : 'dryvan';
+          group.querySelectorAll('button.chip').forEach(function(b){
+            var v = kind === 'tier' ? b.getAttribute('data-tier') : b.getAttribute('data-equip');
+            if(v === want) setChip(group, b);
+          });
+        });
+        applyFilters();
+      });
+    }
+    /* loads arriving from the live import simulation pick up the active filter */
+    if(listEl && 'MutationObserver' in window){
+      new MutationObserver(function(){ applyFilters(); }).observe(listEl, {childList: true});
+    }
+  }
+
+  /* ----- Load #890 ticket: live sliders on the board's costing model ----- */
+  var tkGross = document.getElementById('tk-gross'),
+      tkFuel = document.getElementById('tk-fuel'),
+      tkPay = document.getElementById('tk-pay');
+  if(tkGross && tkFuel && tkPay){
+    var MILES = 302, MPG = 5.5, FACT = 0.03, MAINT = 51.50, INS = 38.00, TOLLS = 24.00;
+    var oGross = document.getElementById('tk-o-gross'),
+        oFuel = document.getElementById('tk-o-fuel'),
+        oPay = document.getElementById('tk-o-pay');
+    var vGross = home.querySelector('.tk-gross'), vFuel = home.querySelector('.tk-fuel'),
+        vDriver = home.querySelector('.tk-driver'), vFact = home.querySelector('.tk-fact'),
+        vTotal = home.querySelector('.tk-total'), vNet = home.querySelector('.tk-net'),
+        vFloor = home.querySelector('.tk-floor'), vFloorMi = home.querySelector('.tk-floormi'),
+        vPct = home.querySelector('.tk-pct'), vTier = home.querySelector('.tk-tier');
+    function money(n, dec){
+      return '$' + n.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+    }
+    function runTk(){
+      var g = +tkGross.value, fp = +tkFuel.value, dp = +tkPay.value;
+      var fuel = Math.round(MILES / MPG * fp);
+      var driver = g * dp / 100;
+      var fact = g * FACT;
+      var total = fuel + driver + fact + MAINT + INS + TOLLS;
+      var net = g - total;
+      var fixed = fuel + MAINT + INS + TOLLS;
+      var floor = fixed / (1 - (dp + FACT * 100) / 100);
+      if(oGross) oGross.textContent = money(g, 0);
+      if(oFuel) oFuel.textContent = '$' + fp.toFixed(2) + '/gal';
+      if(oPay) oPay.textContent = dp + '%';
+      if(vGross) vGross.textContent = money(g, 2);
+      if(vFuel) vFuel.textContent = '−' + money(fuel, 2);
+      if(vDriver) vDriver.textContent = '−' + money(driver, 2);
+      if(vFact) vFact.textContent = '−' + money(fact, 2);
+      if(vTotal) vTotal.textContent = money(total, 2);
+      if(vNet){
+        vNet.textContent = (net < 0 ? '−$' : '+$') + Math.abs(net).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        vNet.style.color = net < 0 ? 'var(--loss)' : 'var(--green)';
+      }
+      if(vFloor) vFloor.textContent = money(Math.round(floor), 0);
+      if(vFloorMi) vFloorMi.textContent = '$' + (floor / MILES).toFixed(2) + '/mi';
+      if(vPct) vPct.textContent = dp + '%';
+      if(vTier){
+        var margin = g > 0 ? net / g : 0, tier, cls;
+        if(net < 0){ tier = 'Loss'; cls = 'tier-loss'; }
+        else if(margin >= 0.30){ tier = 'Excellent'; cls = 'tier-ex'; }
+        else if(margin >= 0.18){ tier = 'Good'; cls = 'tier-good'; }
+        else { tier = 'Average'; cls = 'tier-avg'; }
+        vTier.textContent = tier;
+        vTier.className = 'tier tk-tier ' + cls;
+      }
+    }
+    [tkGross, tkFuel, tkPay].forEach(function(inp){ inp.addEventListener('input', runTk); });
+    var tkReset = document.getElementById('tk-reset');
+    if(tkReset){
+      tkReset.addEventListener('click', function(){
+        tkGross.value = '2850'; tkFuel.value = '3.89'; tkPay.value = '30';
+        runTk();
+      });
+    }
+    runTk();
+  }
+
+  /* ----- invoicing: broker check stamps in as APPROVED on reveal ----- */
+  var invRow = home.querySelector('.inv-check-row');
+  if(invRow && HAS_IO && !REDUCED){
+    invRow.classList.add('inv-pre');
+    var invIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          invRow.classList.remove('inv-pre');
+          invRow.classList.add('inv-stamp');
+          invIO.disconnect();
+        }
+      });
+    }, {threshold: 0.4});
+    invIO.observe(invRow);
+  }
+
+  /* ----- driver app: Confirm delivery drives the settlement card ----- */
+  var drvBtn = home.querySelector('.drv-confirm');
+  if(drvBtn){
+    drvBtn.addEventListener('click', function(){
+      if(drvBtn.classList.contains('done')) return;
+      drvBtn.classList.add('done');
+      drvBtn.textContent = 'Delivered ✓';
+      drvBtn.disabled = true;
+      var stamp = home.querySelector('.drv-stamp');
+      if(stamp) stamp.hidden = false;
+      var status = home.querySelector('.drv-status');
+      if(status) status.textContent = 'Delivered · POD signed';
+      var tag = home.querySelector('.set-del-tag');
+      if(tag) tag.hidden = false;
+      var pay = home.querySelector('.set-payable');
+      if(pay){
+        var totalRow = pay.closest ? pay.closest('.lrow') : null;
+        if(totalRow){
+          totalRow.classList.remove('set-flash');
+          void totalRow.offsetWidth;
+          totalRow.classList.add('set-flash');
+        }
+        if(REDUCED){ pay.textContent = '$997.50'; return; }
+        var from = 142.50, to = 997.50, start = null;
+        function fr(ts){
+          if(!start) start = ts;
+          var p = Math.min(1, (ts - start) / 700);
+          var e = 1 - (1 - p) * (1 - p);
+          var v = from + (to - from) * e;
+          pay.textContent = '$' + v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+          if(p < 1) requestAnimationFrame(fr);
+          else pay.textContent = '$997.50';
+        }
+        requestAnimationFrame(fr);
+      }
+    });
+  }
 })();
 </script>
 </body>
