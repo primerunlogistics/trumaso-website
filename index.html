@@ -251,6 +251,13 @@
       .ledger .lrow.total span:first-child{color:var(--navy)}
       .ledger .lhead{padding:.85rem 1.1rem;border-bottom:2px solid var(--navy);display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
       .ledger .lhead b{font-size:1.02rem;color:var(--navy)}
+      /* Contact / fact ledgers: values that are links (email, phone,
+         sign-in) read as plain values, not underlined body links — the
+         default underline breaks up across @, dots and parentheses in
+         the mono face and looks broken. Keep them coral and tappable,
+         with a deeper coral on hover/focus instead of an underline. */
+      .ledger .lrow a{text-decoration:none}
+      .ledger .lrow a:hover,.ledger .lrow a:focus-visible{text-decoration:none;color:var(--coral-deep)}
       table.sheet{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:.95rem;border-radius:10px;overflow:hidden}
       table.sheet th,table.sheet td{padding:.72rem .9rem;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
       table.sheet thead th{background:var(--pale);color:var(--navy);font-weight:700;border-bottom:2px solid var(--blue);font-size:.9rem}
