@@ -613,62 +613,6 @@
       .mt-s{margin-top:14px}.mt-m{margin-top:26px}.mt-l{margin-top:44px}
       .note-strip{border:1px solid var(--line);background:var(--pale-3);padding:14px 18px;font-size:.92rem;color:var(--ink-soft);border-radius:10px}
       .intchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-
-      /* ---------- ELD provider showcase (homepage 5d) ---------- */
-      .eld-show{position:relative;max-width:620px;margin:0 auto;padding:100px 52px 0}
-      .eld-lines{position:absolute;left:0;top:0;width:100%;height:170px;z-index:0;pointer-events:none}
-      .eld-board{position:relative;z-index:2}
-      .eld-live-pill{margin-left:auto}
-      .eld-map{display:block;width:100%;height:auto}
-      .eld-trucks{border-top:1px solid var(--line-soft);padding:8px 16px 10px}
-      .eld-trow{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.9rem;color:var(--ink-soft)}
-      .eld-trow svg{flex:none}
-      .eld-trow b{color:var(--navy)}
-      .eld-badge{position:absolute;z-index:3;width:108px;height:108px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;padding:6px}
-      .eld-badge .bn{font-weight:800;color:var(--navy);font-size:1.02rem;line-height:1.1;letter-spacing:-.01em}
-      .eld-badge .bc{font-family:var(--mono);font-size:.53rem;font-weight:600;letter-spacing:.09em;color:var(--green)}
-      .eld-b-geotab{left:50%;top:2px;transform:translateX(-50%)}
-      .eld-b-samsara{left:0;top:196px}
-      .eld-b-motive{right:0;top:196px}
-      .eld-chip{position:relative;display:inline-flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 14px rgba(15,42,74,.08);padding:.5rem .95rem;font-weight:700;color:var(--navy);font-size:.85rem;white-space:nowrap;line-height:1.2}
-      .eld-chip.mono{font-family:var(--mono);font-weight:600;letter-spacing:.1em;font-size:.78rem}
-      .eld-chip.b8{font-weight:800}
-      .eld-chip.ls{letter-spacing:.07em}
-      .eld-chip.it{font-style:italic}
-      .eld-chip.ask{font-family:var(--mono);font-weight:600;font-size:.8rem;color:var(--coral-deep);border:1.5px dashed var(--coral);background:var(--pale-3);box-shadow:none}
-      .eld-p-net{position:absolute;z-index:3;left:2px;top:36px}
-      .eld-p-lytx{position:absolute;z-index:3;right:2px;top:36px}
-      .eld-p-isaac{position:absolute;z-index:3;left:0;top:318px}
-      .eld-more{z-index:2;margin:30px -28px 0}
-      .eld-mrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:30px}
-      .eld-mrow:first-of-type{margin-top:0}
-      .eld-mrow .eld-chip::before{content:"";position:absolute;left:50%;top:-17px;height:16px;border-left:1.5px dashed #b7c5d6}
-      .eld-mrow.r2{justify-content:space-between;padding:0 13%}
-      .eld-mrow.r3{justify-content:flex-end;gap:15%}
-      .eld-legend{margin:26px 0 0;text-align:center;font-size:.85rem;color:var(--ink-mute)}
-      .eld-legend .gd{color:var(--green)}
-      .eld-legend .od{color:#9fb0c3}
-      .eld-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 34px;margin-top:56px;border-top:1px solid var(--line);padding-top:32px}
-      .eld-ben{position:relative;margin:0;padding-left:1.7rem;color:var(--ink-soft)}
-      .eld-ben::before{content:"";position:absolute;left:0;top:.32rem;width:.85rem;height:.5rem;border-left:3px solid var(--coral);border-bottom:3px solid var(--coral);transform:rotate(-45deg)}
-      .eld-ben b{color:var(--navy)}
-      @media (max-width:640px){
-        .eld-show{padding:150px 6px 0}
-        .eld-lines{display:none}
-        .eld-badge{width:88px;height:88px}
-        .eld-badge .bn{font-size:.9rem}
-        .eld-badge .bc{font-size:.47rem}
-        .eld-b-geotab{top:52px}
-        .eld-b-samsara{top:262px}
-        .eld-b-motive{top:262px}
-        .eld-p-net{top:6px;left:2px}
-        .eld-p-lytx{top:6px;right:2px}
-        .eld-p-isaac{position:static}
-        .eld-more{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:24px 0 0}
-        .eld-mrow{display:contents}
-        .eld-mrow .eld-chip::before{display:none}
-        .eld-benefits{grid-template-columns:1fr}
-      }
       .prose p{color:var(--ink-soft);margin-top:14px;max-width:72ch}
       .prose h3{margin-top:30px}
       .prose ul,.prose ol{color:var(--ink-soft);max-width:72ch;margin-top:10px;padding-left:1.4rem}
@@ -1783,59 +1727,108 @@
             <li><b>Mileage feeds IFTA</b> as you run, not at quarter-end</li>
             <li><b>Your credentials, your data</b> — disconnect any time</li>
           </ul>
-          <p><b>Connected today:</b> Geotab, Motive and Samsara. <b>Also works with:</b> Verizon Connect, Omnitracs, Netradyne, Lytx, ISAAC, Garmin, Blue Ink Tech, Switchboard and EROAD — and more. If your fleet already runs it, ask us.</p>
+          <div class="intchips">
+            <span class="chip on">Geotab</span><span class="chip">Motive</span><span class="chip">Samsara</span><span class="chip">+ more per company</span>
+          </div>
           <div class="cta-row mt-m"><a class="btn btn-navy btn-sm" href="#/integrations">Integrations →</a></div>
         </div>
         <div class="vis">
-          <div class="eld-show">
-            <svg class="eld-lines" viewBox="0 0 620 170" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#b7c5d6" stroke-width="1.5" stroke-dasharray="4 4"><path d="M60 68 L150 106" vector-effect="non-scaling-stroke"/><path d="M310 118 L310 102" vector-effect="non-scaling-stroke"/><path d="M560 68 L470 106" vector-effect="non-scaling-stroke"/></g></svg>
-            <div class="eld-badge eld-b-geotab"><span class="bn">geotab</span><span class="bc">● CONNECTED</span></div>
-            <span class="eld-chip eld-p-net">Netradyne</span>
-            <span class="eld-chip eld-p-lytx">Lytx</span>
-            <div class="eld-badge eld-b-samsara"><span class="bn">samsara</span><span class="bc">● CONNECTED</span></div>
-            <div class="eld-badge eld-b-motive"><span class="bn">motive</span><span class="bc">● CONNECTED</span></div>
-            <div class="mock eld-board anim" role="img" aria-label="Live tracking board: a route map from Dallas to Houston with two trucks en route — Truck 101 has 7 hours 42 minutes of drive time left, Truck 102 has 5 hours 5 minutes. Around the board sit the ELD providers: Geotab, Samsara and Motive connected today; Netradyne, Lytx, ISAAC, Omnitracs, EROAD, Garmin, Blue Ink Tech, Switchboard and Verizon Connect also work with TruMASO.">
-              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">LIVE TRACKING</span><span class="tagchip live eld-live-pill">ELD LIVE</span></div>
-              <svg class="eld-map" viewBox="0 0 460 200" aria-hidden="true">
-                <rect width="460" height="200" fill="#edf1f7"/>
-                <g stroke="#d3dce8" stroke-width="1"><path d="M0 50 H460 M0 100 H460 M0 150 H460 M76 0 V200 M153 0 V200 M230 0 V200 M307 0 V200 M384 0 V200"/></g>
-                <path d="M215 46 C 184 86, 162 116, 148 152" fill="none" stroke="#efa08f" stroke-width="2.5" stroke-dasharray="6 5"/>
-                <path d="M215 46 C 262 84, 304 112, 348 146" fill="none" stroke="#f0513a" stroke-width="3"/>
-                <circle cx="215" cy="46" r="6" fill="#0f2a4a"/><circle cx="348" cy="146" r="6.5" fill="#f0513a" stroke="#0f2a4a" stroke-width="2"/><circle cx="148" cy="152" r="5.5" fill="#fff" stroke="#0f2a4a" stroke-width="2"/>
-                <g font-family="IBM Plex Mono" font-weight="600" fill="#0f2a4a"><text x="215" y="28" font-size="11.5" text-anchor="middle">DALLAS</text><text x="348" y="172" font-size="11.5" text-anchor="middle">HOUSTON</text><text x="148" y="176" font-size="11.5" text-anchor="middle">SAN ANTONIO</text></g>
-                <g transform="translate(174,102)">
-                  <circle class="pulsing" r="11" fill="rgba(240,81,58,.35)"/>
-                  <circle r="9" fill="#f0513a"/>
-                  <path d="M-6.4 2.7 V-3.6 H0.9 L4.5 0 V2.7 H3.1 A2.1 2.1 0 1 1 -1.1 2.7 H-2.4 A2.1 2.1 0 1 1 -6.4 2.7 Z" fill="#fff"/>
-                  <text y="-16" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#0f2a4a" text-anchor="middle">TRUCK 102</text>
-                </g>
-                <g transform="translate(283,98)">
-                  <circle class="pulsing" r="14" fill="rgba(240,81,58,.45)"/>
-                  <circle r="10.5" fill="#0f2a4a"/>
-                  <path d="M-7 3 V-4 H1 L5 0 V3 H3.4 A2.3 2.3 0 1 1 -1.2 3 H-2.6 A2.3 2.3 0 1 1 -7 3 Z" fill="#f0513a"/>
-                  <text y="-19" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#0f2a4a" text-anchor="middle">TRUCK 101 · I-45 S</text>
-                </g>
-              </svg>
-              <div class="eld-trucks">
-                <div class="eld-trow"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#dfe6f0" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#1e7b34" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="24" transform="rotate(-90 18 18)"/></svg><span><b>Truck 101</b> · drive left <b class="num">7h 42m</b></span></div>
-                <div class="eld-trow"><svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#dfe6f0" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#f0513a" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="51" transform="rotate(-90 18 18)"/></svg><span><b>Truck 102</b> · drive left <b class="num">5h 05m</b></span></div>
-              </div>
-              <div class="board-foot"><span>Truck 101 · Load #890 · ETA 19:40</span><span>ELD sync · live</span></div>
+          <div class="mock trk-map anim" style="--T:12s">
+            <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">DISPATCH — LIVE TRACKING</span></div>
+            <svg viewBox="0 0 460 240" width="100%" role="img" aria-label="Animated route map: truck markers move along routes from Dallas to Houston and Dallas to San Antonio, with pulsing live-position rings. An El Paso destination is flagged as a dead end. Fuel stops on the Dallas to Houston route show sample diesel prices — Pilot Flying J at Centerville is the lowest at $3.41 a gallon, Love's at Huntsville is $3.52, and TA at Houston is $3.57.">
+              <rect width="460" height="240" fill="#edf1f7"/>
+              <g stroke="#d3dce8" stroke-width="1"><path d="M0 60 H460 M0 120 H460 M0 180 H460 M80 0 V240 M170 0 V240 M260 0 V240 M350 0 V240"/></g>
+              <path class="trk-path" d="M110 52 C 170 90, 205 130, 262 178" fill="none" stroke="#f0513a" stroke-width="3"/>
+              <path class="trk-path" d="M110 52 C 70 110, 60 150, 92 196" fill="none" stroke="#efa08f" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <circle cx="110" cy="52" r="7" fill="#0f2a4a"/><circle cx="262" cy="178" r="7" fill="#f0513a" stroke="#0f2a4a" stroke-width="2"/>
+              <circle cx="92" cy="196" r="6" fill="#fff" stroke="#0f2a4a" stroke-width="2"/>
+              <g font-family="IBM Plex Mono" font-size="11.5" font-weight="600" fill="#0f2a4a"><text x="110" y="34" text-anchor="middle">DALLAS</text><text x="262" y="206" text-anchor="middle">HOUSTON</text><text x="92" y="222" text-anchor="middle">SAN ANTONIO</text></g>
+              <text x="392" y="52" font-family="IBM Plex Mono" font-size="10.5" fill="#b23a2a" font-weight="600" text-anchor="middle">EL PASO — DEAD END</text>
+              <circle cx="392" cy="66" r="5" fill="#b23a2a"/>
+              <path d="M262 178 C 310 140, 350 105, 388 72" fill="none" stroke="#b23a2a" stroke-width="2" stroke-dasharray="3 5"/>
+              <g class="cyc" style="--d:0.03s">
+                <rect x="292" y="136" width="128" height="21" rx="10.5" fill="#ffffff" stroke="#bcd8ba"/>
+                <circle cx="305" cy="146.5" r="4" fill="#1e7b34"/>
+                <text x="314" y="150" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#0f2a4a">HOUSTON · STRONG</text>
+                <circle cx="298" cy="166" r="3" fill="#1e7b34" class="pulsing"/>
+                <circle cx="313" cy="170" r="3" fill="#1e7b34" class="pulsing"/>
+                <circle cx="328" cy="164" r="3" fill="#1e7b34" class="pulsing"/>
+              </g>
+              <g class="cyc" style="--d:0.08s">
+                <rect x="120" y="172" width="132" height="21" rx="10.5" fill="#ffffff" stroke="#efa08f"/>
+                <circle cx="133" cy="182.5" r="4" fill="#f0513a"/>
+                <text x="142" y="186" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#0f2a4a">SAN ANTONIO · THIN</text>
+                <circle cx="128" cy="204" r="3" fill="#f0513a" opacity=".55"/>
+                <circle cx="142" cy="208" r="3" fill="#f0513a" opacity=".55"/>
+              </g>
+              <g class="cyc" style="--d:0.14s">
+                <rect x="316" y="80" width="136" height="21" rx="10.5" fill="#ffffff" stroke="#eec9c2"/>
+                <circle cx="329" cy="90.5" r="4" fill="#b23a2a"/>
+                <text x="338" y="94" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#0f2a4a">EL PASO · DEAD END</text>
+                <circle cx="330" cy="112" r="3" fill="#b23a2a" opacity=".3"/>
+                <circle cx="345" cy="116" r="3" fill="#b23a2a" opacity=".3"/>
+              </g>
+              <g class="cyc" style="--d:0.2s">
+                <rect x="6" y="90" width="168" height="31" rx="8" fill="#ffffff" stroke="#1e7b34" stroke-width="1.2"/>
+                <text x="16" y="103" font-family="IBM Plex Mono" font-size="8.5" font-weight="600" fill="#0f2a4a">Pilot Flying J · Centerville</text>
+                <text x="16" y="115" font-family="IBM Plex Mono" font-size="9" font-weight="700" fill="#1e7b34">$3.41/gal</text>
+                <rect x="72" y="106.5" width="38" height="11" rx="5.5" fill="#1e7b34"/>
+                <text x="91" y="114.5" font-family="IBM Plex Mono" font-size="7" font-weight="700" letter-spacing=".05em" fill="#ffffff" text-anchor="middle">LOWEST</text>
+                <circle class="pulsing" cx="180" cy="105" r="11" fill="rgba(30,123,52,.3)"/>
+                <circle cx="180" cy="105" r="6.5" fill="#1e7b34" stroke="#ffffff" stroke-width="2"/>
+                <path d="M177.8 107.6 V102.4 H181 V107.6 M181 104 L182.4 105.2 V107.6" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="178.6" y="103.4" width="1.8" height="1.5" fill="#ffffff"/>
+              </g>
+              <g class="cyc" style="--d:0.28s">
+                <rect x="224" y="104" width="122" height="31" rx="8" fill="#ffffff" stroke="#c4cfdd"/>
+                <text x="234" y="117" font-family="IBM Plex Mono" font-size="8.5" font-weight="600" fill="#0f2a4a">Love's · Huntsville</text>
+                <text x="234" y="129" font-family="IBM Plex Mono" font-size="9" font-weight="700" fill="#5b6b80">$3.52/gal</text>
+                <circle cx="212.5" cy="134" r="6" fill="#0f2a4a" stroke="#ffffff" stroke-width="2"/>
+                <path d="M210.5 136.4 V131.6 H213.3 V136.4 M213.3 132.8 L214.7 134 V136.4" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="211.1" y="132.5" width="1.6" height="1.3" fill="#ffffff"/>
+              </g>
+              <g class="cyc" style="--d:0.36s">
+                <rect x="96" y="138" width="108" height="31" rx="8" fill="#ffffff" stroke="#c4cfdd"/>
+                <text x="106" y="151" font-family="IBM Plex Mono" font-size="8.5" font-weight="600" fill="#0f2a4a">TA · Houston</text>
+                <text x="106" y="163" font-family="IBM Plex Mono" font-size="9" font-weight="700" fill="#5b6b80">$3.57/gal</text>
+                <path d="M204 155 L238 162.5" stroke="#c4cfdd" stroke-width="1.2"/>
+                <circle cx="245.5" cy="164" r="6" fill="#0f2a4a" stroke="#ffffff" stroke-width="2"/>
+                <path d="M243.5 166.4 V161.6 H246.3 V166.4 M246.3 162.8 L247.7 164 V166.4" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="244.1" y="162.5" width="1.6" height="1.3" fill="#ffffff"/>
+              </g>
+              <g class="trk" transform="translate(180,105)">
+                <circle class="pulsing" r="15" fill="rgba(240,81,58,.45)"/>
+                <circle r="11" fill="#0f2a4a"/>
+                <path d="M-7 3 V-4 H1 L5 0 V3 H3.4 A2.3 2.3 0 1 1 -1.2 3 H-2.6 A2.3 2.3 0 1 1 -7 3 Z" fill="#f0513a"/>
+                <text y="-19" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#0f2a4a" text-anchor="middle">TRUCK 101 · I-45 S</text>
+              </g>
+              <g class="trk" transform="translate(74,128)">
+                <circle class="pulsing" r="13" fill="rgba(240,81,58,.35)"/>
+                <circle r="10" fill="#f0513a"/>
+                <path d="M-6.4 2.7 V-3.6 H0.9 L4.5 0 V2.7 H3.1 A2.1 2.1 0 1 1 -1.1 2.7 H-2.4 A2.1 2.1 0 1 1 -6.4 2.7 Z" fill="#fff"/>
+                <text y="-17" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#0f2a4a" text-anchor="middle">TRUCK 102</text>
+              </g>
+            </svg>
+            <div class="board-foot foot-navy"><span>Truck 101 · on Load #890 · ETA 19:40</span><span class="trk-upd">ELD sync · live</span><span class="trk-fuel-line" style="flex-basis:100%;color:var(--green);font-weight:600">Cheapest fuel on this route · Pilot Flying J, Centerville · $3.41/gal</span></div>
+            <div style="display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-top:1px solid var(--line-soft);background:#fff;border-radius:0 0 12px 12px">
+              <span style="display:inline-flex;align-items:center;gap:9px;font-size:.85rem;color:var(--ink-soft)">
+                <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#dfe6f0" stroke-width="4"/><circle class="hosfg" cx="18" cy="18" r="15" fill="none" stroke="#1e7b34" stroke-width="4" stroke-linecap="round"/></svg>
+                <span><b style="color:var(--navy)">Truck 101</b> · drive left <b class="num" style="color:var(--navy)">7h 42m</b></span>
+              </span>
+              <span style="display:inline-flex;align-items:center;gap:9px;font-size:.85rem;color:var(--ink-soft)">
+                <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#dfe6f0" stroke-width="4"/><circle class="hosfg" style="animation-delay:-6s" cx="18" cy="18" r="15" fill="none" stroke="#f0513a" stroke-width="4" stroke-linecap="round"/></svg>
+                <span><b style="color:var(--navy)">Truck 102</b> · drive left <b class="num" style="color:var(--navy)">5h 05m</b></span>
+              </span>
+              <span class="small">HOS rings drain with the clock and refill at reset — fed by the same ELD sync.</span>
             </div>
-            <div class="eld-more">
-              <span class="eld-chip mono eld-p-isaac">ISAAC</span>
-              <div class="eld-mrow"><span class="eld-chip it">omnitracs</span><span class="eld-chip ask">+ more — ask us</span><span class="eld-chip">Verizon Connect</span></div>
-              <div class="eld-mrow r2"><span class="eld-chip b8 ls">EROAD</span><span class="eld-chip b8 ls">GARMIN</span></div>
-              <div class="eld-mrow r3"><span class="eld-chip">Blue Ink Tech</span><span class="eld-chip">switchboard</span></div>
-            </div>
-            <p class="eld-legend"><span class="gd">●</span> Connected today · <span class="od">○</span> Works with TruMASO</p>
+            <span class="pill trk-toast" style="right:14px;top:54px"><span class="dot" style="background:var(--green)"></span>Live tracking update sent <small>· Truck 101 · I-45 S</small></span>
           </div>
         </div>
       </div>
-      <div class="eld-benefits">
-        <p class="eld-ben"><b>Real-time truck locations on the board —</b> each truck's position sits next to the load it's running</p>
-        <p class="eld-ben"><b>Check calls answered from live position —</b> the board already knows where every truck is</p>
-        <p class="eld-ben"><b>HOS hours beside the load —</b> drive time left for each truck, fed by the same ELD sync</p>
+      <div class="cards3 mt-l">
+        <div class="bcard"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18.4S4.2 13.3 4.2 9.4a5.8 5.8 0 1 1 11.6 0C15.8 13.3 10 18.4 10 18.4Z" fill="none" stroke="#0f2a4a" stroke-width="2"/><circle cx="10" cy="9.4" r="2.3" fill="#f0513a"/></svg></div><h3>Real-time truck locations on the board</h3><p>Each truck's position sits next to the load it's running</p></div>
+        <div class="bcard"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.6 2.8h2.9l1.2 3.9-2 1.7a12.6 12.6 0 0 0 4.9 4.9l1.7-2 3.9 1.2v2.9a2 2 0 0 1-2.1 2A16.8 16.8 0 0 1 2.6 4.9a2 2 0 0 1 2-2.1Z" fill="none" stroke="#0f2a4a" stroke-width="2" stroke-linejoin="round"/><path d="M12.8 2.6a5.2 5.2 0 0 1 4.6 4.6" fill="none" stroke="#f0513a" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Check calls answered from live position</h3><p>The board already knows where every truck is</p></div>
+        <div class="bcard"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#0f2a4a" stroke-width="2"/><path d="M10 6v4l3 2" stroke="#f0513a" stroke-width="2" fill="none"/></svg></div><h3>HOS hours beside the load</h3><p>Drive time left for each truck, fed by the same ELD sync</p></div>
       </div>
     </div>
   </div>
