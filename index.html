@@ -24,7 +24,7 @@
       "description": "Transportation management system (TMS) for US trucking carriers (1–500+ trucks). Profit-ranked loads, break-even floor, dispatch, IFTA, invoicing, factoring checks and per-company integrations.",
       "offers": [
         { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free tier for fleets up to 2 trucks" },
-        { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "15-day free trial, full features" }
+        { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "15-day free trial of the Gold tier" }
       ],
       "author": { "@type": "Organization", "name": "TruMASO" }
     }
@@ -478,6 +478,50 @@
       .get{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-align:left;box-shadow:var(--shadow)}
       .get b{display:block;color:var(--navy);font-size:.95rem}
       .get span{font-size:.85rem;color:var(--ink-soft)}
+
+      /* ---------- four-tier pricing component (homepage band + pricing page) ---------- */
+      .tier-sub{font-size:1.08rem;color:var(--ink-soft);max-width:72ch;margin-top:16px}
+      .pricing-h{margin-top:16px}
+      .pricing-h span{display:block}
+      @media (min-width:1024px){
+        .pricing-sub{max-width:none;font-size:.96rem;white-space:nowrap}
+      }
+      .pricing-comp{margin-top:24px}
+      .bill-toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+      .bill-toggle .bt-opt{border:0;background:transparent;font-family:var(--sans);font-weight:700;font-size:.95rem;color:var(--ink-soft);padding:.45rem 1.15rem;border-radius:999px;cursor:pointer;min-height:2.4rem}
+      .bill-toggle .bt-opt.on{background:var(--navy);color:#fff}
+      .bill-toggle .bt-save{color:var(--coral)}
+      .bill-toggle .bt-opt.on .bt-save{color:#ffb3a6}
+      .tier-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+      .tier-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 22px 24px;display:flex;flex-direction:column;position:relative}
+      .tier-card.hot{border:2px solid var(--coral);box-shadow:var(--shadow)}
+      .tpop{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.34rem .85rem;border-radius:999px;white-space:nowrap}
+      .tname{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+      .tprice{font-size:2.35rem;font-weight:800;letter-spacing:-.02em;color:var(--navy);margin:10px 0 0;line-height:1.05}
+      .tprice .tper{font-size:.92rem;font-weight:600;color:var(--ink-mute);letter-spacing:0}
+      .bill-note{font-size:.8rem;color:var(--ink-mute);margin-top:3px;visibility:hidden}
+      .pricing-comp.is-annual .bill-note{visibility:visible}
+      .ttag{font-size:.93rem;color:var(--ink-soft);margin-top:6px}
+      .tblk{border-top:1px solid var(--line-soft);margin-top:18px;padding-top:14px}
+      .tblk:last-of-type{margin-bottom:22px}
+      .tblk h4{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin:0 0 6px}
+      .tblk ul{list-style:none;margin:0;padding:0;font-size:.92rem}
+      .tblk ul li{padding:.3rem 0 .3rem 1.3rem;position:relative;color:var(--ink-soft)}
+      .tblk ul li::before{content:"✓";position:absolute;left:0;color:var(--coral);font-weight:700}
+      .tblk .notincl{color:var(--ink-mute);font-size:.92rem}
+      .tier-card .tbtn{margin-top:auto;width:100%}
+      .addon-strip{margin-top:24px;background:var(--navy);border-radius:14px;padding:26px 28px;display:flex;gap:26px;align-items:center;justify-content:space-between}
+      .addon-strip .a-eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ffb3a6}
+      .addon-strip h3{color:#fff;font-size:1.35rem;margin:7px 0 6px}
+      .addon-strip p{color:#c7d3e4;font-size:.95rem;max-width:64ch}
+      .addon-price{flex:none;text-align:right}
+      .addon-price b{display:block;color:#fff;font-size:2.1rem;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+      .addon-price b .ap-per{font-size:1rem;font-weight:600}
+      .addon-price .ap-sub{display:block;color:#9fb2c9;font-size:.85rem;margin-top:4px}
+      .fleet-line{text-align:center;margin-top:22px;color:var(--ink-soft)}
+      .fleet-line b{color:var(--navy)}
+      @media (max-width:1020px){.tier-grid{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:640px){.tier-grid{grid-template-columns:1fr}.addon-strip{flex-direction:column;align-items:flex-start}.addon-price{text-align:left}}
 
       /* ---------- tile hover effects (site-wide) ---------- */
       /* Every card/tile on the site responds to hover with a minimal
@@ -1372,7 +1416,7 @@
             <a class="btn btn-coral" href="#/trial">Start free — 15-day trial</a>
             <a class="btn btn-pale" href="#/profitability">See how it works →</a>
           </div>
-          <p class="hero-note">Full features for 15 days · free forever for fleets up to 2 trucks · no card to start</p>
+          <p class="hero-note">The Gold tier for 15 days · free forever for fleets up to 2 trucks · no card to start</p>
         </div>
         <div>
           <div class="stack hero-vis">
@@ -1437,10 +1481,10 @@
   <div class="band-white" style="padding:6px 0 10px">
     <div class="wrap">
       <div class="stats">
-        <div class="stat"><b><span data-cu="15" data-cu-kind="int">15</span> <em>Days</em></b><span>free trial — every feature switched on, your real loads</span></div>
+        <div class="stat"><b><span data-cu="15" data-cu-kind="int">15</span> <em>Days</em></b><span>free trial of Gold — the full Gold tier, your real loads</span></div>
         <div class="stat"><b><em>$0</em></b><span>for fleets up to 2 trucks — core product, no expiry</span></div>
         <div class="stat"><b>1–500+ <em>Trucks</em></b><span>the fleet size TruMASO is built and priced for</span></div>
-        <div class="stat"><b><em>No</em> Per-User Fees</b><span>owners, dispatchers, office and drivers all included</span></div>
+        <div class="stat"><b><em>No</em> Per-User Fees</b><span>staff logins by tier: 2 · 5 · 10 · unlimited</span></div>
       </div>
     </div>
   </div>
@@ -2165,8 +2209,8 @@
             <li><b>Every load ranked Excellent → Loss</b> before you book</li>
             <li><b>Break-Even Floor</b> on every load, in $ and $/mile</li>
             <li><b>Destination Outlook + Round-Trip Profit</b> on the board</li>
-            <li><b>Free up to 2 trucks</b>, 15-day full trial, per-truck pricing</li>
-            <li><b>Unlimited users</b> — the whole office included</li>
+            <li><b>Free up to 2 trucks</b> · 15-day Gold trial · four tiers, priced per truck</li>
+            <li><b>No per-user fees</b> — staff logins by tier: 2 on Bronze, 5 on Silver, 10 on Gold, unlimited on Platinum</li>
           </ul>
           <div class="cta-row mt-m"><a class="btn btn-coral btn-sm" href="#/trial">Start the trial</a><a class="btn btn-line btn-sm" href="#/compare">Full comparisons →</a></div>
         </div>
@@ -2185,24 +2229,147 @@
     </div>
   </section>
 
-  <!-- 9. PRICING PREVIEW -->
+  <!-- 9. PRICING -->
   <div class="band band-pale3">
     <div class="wrap">
-      <div class="split" style="align-items:center">
-        <div class="txt">
-          <span class="eyebrow blue">Pricing</span>
-          <h2 class="mt-s">Priced by the truck. Printed on the page.</h2>
-          <p>Most TMS vendors make you sit through a demo to learn what they cost. Our model fits in one line: <b>free for fleets up to 2 trucks, a 15-day full-feature trial for everyone, then per-truck pricing</b> in four brackets — 3–10, 11–25, 26–50, 50+ trucks. Never per load, never per user.</p>
-          <div class="cta-row mt-m"><a class="btn btn-navy" href="#/pricing">See pricing</a><a class="btn btn-pale" href="#/compare">Compare the models →</a></div>
+      <span class="eyebrow"><span style="color:#F0513A">TruMASO</span> · Pricing</span>
+      <h2 class="pricing-h"><span>More power per dollar than any TMS in its class.</span><span>The TMS that pays for itself.</span></h2>
+      <p class="tier-sub pricing-sub">Four tiers. No per-user fees, no per-load fees, no quote required. Pick the tier that matches how you run — change it any time.</p>
+      <div class="pricing-comp">
+        <div class="bill-toggle" role="group" aria-label="Billing period">
+          <button type="button" class="bt-opt on" data-period="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="bt-opt" data-period="annual" aria-pressed="false">Annual <span class="bt-save">−10%</span></button>
         </div>
-        <div class="vis">
-          <div class="stats" style="grid-template-columns:1fr 1fr">
-            <div class="stat"><b><em>$0</em></b><span>Starter — 1–2 trucks, core product, no expiry</span></div>
-            <div class="stat"><b><span data-cu="15" data-cu-kind="int">15</span> <em>Days</em></b><span>Trial — everything on, any fleet up to 50 trucks</span></div>
-            <div class="stat"><b><span data-cu="4" data-cu-kind="int">4</span> <em>Brackets</em></b><span>Paid plans by truck count: 3–10 · 11–25 · 26–50 · 50+</span></div>
-            <div class="stat"><b><em>$0</em> Extra</b><span>per user, per load, or per integration — ever</span></div>
+        <div class="tier-grid">
+          <div class="tier-card">
+            <span class="tname">Bronze</span>
+            <div class="tprice">Free</div>
+            <p class="ttag">The starter TMS for 1–2 trucks.</p>
+            <div class="tblk">
+              <h4>Core TMS</h4>
+              <ul>
+                <li>Dispatch board &amp; loads</li>
+                <li>Invoicing (TruMASO-branded)</li>
+                <li>Driver settlements</li>
+                <li>Driver app</li>
+                <li>P&amp;L dashboard</li>
+                <li>Document vault</li>
+                <li>2 staff logins</li>
+              </ul>
+            </div>
+            <div class="tblk">
+              <h4>Connected Operations</h4>
+              <p class="notincl">— Not included</p>
+            </div>
+            <div class="tblk">
+              <h4>AI &amp; Back Office</h4>
+              <p class="notincl">— Not included</p>
+            </div>
+            <a class="btn btn-navy tbtn" href="#/trial">Start free</a>
+          </div>
+          <div class="tier-card">
+            <span class="tname">Silver</span>
+            <div class="tprice"><span class="tamt" data-m="$15" data-a="$13.50">$15</span> <span class="tper">/ truck / mo</span></div>
+            <p class="bill-note">Billed annually</p>
+            <p class="ttag">Everything in Bronze, connected to the real world.</p>
+            <div class="tblk">
+              <h4>Everything in Bronze</h4>
+              <ul>
+                <li>Everything in Bronze</li>
+                <li>5 staff logins</li>
+              </ul>
+            </div>
+            <div class="tblk">
+              <h4>Connected Operations</h4>
+              <ul>
+                <li>ELD &amp; live tracking</li>
+                <li>DAT load pulls</li>
+                <li>Fuel Finder &amp; live map</li>
+                <li>IFTA reports</li>
+              </ul>
+            </div>
+            <div class="tblk">
+              <h4>Fleet Upkeep</h4>
+              <ul>
+                <li>Inspections &amp; maintenance</li>
+                <li>Compliance &amp; expiry tracking</li>
+              </ul>
+            </div>
+            <a class="btn btn-navy tbtn" href="#/trial">Start 15-day trial</a>
+          </div>
+          <div class="tier-card hot">
+            <span class="tpop">Most Popular</span>
+            <span class="tname">Gold</span>
+            <div class="tprice"><span class="tamt" data-m="$20" data-a="$18">$20</span> <span class="tper">/ truck / mo</span></div>
+            <p class="bill-note">Billed annually</p>
+            <p class="ttag">Everything in Silver, plus the AI tools on your own data.</p>
+            <div class="tblk">
+              <h4>Everything in Silver</h4>
+              <ul>
+                <li>Everything in Silver</li>
+                <li>10 staff logins</li>
+              </ul>
+            </div>
+            <div class="tblk">
+              <h4>TruMASO AI — Works on Its Own</h4>
+              <ul>
+                <li>Loads evaluated &amp; ranked before you look</li>
+                <li>Fuel stops planned on every route</li>
+                <li>Receipts read &amp; filed by themselves</li>
+                <li>Your Morning Brief, ready before you are</li>
+                <li>Ask the AI Assistant — it knows your numbers</li>
+              </ul>
+            </div>
+            <div class="tblk">
+              <h4>Back Office</h4>
+              <ul>
+                <li>E-signatures</li>
+                <li>QuickBooks sync</li>
+                <li>Cash Radar · claims &amp; tolls</li>
+              </ul>
+            </div>
+            <div class="tblk">
+              <h4>HR &amp; Onboarding</h4>
+              <ul>
+                <li>People, offer letters &amp; hiring</li>
+              </ul>
+            </div>
+            <a class="btn btn-coral tbtn" href="#/trial">Start 15-day trial</a>
+          </div>
+          <div class="tier-card">
+            <span class="tname">Platinum</span>
+            <div class="tprice"><span class="tamt" data-m="$25" data-a="$22.50">$25</span> <span class="tper">/ truck / mo</span></div>
+            <p class="bill-note">Billed annually</p>
+            <p class="ttag">Everything in Gold, with us in your corner.</p>
+            <div class="tblk">
+              <h4>Everything in Gold, Plus</h4>
+              <ul>
+                <li>Timesheets, payroll &amp; leave</li>
+                <li>White-label branding — invoices + portal</li>
+                <li>Unlimited staff logins</li>
+                <li>Larger AI allowance</li>
+              </ul>
+            </div>
+            <div class="tblk">
+              <h4>Service</h4>
+              <ul>
+                <li>Priority support</li>
+                <li>White-glove onboarding</li>
+                <li>Data migration included</li>
+              </ul>
+            </div>
+            <a class="btn btn-navy tbtn" href="#/trial">Start 15-day trial</a>
           </div>
         </div>
+        <div class="addon-strip">
+          <div class="addon-txt">
+            <span class="a-eyebrow">Add-on · Any Tier</span>
+            <h3>AI Voice Agent</h3>
+            <p>Your AI agent answers your phones on your own number — ported or new. 300 minutes included as a hard cap; buy prepaid top-ups to keep it answering. No automatic overage, ever.</p>
+          </div>
+          <div class="addon-price"><b>$19<span class="ap-per">/mo</span></b><span class="ap-sub">per company · 300 min incl.</span></div>
+        </div>
+        <p class="fleet-line"><b>50+ trucks?</b> Talk to us — custom pricing for larger fleets.</p>
       </div>
     </div>
   </div>
@@ -2215,8 +2382,8 @@
         <details class="faq"><summary>What exactly does TruMASO do?</summary><div class="a">It's a transportation management system (TMS) for carriers running 1–500+ trucks: a profit-ranked load board, dispatch, driver app, invoicing and factoring checks, IFTA and weight-distance tracking, settlements, an AI agent that answers calls and handles broker check calls 24/7, a Morning Brief that opens every day with the whole operation in five lines, a Fuel Finder that sends drivers to the cheapest diesel on their route at live prices, and a P&amp;L — in one system, fed by your own DAT, ELD, factoring, bank and QuickBooks accounts.</div></details>
         <details class="faq"><summary>How is the profit on a load calculated?</summary><div class="a">Gross minus the full cost of running it: fuel on total miles (loaded plus deadhead) at your price and the truck's MPG, driver pay on that driver's own basis (% of gross or per-mile), factoring at your rate, plus maintenance and insurance allocations and route tolls. The result is the net and a tier — Excellent, Good, Average, Loss, or Call for rate. Try it yourself in the evaluator above.</div></details>
         <details class="faq"><summary>What is the Break-Even Floor?</summary><div class="a">The exact gross below which a load loses money, shown in dollars and per mile on every load. Because driver pay and factoring are percentages, the floor solves for the rate where net hits exactly $0 — it's the number you negotiate with when a broker counters.</div></details>
-        <details class="faq"><summary>Is the free tier actually usable, or a demo in disguise?</summary><div class="a">Usable. Up to 2 trucks you get the working core — loads, dispatch, expenses, invoicing, driver view — with no expiry date. What the free tier holds back is the intelligence layer (profit ranking, Break-Even Floor, Destination Outlook) and integrations. A 2-truck owner-operator can run on it; a growing fleet will want the rest, which is the point.</div></details>
-        <details class="faq"><summary>What happens when my 15-day trial ends?</summary><div class="a">Your data stays put. Fleets of 1–2 trucks drop to the free tier; larger fleets pick a paid bracket by truck count, with the exact price confirmed in writing before you pay anything. Nothing is deleted for not paying, and nobody calls you at 9pm to "check in."</div></details>
+        <details class="faq"><summary>Is the free tier actually usable, or a demo in disguise?</summary><div class="a">Usable. Up to 2 trucks you get the working core — loads, dispatch, expenses, invoicing, driver view — with no expiry date. What it holds back is the connected layer — ELD &amp; live tracking, DAT load pulls, Fuel Finder and IFTA reports (that's Silver) — and the AI tools and back office (that's Gold). A 2-truck owner-operator can run on it; a growing fleet will want the rest, which is the point.</div></details>
+        <details class="faq"><summary>What happens when my 15-day trial ends?</summary><div class="a">Your data stays put. Fleets of 1–2 trucks drop to the free tier; larger fleets pick the tier that matches how they run — Silver, Gold or Platinum — and can change it any time. Nothing is deleted for not paying, and nobody calls you at 9pm to "check in."</div></details>
         <details class="faq"><summary>Do drivers see my profit?</summary><div class="a">No. The driver view shows the load, the gross, and the driver's own pay — never your net, your floor, or your margins. Profit is office-only, by design.</div></details>
         <details class="faq"><summary>Can I move my data from my current system?</summary><div class="a">Yes. The CSV import wizard has ready-made column mappings for Truckbase, ezLoads, TruckLogics, Tailwind and McLeod exports — trucks, trailers, drivers, brokers and load history — with a preview before anything saves. And you can export your data back out any time; it's yours.</div></details>
         <details class="faq"><summary>How does Fuel Finder get live diesel prices?</summary><div class="a">TruMASO pulls station diesel prices continuously from fuel-price data feeds, layers your own fuel-card network's prices and discounts on top, and ranks the stops along each load's route by true cost — price after discount, plus what the detour burns, filtered by the truck's tank range and the driver's hours. The driver gets one clear instruction in the app; dispatch sees the same stop and the saving on the load card. Every price is timestamped, and stale prices are labelled with their age. See the <a href="#/fuel-finder">Fuel Finder page</a>.</div></details>
@@ -2230,7 +2397,7 @@
     <div class="wrap">
       <div class="cta-banner">
         <h2>Trucking is hard work. Let TruMASO make the numbers simple.</h2>
-        <p>Fifteen days, everything on, your real loads. If the profit board doesn't change how you book freight, don't pay us.</p>
+        <p>Fifteen days of Gold, your real loads. If the profit board doesn't change how you book freight, don't pay us.</p>
         <div class="cta-row">
           <a class="btn btn-coral" href="#/trial">Start the 15-day free trial</a>
           <a class="btn btn-line" href="https://calendly.com/trumaso/30min">Book a 30-min demo</a>
@@ -2399,7 +2566,7 @@
       <h2 class="mt-l">Dispatch questions</h2>
       <div class="mt-m" style="max-width:860px">
         <details class="faq"><summary>Do I need a DAT account?</summary><div class="a">To pull DAT loads automatically, yes — yours. TruMASO connects your own DAT account; loads you enter from rate cons or by hand are costed exactly the same way.</div></details>
-        <details class="faq"><summary>Can two dispatchers work the same board?</summary><div class="a">Yes — users are unlimited and included. Everyone works the same live board, and per-truck suggestions keep two dispatchers from promising the same truck twice.</div></details>
+        <details class="faq"><summary>Can two dispatchers work the same board?</summary><div class="a">Yes — there's no per-user fee, and staff logins run by tier: 2 on Bronze, 5 on Silver, 10 on Gold, unlimited on Platinum. Everyone works the same live board, and per-truck suggestions keep two dispatchers from promising the same truck twice.</div></details>
         <details class="faq"><summary>What if a load has no rate posted?</summary><div class="a">It lands as "Call for rate" with its Break-Even Floor already calculated — so whoever makes the call knows the number to ask for before dialing.</div></details>
       </div>
 
@@ -2896,7 +3063,7 @@
 
       <div class="cta-banner mt-l">
         <h2>Run your next ten loads through the evaluator first.</h2>
-        <p>Fifteen days, everything on. Bring one of your own loads and cost it with us, free.</p>
+        <p>Fifteen days of Gold. Bring one of your own loads and cost it with us, free.</p>
         <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/pricing">See pricing</a></div>
       </div>
     </div>
@@ -4555,55 +4722,147 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="resources"><span class="page-back-arrow" aria-hidden="true">←</span> Resources</a>
       <span class="eyebrow">Pricing</span>
-      <h1 style="margin-top:16px">Priced by the truck. Printed on the page.</h1>
-      <p class="lede">Most TMS vendors make you sit through a demo to learn what they cost. We think that's backwards. Here's the whole model: a real free tier, a real trial, and paid plans that scale with your truck count — your bill changes when you buy a truck, not when freight gets good.</p>
+      <p class="lede" style="margin-top:16px">Most TMS vendors make you sit through a demo to learn what they cost. We think that's backwards. Here's the whole model, printed in full: four tiers — pick the one that matches how you run, and change it any time — a real free tier, and a 15-day trial of Gold. Your bill changes when you buy a truck, not when freight gets good.</p>
     </div>
   </div>
   <div class="band band-white">
     <div class="wrap">
-      <div class="price-grid">
-        <div class="pcol">
-          <span class="pname">Starter — free</span>
-          <div class="price">$0</div>
-          <div class="per">1–2 trucks · no time limit · no card</div>
-          <ul>
-            <li>Loads &amp; dispatch board</li>
-            <li>Expenses, fuel &amp; tolls</li>
-            <li>Invoicing</li>
-            <li>Driver view (gross + own pay)</li>
-            <li>Broker database</li>
-          </ul>
-          <a class="btn btn-line" href="#/trial" style="width:100%">Start free</a>
+      <div class="pricing-comp" style="margin-top:0">
+        <div class="bill-toggle" role="group" aria-label="Billing period">
+          <button type="button" class="bt-opt on" data-period="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="bt-opt" data-period="annual" aria-pressed="false">Annual <span class="bt-save">−10%</span></button>
         </div>
-        <div class="pcol hot">
-          <span class="pname">Trial — everything on</span>
-          <div class="price">15 days</div>
-          <div class="per">Any fleet size up to 50 trucks · full features</div>
-          <ul>
-            <li>Profit-tiered load ranking</li>
-            <li>Break-Even Floor &amp; Load Evaluator</li>
-            <li>Destination Outlook &amp; Round-Trip Profit</li>
-            <li>All integrations connected</li>
-            <li>IFTA + weight-distance, P&amp;L with CapEx</li>
-          </ul>
-          <a class="btn btn-coral" href="#/trial" style="width:100%">Start the trial</a>
+        <div class="tier-grid">
+          <div class="tier-card">
+            <span class="tname">Bronze</span>
+            <div class="tprice">Free</div>
+            <p class="ttag">The starter TMS for 1–2 trucks.</p>
+            <div class="tblk">
+              <h4>Core TMS</h4>
+              <ul>
+                <li>Dispatch board &amp; loads</li>
+                <li>Invoicing (TruMASO-branded)</li>
+                <li>Driver settlements</li>
+                <li>Driver app</li>
+                <li>P&amp;L dashboard</li>
+                <li>Document vault</li>
+                <li>2 staff logins</li>
+              </ul>
+            </div>
+            <div class="tblk">
+              <h4>Connected Operations</h4>
+              <p class="notincl">— Not included</p>
+            </div>
+            <div class="tblk">
+              <h4>AI &amp; Back Office</h4>
+              <p class="notincl">— Not included</p>
+            </div>
+            <a class="btn btn-navy tbtn" href="#/trial">Start free</a>
+          </div>
+          <div class="tier-card">
+            <span class="tname">Silver</span>
+            <div class="tprice"><span class="tamt" data-m="$15" data-a="$13.50">$15</span> <span class="tper">/ truck / mo</span></div>
+            <p class="bill-note">Billed annually</p>
+            <p class="ttag">Everything in Bronze, connected to the real world.</p>
+            <div class="tblk">
+              <h4>Everything in Bronze</h4>
+              <ul>
+                <li>Everything in Bronze</li>
+                <li>5 staff logins</li>
+              </ul>
+            </div>
+            <div class="tblk">
+              <h4>Connected Operations</h4>
+              <ul>
+                <li>ELD &amp; live tracking</li>
+                <li>DAT load pulls</li>
+                <li>Fuel Finder &amp; live map</li>
+                <li>IFTA reports</li>
+              </ul>
+            </div>
+            <div class="tblk">
+              <h4>Fleet Upkeep</h4>
+              <ul>
+                <li>Inspections &amp; maintenance</li>
+                <li>Compliance &amp; expiry tracking</li>
+              </ul>
+            </div>
+            <a class="btn btn-navy tbtn" href="#/trial">Start 15-day trial</a>
+          </div>
+          <div class="tier-card hot">
+            <span class="tpop">Most Popular</span>
+            <span class="tname">Gold</span>
+            <div class="tprice"><span class="tamt" data-m="$20" data-a="$18">$20</span> <span class="tper">/ truck / mo</span></div>
+            <p class="bill-note">Billed annually</p>
+            <p class="ttag">Everything in Silver, plus the AI tools on your own data.</p>
+            <div class="tblk">
+              <h4>Everything in Silver</h4>
+              <ul>
+                <li>Everything in Silver</li>
+                <li>10 staff logins</li>
+              </ul>
+            </div>
+            <div class="tblk">
+              <h4>TruMASO AI — Works on Its Own</h4>
+              <ul>
+                <li>Loads evaluated &amp; ranked before you look</li>
+                <li>Fuel stops planned on every route</li>
+                <li>Receipts read &amp; filed by themselves</li>
+                <li>Your Morning Brief, ready before you are</li>
+                <li>Ask the AI Assistant — it knows your numbers</li>
+              </ul>
+            </div>
+            <div class="tblk">
+              <h4>Back Office</h4>
+              <ul>
+                <li>E-signatures</li>
+                <li>QuickBooks sync</li>
+                <li>Cash Radar · claims &amp; tolls</li>
+              </ul>
+            </div>
+            <div class="tblk">
+              <h4>HR &amp; Onboarding</h4>
+              <ul>
+                <li>People, offer letters &amp; hiring</li>
+              </ul>
+            </div>
+            <a class="btn btn-coral tbtn" href="#/trial">Start 15-day trial</a>
+          </div>
+          <div class="tier-card">
+            <span class="tname">Platinum</span>
+            <div class="tprice"><span class="tamt" data-m="$25" data-a="$22.50">$25</span> <span class="tper">/ truck / mo</span></div>
+            <p class="bill-note">Billed annually</p>
+            <p class="ttag">Everything in Gold, with us in your corner.</p>
+            <div class="tblk">
+              <h4>Everything in Gold, Plus</h4>
+              <ul>
+                <li>Timesheets, payroll &amp; leave</li>
+                <li>White-label branding — invoices + portal</li>
+                <li>Unlimited staff logins</li>
+                <li>Larger AI allowance</li>
+              </ul>
+            </div>
+            <div class="tblk">
+              <h4>Service</h4>
+              <ul>
+                <li>Priority support</li>
+                <li>White-glove onboarding</li>
+                <li>Data migration included</li>
+              </ul>
+            </div>
+            <a class="btn btn-navy tbtn" href="#/trial">Start 15-day trial</a>
+          </div>
         </div>
-        <div class="pcol">
-          <span class="pname">Paid — by truck count</span>
-          <div class="price" style="font-size:1.3rem;padding-top:.6rem">Per-truck / month</div>
-          <div class="per">Brackets: 3–10 · 11–25 · 26–50 · 50+ trucks</div>
-          <ul>
-            <li>Everything in the trial, kept on</li>
-            <li>Unlimited users — dispatch, office, owners</li>
-            <li>Per-company integrations &amp; mailbox</li>
-            <li>Migration import included</li>
-            <li>Rate card published here at launch</li>
-          </ul>
-          <a class="btn btn-navy" href="mailto:sales@trumaso.com?subject=Trumaso%20pricing%20—%20my%20bracket&body=Number%20of%20trucks%3A%0A" style="width:100%">Get your bracket price</a>
+        <div class="addon-strip">
+          <div class="addon-txt">
+            <span class="a-eyebrow">Add-on · Any Tier</span>
+            <h3>AI Voice Agent</h3>
+            <p>Your AI agent answers your phones on your own number — ported or new. 300 minutes included as a hard cap; buy prepaid top-ups to keep it answering. No automatic overage, ever.</p>
+          </div>
+          <div class="addon-price"><b>$19<span class="ap-per">/mo</span></b><span class="ap-sub">per company · 300 min incl.</span></div>
         </div>
+        <p class="fleet-line"><b>50+ trucks?</b> Talk to us — custom pricing for larger fleets.</p>
       </div>
-
-      <div class="note-strip mt-m"><b>About the paid rate card:</b> we're not doing the "book a demo to see a number" dance. The full per-truck bracket table posts on this page at public launch. Until then, start a trial and your exact price for your truck count is confirmed in writing before you pay anything — no surprises, no per-load creep, no per-user fees. Questions: <a href="mailto:sales@trumaso.com">sales@trumaso.com</a>.</div>
 
       <h2 class="mt-l">Every customer gets</h2>
       <div class="gets mt-m">
@@ -4611,7 +4870,7 @@
         <div class="get"><b>Cloud updates included</b><span>New features land automatically. No versions, no upgrade fees, no maintenance windows you plan around.</span></div>
         <div class="get"><b>Real support</b><span>Email reaches the team that builds TruMASO, answered within one business day — usually much faster.</span></div>
         <div class="get"><b>No hidden fees</b><span>No per-load charges, no integration surcharges, no "platform fee" appearing in month three.</span></div>
-        <div class="get"><b>No per-user fees</b><span>Owners, dispatchers, office staff and drivers are all included in the truck price. Hire freely.</span></div>
+        <div class="get"><b>No per-user fees</b><span>Owners, dispatchers, office staff and drivers are all covered by the truck price — no charge per person. Staff logins run by tier: 2 on Bronze, 5 on Silver, 10 on Gold, unlimited on Platinum. Drivers use the driver app, not a staff login.</span></div>
       </div>
 
       <h2 class="mt-l">Why per-truck, not per-load</h2>
@@ -4635,9 +4894,9 @@
 
       <h2 class="mt-l">Pricing questions, answered straight</h2>
       <div class="mt-m" style="max-width:860px">
-        <details class="faq"><summary>Is the free tier actually usable, or a demo in disguise?</summary><div class="a">Usable. Up to 2 trucks you get the working core — loads, dispatch, expenses, invoicing, driver view — with no expiry date. What the free tier holds back is the intelligence layer (profit ranking, Break-Even Floor, Destination Outlook) and integrations. A 2-truck owner-operator can run on it; a growing fleet will want the rest, which is the point.</div></details>
-        <details class="faq"><summary>What happens when my trial ends?</summary><div class="a">Your data stays put. Fleets of 1–2 trucks drop to the free tier; larger fleets pick a paid bracket by truck count. Nothing is deleted for not paying, and nobody calls you at 9pm to "check in."</div></details>
-        <details class="faq"><summary>Do you charge per user or per dispatcher?</summary><div class="a">No. Owners, dispatchers, office staff and drivers are all included. Per-user pricing punishes you for hiring; we'd rather you hire.</div></details>
+        <details class="faq"><summary>Is the free tier actually usable, or a demo in disguise?</summary><div class="a">Usable. Up to 2 trucks you get the working core — loads, dispatch, expenses, invoicing, driver view — with no expiry date. What it holds back is the connected layer — ELD &amp; live tracking, DAT load pulls, Fuel Finder and IFTA reports (that's Silver) — and the AI tools and back office (that's Gold). A 2-truck owner-operator can run on it; a growing fleet will want the rest, which is the point.</div></details>
+        <details class="faq"><summary>What happens when my trial ends?</summary><div class="a">Your data stays put. Fleets of 1–2 trucks drop to the free tier; larger fleets pick the tier that matches how they run — Silver, Gold or Platinum — and can change it any time. Nothing is deleted for not paying, and nobody calls you at 9pm to "check in."</div></details>
+        <details class="faq"><summary>Do you charge per user or per dispatcher?</summary><div class="a">No — there's no per-person charge. Owners, dispatchers and office staff get logins by tier: 2 on Bronze, 5 on Silver, 10 on Gold, unlimited on Platinum. Drivers use the driver app, which isn't a staff login. Per-user pricing punishes you for hiring; we'd rather you hire.</div></details>
         <details class="faq"><summary>Are integrations extra?</summary><div class="a">No. DAT, ELD, factoring, QuickBooks, bank connections — they're part of the product, connected with your own accounts. Some partners charge their own fees (your ELD subscription is yours), but TruMASO doesn't mark them up.</div></details>
         <details class="faq"><summary>Can I get my data out if I leave?</summary><div class="a">Yes — export your loads, brokers, trucks and history to CSV any time. It's your data; holding it hostage is how vendors with a weak product keep customers.</div></details>
         <details class="faq"><summary>Can I switch from my current TMS without losing history?</summary><div class="a">Yes. The CSV import wizard has ready mappings for Truckbase, ezLoads, TruckLogics, Tailwind and McLeod exports, with a preview before anything saves. Migration help is included for every customer.</div></details>
@@ -4645,7 +4904,7 @@
 
       <div class="cta-banner mt-l">
         <h2>Start free. Upgrade when the trucks do.</h2>
-        <p>Two trucks or fewer: free forever. Everyone else: fifteen days with everything on.</p>
+        <p>Two trucks or fewer: free forever. Everyone else: fifteen days of Gold.</p>
         <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a><a class="btn btn-line" href="#/compare">Compare TruMASO</a></div>
       </div>
     </div>
@@ -4675,9 +4934,9 @@
           <thead><tr><th></th><th>TruMASO</th><th>Truckbase</th><th>TruckLogics</th><th>ezLoads</th></tr></thead>
           <tbody>
             <tr><th>Built for</th><td>Carriers, 1–500+ trucks</td><td>Carriers, ~5–50 trucks</td><td>Owner-operators &amp; small fleets</td><td>Carriers, brokers, dispatchers</td></tr>
-            <tr><th>Price published?</th><td class="yes">Model + free tier on the page; full rate card at launch</td><td class="mid">$290/mo minimum only</td><td class="yes">Yes — full brackets</td><td class="mid">Via directories</td></tr>
+            <tr><th>Price published?</th><td class="yes">Yes — all four tiers, printed on the page</td><td class="mid">$290/mo minimum only</td><td class="yes">Yes — full brackets</td><td class="mid">Via directories</td></tr>
             <tr><th>Free tier</th><td class="yes">Yes — up to 2 trucks</td><td class="no">No</td><td class="no">No</td><td class="mid">Free version listed</td></tr>
-            <tr><th>Free trial</th><td><b>15 days, full features</b></td><td class="no">None — demo-led</td><td>7 days</td><td>15 days</td></tr>
+            <tr><th>Free trial</th><td><b>15 days, Gold tier</b></td><td class="no">None — demo-led</td><td>7 days</td><td>15 days</td></tr>
             <tr><th>Loads ranked by profit</th><td class="yes">Yes — the whole board</td><td class="no">No</td><td class="no">No (profit estimator only)</td><td class="no">No</td></tr>
             <tr><th>Break-even rate per load</th><td class="yes">Yes — Break-Even Floor</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
             <tr><th>Destination / backhaul view</th><td class="yes">Destination Outlook + Round-Trip Profit</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
@@ -4687,15 +4946,15 @@
       <p class="small mt-s">Competitor facts from their public sites and listings, November 2026. Prices change — check their pages, and ours, before you decide. Spotted an error? <a href="mailto:sales@trumaso.com">sales@trumaso.com</a> and we'll fix it.</p>
 
       <div class="rows mt-l">
-        <div class="rowitem"><h3>TruMASO vs Truckbase</h3><p>Truckbase is a solid, dispatch-first TMS with a $290/month minimum and no trial — you buy it off a demo. TruMASO's answer: try everything for 15 days, free under 3 trucks, and a board that ranks loads by profit instead of just listing them.</p><a class="go" href="#/compare-truckbase">Full comparison →</a></div>
+        <div class="rowitem"><h3>TruMASO vs Truckbase</h3><p>Truckbase is a solid, dispatch-first TMS with a $290/month minimum and no trial — you buy it off a demo. TruMASO's answer: try the full Gold tier for 15 days, free under 3 trucks, and a board that ranks loads by profit instead of just listing them.</p><a class="go" href="#/compare-truckbase">Full comparison →</a></div>
         <div class="rowitem"><h3>TruMASO vs TruckLogics</h3><p>TruckLogics publishes the clearest rate card in the business — $39.95/mo for 1–2 trucks — and its IFTA heritage is real. Where we differ: their trial is 7 days, there's no free tier, and loads aren't ranked by profit.</p><a class="go" href="#/compare-trucklogics">Full comparison →</a></div>
-        <div class="rowitem"><h3>TruMASO vs ezLoads</h3><p>ezLoads is a modern TMS at $99/mo with deep factoring integrations and a 15-day trial. Our edge: factoring <i>approval checks before you book</i>, per-truck pricing with unlimited users, and the profit-first board.</p><a class="go" href="#/compare-ezloads">Full comparison →</a></div>
+        <div class="rowitem"><h3>TruMASO vs ezLoads</h3><p>ezLoads is a modern TMS at $99/mo with deep factoring integrations and a 15-day trial. Our edge: factoring <i>approval checks before you book</i>, per-truck pricing — no per-user fees, staff logins by tier — and the profit-first board.</p><a class="go" href="#/compare-ezloads">Full comparison →</a></div>
         <div class="rowitem"><h3>TruMASO vs a spreadsheet</h3><p>The real incumbent. A spreadsheet is free and flexible — and it can't cost a load with your real fuel, driver pay and factoring while the broker is still on the phone. When the notebook starts costing you loads, that's the switch point — and the CSV import wizard brings your history with you.</p><a class="go" href="#/pricing">See pricing →</a></div>
       </div>
 
       <div class="cta-banner mt-l">
         <h2>Don't take our word for any of this. Take the trial.</h2>
-        <p>Fifteen days, full features, your real loads — the comparison that matters is your own freight on the board.</p>
+        <p>Fifteen days of Gold, your real loads — the comparison that matters is your own freight on the board.</p>
         <div class="cta-row"><a class="btn btn-coral" href="#/trial">Start the free trial</a></div>
       </div>
     </div>
@@ -4728,8 +4987,8 @@
         <table class="sheet" aria-label="TruMASO versus Truckbase">
           <thead><tr><th></th><th>TruMASO</th><th>Truckbase</th></tr></thead>
           <tbody>
-            <tr><th>Pricing</th><td>Free ≤2 trucks; paid per-truck brackets (rate card at launch); exact price in writing before you pay</td><td>$290/mo minimum, billed annually; full price via demo/quote</td></tr>
-            <tr><th>Try before you buy</th><td class="yes">15-day free trial, full features</td><td class="no">No trial — book a demo</td></tr>
+            <tr><th>Pricing</th><td>Bronze free ≤2 trucks; Silver $15 · Gold $20 · Platinum $25 per truck; annual −10%</td><td>$290/mo minimum, billed annually; full price via demo/quote</td></tr>
+            <tr><th>Try before you buy</th><td class="yes">15-day free trial of Gold</td><td class="no">No trial — book a demo</td></tr>
             <tr><th>Load ranking</th><td class="yes">Every load costed &amp; ranked Excellent → Loss</td><td>Loads managed &amp; dispatched; no profit tiering</td></tr>
             <tr><th>Break-even per load</th><td class="yes">Break-Even Floor on every load</td><td class="no">Not offered</td></tr>
             <tr><th>Backhaul intelligence</th><td class="yes">Destination Outlook + Round-Trip Profit</td><td class="no">Not offered</td></tr>
@@ -4741,7 +5000,7 @@
           </tbody>
         </table>
       </div>
-      <div class="verdict mt-m"><b class="t">Where Truckbase might fit you better</b>If your operation runs fine on text-message dispatch with no driver app at all, and you'd rather pay for white-glove onboarding than click around a trial, Truckbase's model is built for that. Their review scores (4.8★ on Capterra) are earned. Where we win: you can verify everything we claim in a 15-day trial before a dollar changes hands — and your board tells you which loads make money, not just where they are.</div>
+      <div class="verdict mt-m"><b class="t">Where Truckbase might fit you better</b>If your operation runs fine on text-message dispatch with no driver app at all, and you'd rather pay for white-glove onboarding than click around a trial, Truckbase's model is built for that. Their review scores (4.8★ on Capterra) are earned. Where we win: you can verify our claims in a 15-day trial of Gold before a dollar changes hands — and your board tells you which loads make money, not just where they are.</div>
       <div class="cta-row mt-m">
         <a class="btn btn-navy" href="#/trial">Try TruMASO for 15 days</a>
         <a class="btn btn-pale" href="#/pricing">See pricing →</a>
@@ -4771,14 +5030,14 @@
   <div class="band band-white">
     <div class="wrap">
       <h2>The short version</h2>
-      <p class="lede mt-s">Credit where it's due: TruckLogics publishes the clearest rate card in fleet software — $39.95/mo for 1–2 trucks, stepping up by fleet size — and it comes from the ExpressTruckTax family, so its IFTA work is seasoned. We compete on three things: <b>a free tier instead of a 7-day clock, a longer full-feature trial, and a load board ranked by profit</b>.</p>
+      <p class="lede mt-s">Credit where it's due: TruckLogics publishes the clearest rate card in fleet software — $39.95/mo for 1–2 trucks, stepping up by fleet size — and it comes from the ExpressTruckTax family, so its IFTA work is seasoned. We compete on three things: <b>a free tier instead of a 7-day clock, a longer trial, and a load board ranked by profit</b>.</p>
       <div class="scroll-x mt-m">
         <table class="sheet" aria-label="TruMASO versus TruckLogics">
           <thead><tr><th></th><th>TruMASO</th><th>TruckLogics</th></tr></thead>
           <tbody>
-            <tr><th>Published pricing</th><td>Free tier + per-truck model; full rate card at launch</td><td class="yes">$39.95/mo (1–2 trucks) → $249.95 (15–24); 25+ is a quote</td></tr>
+            <tr><th>Published pricing</th><td>Four tiers published: Bronze free, then $15 / $20 / $25 per truck</td><td class="yes">$39.95/mo (1–2 trucks) → $249.95 (15–24); 25+ is a quote</td></tr>
             <tr><th>Free tier</th><td class="yes">Yes — 1–2 trucks, core features, no expiry</td><td class="no">No free plan</td></tr>
-            <tr><th>Trial</th><td class="yes">15 days, full features</td><td>7 days</td></tr>
+            <tr><th>Trial</th><td class="yes">15 days, Gold tier</td><td>7 days</td></tr>
             <tr><th>Load ranking</th><td class="yes">Whole board ranked by profit tier</td><td>Profit estimator per load; board not profit-ranked</td></tr>
             <tr><th>Break-even per load</th><td class="yes">Break-Even Floor</td><td class="no">Not offered</td></tr>
             <tr><th>Backhaul intelligence</th><td class="yes">Destination Outlook + Round-Trip Profit</td><td class="no">Not offered</td></tr>
@@ -4803,7 +5062,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="resources"><span class="page-back-arrow" aria-hidden="true">←</span> Compare</a>
       <div class="vs-banner">
-        <div class="vs-side"><span class="vs-mark" style="background:#fff;border:1px solid var(--line)"><svg width="38" height="21" viewBox="0 0 184 100" aria-hidden="true"><path d="M34 0 H105 L88 30 H0 L14 9 Q20 1 34 0 Z" fill="#0f2a4a"/><path d="M115 10 H184 L177 29 Q175 40 159 40 H100 L110 13 Q112 10 115 10 Z" fill="#f0513a"/><path d="M51 40 H97 L71 89 Q68 100 54 100 H17 L51 40 Z" fill="#f0513a"/></svg></span><div><b style="color:var(--navy);font-size:1.15rem">TruMASO</b><br/><span class="small">Per-truck · unlimited users</span></div></div>
+        <div class="vs-side"><span class="vs-mark" style="background:#fff;border:1px solid var(--line)"><svg width="38" height="21" viewBox="0 0 184 100" aria-hidden="true"><path d="M34 0 H105 L88 30 H0 L14 9 Q20 1 34 0 Z" fill="#0f2a4a"/><path d="M115 10 H184 L177 29 Q175 40 159 40 H100 L110 13 Q112 10 115 10 Z" fill="#f0513a"/><path d="M51 40 H97 L71 89 Q68 100 54 100 H17 L51 40 Z" fill="#f0513a"/></svg></span><div><b style="color:var(--navy);font-size:1.15rem">TruMASO</b><br/><span class="small">Per-truck · no per-user fees</span></div></div>
         <span class="vs-x">VS</span>
         <div class="vs-side"><span class="vs-mark" style="background:var(--pale-2);color:var(--navy)">ez</span><div><b style="color:var(--navy);font-size:1.15rem">ezLoads</b><br/><span class="small">$99/mo for 3 users · 15-day trial</span></div></div>
       </div>
@@ -4823,9 +5082,9 @@
         <table class="sheet" aria-label="TruMASO versus ezLoads">
           <thead><tr><th></th><th>TruMASO</th><th>ezLoads</th></tr></thead>
           <tbody>
-            <tr><th>Pricing model</th><td class="yes">Per truck — unlimited users included</td><td>Per user: $99/mo (3 users), $139, $199 unlimited (directory-listed)</td></tr>
+            <tr><th>Pricing model</th><td class="yes">Per truck — no per-user fees; staff logins by tier (2 / 5 / 10 / unlimited)</td><td>Per user: $99/mo (3 users), $139, $199 unlimited (directory-listed)</td></tr>
             <tr><th>Free tier</th><td class="yes">Yes — up to 2 trucks</td><td class="mid">Free version listed</td></tr>
-            <tr><th>Trial</th><td>15 days, full features</td><td>15 days</td></tr>
+            <tr><th>Trial</th><td>15 days, Gold tier</td><td>15 days</td></tr>
             <tr><th>Load ranking</th><td class="yes">Whole board ranked by profit tier</td><td class="no">No profit tiering</td></tr>
             <tr><th>Break-even per load</th><td class="yes">Break-Even Floor</td><td class="no">Not offered</td></tr>
             <tr><th>Backhaul intelligence</th><td class="yes">Destination Outlook + Round-Trip Profit</td><td class="no">Not offered</td></tr>
@@ -4864,7 +5123,7 @@
           <h2 class="mt-l">Who it's for</h2>
           <p>Owner-operators growing into fleets, and fleets up to 500 trucks — dry van, reefer, flatbed and power-only — where the owner, the dispatcher and the bookkeeper are often the same three people. If you book it, dispatch it and bill it yourself, TruMASO was designed for your desk.</p>
           <h2 class="mt-l">How it's priced</h2>
-          <p>Free for fleets up to 2 trucks, a 15-day full-feature trial for everyone, then per-truck pricing in four brackets — never per load, never per user, never quote-only. The full model is on the <a href="#/pricing">Pricing page</a>, in the open.</p>
+          <p>Free for fleets up to 2 trucks, a 15-day trial of Gold for everyone, then four tiers priced per truck — never per load, never per user, never quote-only. The full model is on the <a href="#/pricing">Pricing page</a>, in the open.</p>
         </div>
         <div>
           <div class="ledger">
@@ -4873,7 +5132,7 @@
             <div class="lrow"><span>Built for</span><span class="num">Carriers, 1–500+ trucks</span></div>
             <div class="lrow"><span>Core idea</span><span class="num">Profit per load, pre-booking</span></div>
             <div class="lrow"><span>Pricing</span><span class="num">Free ≤2 trucks · per-truck plans</span></div>
-            <div class="lrow"><span>Trial</span><span class="num">15 days, full features</span></div>
+            <div class="lrow"><span>Trial</span><span class="num">15 days, Gold tier</span></div>
             <div class="lrow"><span>Contact</span><span class="num">sales@trumaso.com</span></div>
           </div>
           <div class="note-strip mt-m">One thing you won't find on this site: customer logos, testimonials and star ratings. TruMASO is newly launched, and we'd rather show you the product than rent you some borrowed credibility. Run the trial and write the first review yourself.</div>
@@ -4953,10 +5212,10 @@
       <h1>Start your free trial</h1>
       <p class="lede">The 15-day trial is free, covers up to 50 trucks, and is approved by the TruMASO team — tell us who you are and we'll set it up.</p>
       <div class="trial-stats" role="img" aria-label="Trial highlights: 15 days free, 0 dollars to start, built for fleets of 1 to 500 plus trucks, no per-user fees.">
-        <div class="trial-stat"><b>15 <em>Days</em></b><span>free trial, every feature on</span></div>
+        <div class="trial-stat"><b>15 <em>Days</em></b><span>free trial of the Gold tier</span></div>
         <div class="trial-stat"><b><em>$0</em></b><span>to start — no card required</span></div>
         <div class="trial-stat"><b>1–500+ <em>Trucks</em></b><span>the fleet sizes TruMASO fits</span></div>
-        <div class="trial-stat"><b><em>No</em> Per-User Fees</b><span>whole team included</span></div>
+        <div class="trial-stat"><b><em>No</em> Per-User Fees</b><span>10 staff logins on the Gold trial</span></div>
       </div>
     </div>
   </div>
@@ -4965,12 +5224,12 @@
       <div class="trial-grid">
         <aside class="trial-panel" aria-label="What you get in the free trial">
           <span class="eyebrow blue">What you get</span>
-          <h2 style="margin-top:12px">The full product, from day one</h2>
-          <p class="panel-sub">No demo sandbox and no feature teaser — your trial runs the real TruMASO board on your real loads.</p>
+          <h2 style="margin-top:12px">The Gold tier, from day one</h2>
+          <p class="panel-sub">No demo sandbox and no teaser tier — your trial runs the full Gold tier on your real loads.</p>
           <ul class="ticks">
             <li><b>15 days free</b> — the full trial period, start to finish</li>
             <li><b>Up to 50 trucks</b> — bring the whole fleet you run today</li>
-            <li><b>All features unlocked</b> — profit-ranked loads, break-even floor, dispatch, IFTA, invoicing and factoring checks</li>
+            <li><b>The full Gold tier unlocked</b> — profit-ranked loads, break-even floor, dispatch, IFTA, invoicing and factoring checks, the AI tools and HR &amp; onboarding</li>
             <li><b>No card required</b> — nothing to enter now, nothing auto-charged later</li>
           </ul>
           <div class="trial-board" role="img" aria-label="Sample TruMASO load board: a Dallas to Houston load rated Excellent with net plus $1,582, and a Fort Worth to San Antonio load rated Good.">
@@ -5129,7 +5388,7 @@
       <p>Provide accurate information, keep your credentials confidential, and remain responsible for activity under your account. Tell us promptly about unauthorized use.</p>
 
       <h3>3. Plans, Trials and Billing</h3>
-      <p>The free tier covers fleets of up to 2 trucks. Paid plans are priced per truck in brackets of 3–10, 11–25, 26–50 and 50+ trucks. Every new company gets a 15-day full-feature trial; no payment card is required for the trial. Your exact paid rate is confirmed in writing before your first payment.</p>
+      <p>The free tier covers fleets of up to 2 trucks. Paid plans are four tiers priced per truck: Silver $15, Gold $20 and Platinum $25 per truck per month, with 10% off on annual billing; fleets over 50 trucks are priced by agreement. Every new company gets a 15-day trial of the Gold tier; no payment card is required for the trial.</p>
       <p>Paid billing runs through our payment processor when enabled; fees are in US dollars and exclude taxes. We may change prices on 30 days' notice. If a payment fails, we may suspend access after notice and a reasonable grace period. Fees already paid are non-refundable except where the law requires or we agree in writing.</p>
 
       <h3>4. Your Data</h3>
@@ -5445,21 +5704,21 @@
     'integrations':{ title:'Integrations — DAT, Geotab, Motive, Samsara, OTR factoring, QuickBooks | TruMASO',
                 desc:'Every TruMASO company connects its own accounts: DAT load boards, Geotab, Motive and Samsara ELDs, OTR Solutions factoring, QuickBooks, bank and fuel cards, and its own mailbox. Your credentials, your data, fully isolated.' },
     'pricing':{ title:'Pricing — Free up to 2 trucks, 15-day trial, per-truck plans | TruMASO',
-                desc:'TruMASO pricing, printed on the page: free tier for fleets up to 2 trucks, a 15-day full-feature trial, and paid plans priced per truck — never per load, never per user.' },
+                desc:'TruMASO pricing, printed on the page: Bronze free for fleets up to 2 trucks, Silver $15, Gold $20, Platinum $25 per truck — never per load, never per user.' },
     'compare':{ title:'Compare TruMASO — Truckbase, TruckLogics & ezLoads alternatives | TruMASO',
                 desc:'Honest TMS comparisons written by TruMASO: pricing, trials, free tiers, profit-ranked loads and break-even rates vs Truckbase, TruckLogics and ezLoads — with the places each competitor is ahead of us, in writing.' },
     'compare-truckbase':{ title:'TruMASO vs Truckbase — Truckbase alternative for trucking companies | TruMASO',
-                desc:'Truckbase: $290/mo minimum, demo-led, no trial. TruMASO: free up to 2 trucks, 15-day full trial, and a load board ranked by profit with a break-even floor on every load. Full side-by-side comparison.' },
+                desc:'Truckbase: $290/mo minimum, demo-led, no trial. TruMASO: free up to 2 trucks, 15-day Gold trial, and a load board ranked by profit with a break-even floor on every load. Full side-by-side comparison.' },
     'compare-trucklogics':{ title:'TruMASO vs TruckLogics — TruckLogics alternative | TruMASO',
-                desc:'TruckLogics publishes $39.95/mo for 1–2 trucks with a 7-day trial. TruMASO answers with a free 2-truck tier, a 15-day full-feature trial, profit-ranked loads and Destination Outlook. Full side-by-side comparison.' },
+                desc:'TruckLogics publishes $39.95/mo for 1–2 trucks with a 7-day trial. TruMASO answers with a free 2-truck tier, a 15-day Gold trial, profit-ranked loads and Destination Outlook. Full side-by-side comparison.' },
     'compare-ezloads':{ title:'TruMASO vs ezLoads — ezLoads alternative | TruMASO',
-                desc:'ezLoads prices per user ($99/mo for 3 users) with 65+ factoring integrations. TruMASO prices per truck with unlimited users, and flags broker factoring approval before you book. Full side-by-side comparison.' },
+                desc:'ezLoads prices per user ($99/mo for 3 users) with 65+ factoring integrations. TruMASO prices per truck with no per-user fees (staff logins by tier), and flags broker factoring approval before you book. Full side-by-side comparison.' },
     'about':  { title:'About TruMASO — A TMS built around one honest number | TruMASO',
                 desc:'TruMASO is transportation management software for carriers running 1–500+ trucks, built around one idea: the net, the break-even rate and the destination outlook belong on the load before anyone books it.' },
     'contact':{ title:'Contact TruMASO — sales@trumaso.com | TruMASO',
                 desc:'Talk to a person at TruMASO. Sales, demos, migration help and pricing answers: sales@trumaso.com.' },
     'trial':{ title:'Start your free trial | TruMASO',
-                desc:'Request a free 15-day TruMASO trial: full features, up to 50 trucks, no payment card required. Approved by the TruMASO team.' },
+                desc:'Request a free 15-day TruMASO trial: the Gold tier for 15 days, up to 50 trucks, no payment card required. Approved by the TruMASO team.' },
     'privacy':{ title:'Privacy Policy | TruMASO',
                 desc:'How TruMASO handles your company\u2019s data: it is yours, it is never sold, and companies on TruMASO are fully isolated from each other.' },
     'terms':  { title:'Terms of Service | TruMASO',
@@ -7288,6 +7547,32 @@
       }
     });
   }
+})();
+</script>
+<script>
+/* Monthly/Annual billing toggle for the four-tier pricing component.
+   Class-scoped: each .pricing-comp (homepage band and pricing page)
+   wires its own toggle, so the two work independently. */
+(function(){
+  var comps = document.querySelectorAll('.pricing-comp');
+  Array.prototype.forEach.call(comps, function(comp){
+    var btns = comp.querySelectorAll('.bt-opt');
+    Array.prototype.forEach.call(btns, function(btn){
+      btn.addEventListener('click', function(){
+        var annual = btn.getAttribute('data-period') === 'annual';
+        Array.prototype.forEach.call(btns, function(b){
+          var on = (b === btn);
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        comp.classList.toggle('is-annual', annual);
+        var amts = comp.querySelectorAll('.tamt');
+        Array.prototype.forEach.call(amts, function(el){
+          el.textContent = annual ? el.getAttribute('data-a') : el.getAttribute('data-m');
+        });
+      });
+    });
+  });
 })();
 </script>
 </body>
