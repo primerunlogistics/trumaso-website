@@ -196,6 +196,9 @@
       /* ---------- hero ---------- */
       .hero{padding:38px 0 48px;background:linear-gradient(180deg,var(--pale-3) 0%,#fff 88%);overflow:visible}
       .hero-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:40px;align-items:center}
+      /* hero copy column: centred vertically against the loads board on the
+         desktop two-column layout (the stacked phone layout is untouched) */
+      @media (min-width:961px){ .hero-grid>.hero-copy{align-self:center} }
       .hero-grid>*,.split>*,.eval>*,.price-grid>*{min-width:0}
       .hero h1{font-size:clamp(2.1rem,4.4vw,3rem);font-weight:900;line-height:1.08;margin-top:12px!important}
       .hero .lede{margin-top:14px}
@@ -1326,7 +1329,7 @@
   <div class="hero">
     <div class="wrap">
       <div class="hero-grid">
-        <div>
+        <div class="hero-copy">
           <span class="eyebrow"><span style="color:#F0513A">TruMASO</span> — Trucking Management Solutions</span>
           <h1 style="margin-top:18px">Too many systems. Too many clicks. Finally, a TMS that shows the profit before you book.</h1>
           <p class="lede">TruMASO is the profit-first TMS for trucking companies. Every load is costed and ranked the moment it lands — easy to use, mobile-friendly, and built so dispatchers and drivers actually like using it.</p>
