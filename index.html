@@ -895,6 +895,9 @@
       .winpanel.sm .wc-state.def{opacity:1}
       @keyframes wcstate{0%{opacity:0;transform:translateY(7px)}1.9%,10.6%{opacity:1;transform:translateY(0)}12.5%,100%{opacity:0;transform:translateY(-7px)}}
       .winpanel.sm .wc-head.nv{background:var(--navy)}
+      /* Primary card slot travels across the board with the journey, gliding between positions on the same 16s cycle */
+      .winpanel.sm .wc-slot:not(.delivered){right:auto;animation:wctravel 16s linear infinite}
+      @keyframes wctravel{0%,23.4%{left:188px;top:42px}26.6%,48.4%{left:calc(50% - 46px);top:42px}51.6%,73.4%{left:calc(100% - 208px);top:42px}76.6%,97.5%{left:calc(100% - 208px);top:35%}100%{left:188px;top:42px}}
       @media (max-width:960px) and (min-width:701px){.winpanel.sm{min-height:620px}}
       @media (max-width:700px){
         .winpanel,.winpanel.sm{padding:18px 14px 20px}
@@ -902,6 +905,7 @@
         .winsteps::before{display:none}
         .winmock,.winpanel.sm .winmock{margin-left:0}
         .wincard,.winpanel.sm .wincard{position:relative;right:auto;top:auto;width:auto;margin-top:14px}
+        .winpanel.sm .wc-slot:not(.delivered){animation:none}
         .winpanel.sm .wincard.delivered{bottom:auto}
         .winpanel.sm .winstrip{margin-left:0}
         .wincal{grid-template-columns:repeat(3,1fr)}
@@ -913,6 +917,7 @@
         .wpill::after{opacity:1}
         .wnode::after{opacity:1;transform:scale(1)}
         .winpanel.sm .wc-state{animation:none!important}
+        .winpanel.sm .wc-slot:not(.delivered){animation:none!important}
       }
       @media (max-width:1020px){
         .cards5,.gets{grid-template-columns:repeat(2,1fr)}
