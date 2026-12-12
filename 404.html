@@ -480,45 +480,46 @@
       .get span{font-size:.85rem;color:var(--ink-soft)}
 
       /* ---------- four-tier pricing component (homepage band + pricing page) ---------- */
-      .tier-sub{font-size:1.08rem;color:var(--ink-soft);max-width:72ch;margin-top:16px}
-      .pricing-h{margin-top:16px}
+      .tier-sub{font-size:1.08rem;color:var(--ink-soft);max-width:72ch;margin-top:10px}
+      .pricing-h{margin-top:10px}
       .pricing-h span{display:block}
       @media (min-width:1024px){
         .pricing-sub{max-width:none;font-size:.96rem;white-space:nowrap}
       }
-      .pricing-comp{margin-top:24px}
+      .pricing-comp{margin-top:15px}
+      @media (min-width:1300px){.pricing-comp{margin-left:-64px;margin-right:-64px}}
       .bill-toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
-      .bill-toggle .bt-opt{border:0;background:transparent;font-family:var(--sans);font-weight:700;font-size:.95rem;color:var(--ink-soft);padding:.45rem 1.15rem;border-radius:999px;cursor:pointer;min-height:2.4rem}
+      .bill-toggle .bt-opt{border:0;background:transparent;font-family:var(--sans);font-weight:700;font-size:.95rem;color:var(--ink-soft);padding:.34rem 1.1rem;border-radius:999px;cursor:pointer;min-height:2.2rem}
       .bill-toggle .bt-opt.on{background:var(--navy);color:#fff}
       .bill-toggle .bt-save{color:var(--coral)}
       .bill-toggle .bt-opt.on .bt-save{color:#ffb3a6}
-      .tier-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
-      .tier-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 22px 24px;display:flex;flex-direction:column;position:relative}
+      .tier-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:19px}
+      .tier-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px 18px 17px;display:flex;flex-direction:column;position:relative}
       .tier-card.hot{border:2px solid var(--coral);box-shadow:var(--shadow)}
       .tpop{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.34rem .85rem;border-radius:999px;white-space:nowrap}
-      .tname{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
-      .tprice{font-size:2.35rem;font-weight:800;letter-spacing:-.02em;color:var(--navy);margin:10px 0 0;line-height:1.05}
-      .tprice .tper{font-size:.92rem;font-weight:600;color:var(--ink-mute);letter-spacing:0}
-      .bill-note{font-size:.8rem;color:var(--ink-mute);margin-top:3px;visibility:hidden}
+      .tname{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);line-height:1.3}
+      .tprice{font-size:1.62rem;font-weight:800;letter-spacing:-.02em;color:var(--navy);margin:6px 0 0;line-height:1.05}
+      .tprice .tper{font-size:.64rem;font-weight:600;color:var(--ink-mute);letter-spacing:-.01em}
+      .bill-note{font-size:.8rem;color:var(--ink-mute);margin-top:3px;visibility:hidden;line-height:1.35}
       .pricing-comp.is-annual .bill-note{visibility:visible}
-      .ttag{font-size:.93rem;color:var(--ink-soft);margin-top:6px}
-      .tblk{border-top:1px solid var(--line-soft);margin-top:18px;padding-top:14px}
-      .tblk:last-of-type{margin-bottom:22px}
-      .tblk h4{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin:0 0 6px}
-      .tblk ul{list-style:none;margin:0;padding:0;font-size:.92rem}
-      .tblk ul li{padding:.3rem 0 .3rem 1.3rem;position:relative;color:var(--ink-soft)}
+      .ttag{font-size:.93rem;color:var(--ink-soft);margin-top:4px;line-height:1.4}
+      .tblk{border-top:1px solid var(--line-soft);margin-top:12px;padding-top:10px}
+      .tblk:last-of-type{margin-bottom:16px}
+      .tblk h4{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin:0 0 4px;line-height:1.35}
+      .tblk ul{list-style:none;margin:0;padding:0;font-size:.9rem}
+      .tblk ul li{padding:.24rem 0 .24rem 1.05rem;position:relative;color:var(--ink-soft);line-height:1.35}
       .tblk ul li::before{content:"✓";position:absolute;left:0;color:var(--coral);font-weight:700}
-      .tblk .notincl{color:var(--ink-mute);font-size:.92rem}
+      .tblk .notincl{color:var(--ink-mute);font-size:.9rem}
       .tier-card .tbtn{margin-top:auto;width:100%}
-      .addon-strip{margin-top:24px;background:var(--navy);border-radius:14px;padding:26px 28px;display:flex;gap:26px;align-items:center;justify-content:space-between}
-      .addon-strip .a-eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ffb3a6}
-      .addon-strip h3{color:#fff;font-size:1.35rem;margin:7px 0 6px}
-      .addon-strip p{color:#c7d3e4;font-size:.95rem;max-width:64ch}
+      .addon-strip{margin-top:18px;background:var(--navy);border-radius:14px;padding:10px 22px;display:flex;gap:26px;align-items:center;justify-content:space-between}
+      .addon-strip .a-eyebrow{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+      .addon-strip h3{color:#fff;font-size:1.18rem;margin:4px 0 3px}
+      .addon-strip p{color:#c7d3e4;font-size:.92rem;max-width:110ch;line-height:1.4}
       .addon-price{flex:none;text-align:right}
       .addon-price b{display:block;color:#fff;font-size:2.1rem;font-weight:800;letter-spacing:-.02em;line-height:1.05}
       .addon-price b .ap-per{font-size:1rem;font-weight:600}
       .addon-price .ap-sub{display:block;color:#9fb2c9;font-size:.85rem;margin-top:4px}
-      .fleet-line{text-align:center;margin-top:22px;color:var(--ink-soft)}
+      .fleet-line{text-align:center;margin-top:14px;color:var(--ink-soft)}
       .fleet-line b{color:var(--navy)}
       @media (max-width:1020px){.tier-grid{grid-template-columns:repeat(2,1fr)}}
       @media (max-width:640px){.tier-grid{grid-template-columns:1fr}.addon-strip{flex-direction:column;align-items:flex-start}.addon-price{text-align:left}}
@@ -2233,7 +2234,7 @@
   <div class="band band-pale3">
     <div class="wrap">
       <span class="eyebrow"><span style="color:#F0513A">TruMASO</span> · Pricing</span>
-      <h2 class="pricing-h"><span>More power per dollar than any TMS in its class.</span><span>The TMS that pays for itself.</span></h2>
+      <h2 class="pricing-h"><span>More power per dollar than any TMS in its class.</span></h2>
       <p class="tier-sub pricing-sub">Four tiers. No per-user fees, no per-load fees, no quote required. Pick the tier that matches how you run — change it any time.</p>
       <div class="pricing-comp">
         <div class="bill-toggle" role="group" aria-label="Billing period">
@@ -2269,16 +2270,9 @@
           </div>
           <div class="tier-card">
             <span class="tname">Silver</span>
-            <div class="tprice"><span class="tamt" data-m="$15" data-a="$13.50">$15</span> <span class="tper">/ truck / mo</span></div>
+            <div class="tprice"><span class="tamt" data-m="$15" data-a="$13.50">$15</span> <span class="tper">/ truck / mo · 5 staff logins</span></div>
             <p class="bill-note">Billed annually</p>
-            <p class="ttag">Everything in Bronze, connected to the real world.</p>
-            <div class="tblk">
-              <h4>Everything in Bronze</h4>
-              <ul>
-                <li>Everything in Bronze</li>
-                <li>5 staff logins</li>
-              </ul>
-            </div>
+            <p class="ttag">Everything in Bronze, plus:</p>
             <div class="tblk">
               <h4>Connected Operations</h4>
               <ul>
@@ -2300,37 +2294,25 @@
           <div class="tier-card hot">
             <span class="tpop">Most Popular</span>
             <span class="tname">Gold</span>
-            <div class="tprice"><span class="tamt" data-m="$20" data-a="$18">$20</span> <span class="tper">/ truck / mo</span></div>
+            <div class="tprice"><span class="tamt" data-m="$20" data-a="$18">$20</span> <span class="tper">/ truck / mo · 10 staff logins</span></div>
             <p class="bill-note">Billed annually</p>
-            <p class="ttag">Everything in Silver, plus the AI tools on your own data.</p>
-            <div class="tblk">
-              <h4>Everything in Silver</h4>
-              <ul>
-                <li>Everything in Silver</li>
-                <li>10 staff logins</li>
-              </ul>
-            </div>
+            <p class="ttag">Everything in Silver, plus:</p>
             <div class="tblk">
               <h4>TruMASO AI — Works on Its Own</h4>
               <ul>
-                <li>Loads evaluated &amp; ranked before you look</li>
-                <li>Fuel stops planned on every route</li>
-                <li>Receipts read &amp; filed by themselves</li>
-                <li>Your Morning Brief, ready before you are</li>
-                <li>Ask the AI Assistant — it knows your numbers</li>
+                <li>Loads ranked before you look</li>
+                <li>Fuel planned on every route</li>
+                <li>Receipts read &amp; filed automatically</li>
+                <li>Morning Brief, ready before you are</li>
+                <li>AI Assistant that knows your numbers</li>
               </ul>
             </div>
             <div class="tblk">
-              <h4>Back Office</h4>
+              <h4>Back Office &amp; People</h4>
               <ul>
                 <li>E-signatures</li>
                 <li>QuickBooks sync</li>
                 <li>Cash Radar · claims &amp; tolls</li>
-              </ul>
-            </div>
-            <div class="tblk">
-              <h4>HR &amp; Onboarding</h4>
-              <ul>
                 <li>People, offer letters &amp; hiring</li>
               </ul>
             </div>
@@ -2338,15 +2320,13 @@
           </div>
           <div class="tier-card">
             <span class="tname">Platinum</span>
-            <div class="tprice"><span class="tamt" data-m="$25" data-a="$22.50">$25</span> <span class="tper">/ truck / mo</span></div>
+            <div class="tprice"><span class="tamt" data-m="$25" data-a="$22.50">$25</span> <span class="tper">/ truck / mo · Unlimited staff logins</span></div>
             <p class="bill-note">Billed annually</p>
-            <p class="ttag">Everything in Gold, with us in your corner.</p>
+            <p class="ttag">Everything in Gold, plus:</p>
             <div class="tblk">
-              <h4>Everything in Gold, Plus</h4>
               <ul>
                 <li>Timesheets, payroll &amp; leave</li>
-                <li>White-label branding — invoices + portal</li>
-                <li>Unlimited staff logins</li>
+                <li>White-label invoices + portal</li>
                 <li>Larger AI allowance</li>
               </ul>
             </div>
@@ -4761,16 +4741,9 @@
           </div>
           <div class="tier-card">
             <span class="tname">Silver</span>
-            <div class="tprice"><span class="tamt" data-m="$15" data-a="$13.50">$15</span> <span class="tper">/ truck / mo</span></div>
+            <div class="tprice"><span class="tamt" data-m="$15" data-a="$13.50">$15</span> <span class="tper">/ truck / mo · 5 staff logins</span></div>
             <p class="bill-note">Billed annually</p>
-            <p class="ttag">Everything in Bronze, connected to the real world.</p>
-            <div class="tblk">
-              <h4>Everything in Bronze</h4>
-              <ul>
-                <li>Everything in Bronze</li>
-                <li>5 staff logins</li>
-              </ul>
-            </div>
+            <p class="ttag">Everything in Bronze, plus:</p>
             <div class="tblk">
               <h4>Connected Operations</h4>
               <ul>
@@ -4792,37 +4765,25 @@
           <div class="tier-card hot">
             <span class="tpop">Most Popular</span>
             <span class="tname">Gold</span>
-            <div class="tprice"><span class="tamt" data-m="$20" data-a="$18">$20</span> <span class="tper">/ truck / mo</span></div>
+            <div class="tprice"><span class="tamt" data-m="$20" data-a="$18">$20</span> <span class="tper">/ truck / mo · 10 staff logins</span></div>
             <p class="bill-note">Billed annually</p>
-            <p class="ttag">Everything in Silver, plus the AI tools on your own data.</p>
-            <div class="tblk">
-              <h4>Everything in Silver</h4>
-              <ul>
-                <li>Everything in Silver</li>
-                <li>10 staff logins</li>
-              </ul>
-            </div>
+            <p class="ttag">Everything in Silver, plus:</p>
             <div class="tblk">
               <h4>TruMASO AI — Works on Its Own</h4>
               <ul>
-                <li>Loads evaluated &amp; ranked before you look</li>
-                <li>Fuel stops planned on every route</li>
-                <li>Receipts read &amp; filed by themselves</li>
-                <li>Your Morning Brief, ready before you are</li>
-                <li>Ask the AI Assistant — it knows your numbers</li>
+                <li>Loads ranked before you look</li>
+                <li>Fuel planned on every route</li>
+                <li>Receipts read &amp; filed automatically</li>
+                <li>Morning Brief, ready before you are</li>
+                <li>AI Assistant that knows your numbers</li>
               </ul>
             </div>
             <div class="tblk">
-              <h4>Back Office</h4>
+              <h4>Back Office &amp; People</h4>
               <ul>
                 <li>E-signatures</li>
                 <li>QuickBooks sync</li>
                 <li>Cash Radar · claims &amp; tolls</li>
-              </ul>
-            </div>
-            <div class="tblk">
-              <h4>HR &amp; Onboarding</h4>
-              <ul>
                 <li>People, offer letters &amp; hiring</li>
               </ul>
             </div>
@@ -4830,15 +4791,13 @@
           </div>
           <div class="tier-card">
             <span class="tname">Platinum</span>
-            <div class="tprice"><span class="tamt" data-m="$25" data-a="$22.50">$25</span> <span class="tper">/ truck / mo</span></div>
+            <div class="tprice"><span class="tamt" data-m="$25" data-a="$22.50">$25</span> <span class="tper">/ truck / mo · Unlimited staff logins</span></div>
             <p class="bill-note">Billed annually</p>
-            <p class="ttag">Everything in Gold, with us in your corner.</p>
+            <p class="ttag">Everything in Gold, plus:</p>
             <div class="tblk">
-              <h4>Everything in Gold, Plus</h4>
               <ul>
                 <li>Timesheets, payroll &amp; leave</li>
-                <li>White-label branding — invoices + portal</li>
-                <li>Unlimited staff logins</li>
+                <li>White-label invoices + portal</li>
                 <li>Larger AI allowance</li>
               </ul>
             </div>
