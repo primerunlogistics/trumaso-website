@@ -1670,7 +1670,7 @@
       @media (max-width:560px){.eld-foot{font-size:.8rem;padding:11px 10px;gap:8px}.eld-foot .num{font-size:.7rem}.eld-miles-word{display:none}}
       .eld-marker{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:5}
       .eld-marker .em-chip{position:absolute;left:0;top:-30px;transform:translateX(-50%);background:#fff;border:1px solid #c8cdd2;border-radius:999px;padding:1px 7px;font-family:var(--mono);font-size:9.5px;font-weight:600;white-space:nowrap;box-shadow:0 1px 4px rgba(15,42,74,.25)}
-      .eld-marker .em-glyph{position:absolute;left:0;top:0;width:36px;height:20px;margin:-10px 0 0 -18px;transform-origin:50% 50%;filter:drop-shadow(0 1px 2px rgba(15,42,74,.35))}
+      .eld-marker .em-glyph{position:absolute;left:0;top:0;width:18px;height:10px;margin:-5px 0 0 -9px;transform-origin:50% 50%;filter:drop-shadow(0 1px 2px rgba(15,42,74,.35))}
       .eld-marker .em-pulse{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid rgba(120,110,150,.55);animation:eldpulse 2.8s ease-out infinite;pointer-events:none}
       @keyframes eldpulse{0%{transform:scale(.45);opacity:.85}70%{transform:scale(1.25);opacity:0}100%{transform:scale(1.25);opacity:0}}
       .dtruck-chip rect{fill:#fff;stroke-width:1}
@@ -8864,7 +8864,9 @@
   (function(){
     var trucks=wrap.querySelectorAll('.dtruck');
     function face(g, ang){
-      g.setAttribute('transform','rotate('+(ang*180/Math.PI).toFixed(1)+')');
+      /* glyph at half size, scaled about its own centre (-1.5,0) so the
+         truck stays centred on its route point; rotation unchanged */
+      g.setAttribute('transform','rotate('+(ang*180/Math.PI).toFixed(1)+') translate(-1.5 0) scale(0.5) translate(1.5 0)');
     }
     var items=[];
     for(var i=0;i<trucks.length;i++){
@@ -8927,7 +8929,7 @@
     r109:{color:'#3949ab', phase:1.44, dur:70000, label:'109 · Dallas', cross:[{p:[33.55,-94.05],jur:'AR'},{p:[35.62,-89.50],jur:'TN'},{p:[36.90,-86.40],jur:'KY',label:'109 · Kentucky'}], pts:[[32.78,-96.80],[33.02,-94.80],[33.42,-94.24],[33.55,-94.05],[34.75,-92.29],[35.15,-90.05],[35.62,-89.50],[35.75,-88.30],[36.16,-86.78],[36.90,-86.40],[37.40,-85.90],[38.10,-85.80],[38.25,-85.76]]}
   };
   function glyphSVG(color){
-    return '<svg width="36" height="20" viewBox="-18 -10 36 20"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="'+color+'"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="'+color+'"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#e8eef4"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></svg>';
+    return '<svg width="18" height="10" viewBox="-18 -10 36 20"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="'+color+'"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="'+color+'"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#e8eef4"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></svg>';
   }
   window.__eldMapInit=function(){
     try{
