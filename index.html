@@ -173,7 +173,7 @@
          961px the shared single-column accordion rules above apply as before. */
       @media (min-width:961px){
         .dd[data-menu="solutions"]{position:static}
-        .dd-panel.dd-wide{grid-template-columns:repeat(3,1fr);width:min(1180px,calc(100vw - 32px));top:calc(100% - 20px)}
+        .dd-panel.dd-wide{grid-template-columns:repeat(3,1fr);width:min(960px,calc(100vw - 32px));top:calc(100% - 20px);padding:14px;gap:4px 14px}
         /* Desktop top-level nav stays plain text: no coral underline under
            the current section's button and no tint box on the last-visited
            link. The phone menu (≤960px) keeps its stronger visited
@@ -184,14 +184,19 @@
       /* Solutions panel only: icon-tile rows — a 58px pale tile at the left of
          each entry, bold name and description stacked beside it; the footer
          strip becomes a flex row with the Pricing link at the right. */
-      .dd[data-menu="solutions"] .dd-panel a{display:flex;align-items:flex-start;gap:14px;padding:.85rem .8rem}
-      .dd[data-menu="solutions"] .dd-panel a .ic{flex:none;width:58px;height:58px;margin-top:0;border-radius:13px;background:var(--pale);border:1px solid transparent;display:grid;place-items:center;color:var(--navy)}
-      .dd[data-menu="solutions"] .dd-panel a .ic svg{width:27px;height:27px;display:block}
+      .dd[data-menu="solutions"] .dd-panel a{display:flex;align-items:flex-start;gap:10px;padding:.55rem .6rem}
+      .dd[data-menu="solutions"] .dd-panel a .ic{flex:none;width:42px;height:42px;margin-top:0;border-radius:10px;background:var(--pale);border:1px solid transparent;display:grid;place-items:center;color:var(--navy)}
+      .dd[data-menu="solutions"] .dd-panel a .ic svg{width:20px;height:20px;display:block}
       .dd[data-menu="solutions"] .dd-panel a .tx{min-width:0}
-      .dd[data-menu="solutions"] .dd-panel a b{font-size:1.04rem;line-height:1.25}
-      .dd[data-menu="solutions"] .dd-panel a .tx>span{font-size:.88rem;line-height:1.45;margin-top:3px}
+      .dd[data-menu="solutions"] .dd-panel a b{font-size:.94rem;line-height:1.25}
+      .dd[data-menu="solutions"] .dd-panel a .tx>span{font-size:.81rem;line-height:1.4;margin-top:2px}
+      @media (min-width:1021px){
+        .dd[data-menu="solutions"] .dd-panel a .tx>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      }
       .dd[data-menu="solutions"] .dd-side{display:flex;align-items:center;justify-content:space-between;gap:14px 22px;flex-wrap:wrap}
       .dd[data-menu="solutions"] .dd-side .sol-pricing{flex:none;font-weight:800;color:var(--navy);font-size:.95rem}
+      .dd-panel.dd-wide .dd-side{padding:9px 12px;font-size:.82rem}
+      .dd[data-menu="solutions"] .dd-panel .dd-side .sol-pricing{font-size:.88rem;padding:0;min-height:0}
       .head-cta{display:flex;gap:9px;flex:none;align-items:center}
       .menu-btn{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:.45rem .7rem;font-weight:700;color:var(--navy);cursor:pointer;font-family:var(--sans)}
 
