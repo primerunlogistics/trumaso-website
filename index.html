@@ -5815,6 +5815,7 @@
                 <label for="tf-phone">Phone number <span class="req" aria-hidden="true">*</span></label>
                 <input type="tel" id="tf-phone" name="phone" autocomplete="tel" required />
               </div>
+              <div id="trial-turnstile"></div>
               <button type="submit" class="btn btn-coral" id="trial-submit" style="width:100%">Request my free trial</button>
             </form>
           </div>
@@ -7305,6 +7306,29 @@
   var msg = document.getElementById('trial-msg');
   var btn = document.getElementById('trial-submit');
   var sending = false;
+  /* Cloudflare Turnstile (pf465 / P-5): fetch the public site key from the
+     platform at load. Only when a key is configured do we load Turnstile
+     and render one explicit widget; otherwise the form behaves exactly as
+     before (the server enforces only when its secret is configured). */
+  var tsWidgetId = null;
+  function tsActive(){ return tsWidgetId !== null && typeof window.turnstile !== 'undefined'; }
+  function tsReset(){ if(tsActive()){ try{ window.turnstile.reset(tsWidgetId); }catch(e){} } }
+  fetch('https://app.trumaso.com/api/site-config').then(function(res){
+    return res.ok ? res.json() : null;
+  }).then(function(cfg){
+    var key = (cfg && cfg.turnstile_site_key) ? String(cfg.turnstile_site_key).trim() : '';
+    if(!key) return;
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.defer = true;
+    s.onload = function(){
+      try{
+        tsWidgetId = window.turnstile.render(document.getElementById('trial-turnstile'), { sitekey: key });
+      }catch(e){ tsWidgetId = null; }
+    };
+    document.head.appendChild(s);
+  }).catch(function(){ /* config unreachable — no widget, form unchanged */ });
   function show(text, ok){
     msg.textContent = text;
     msg.className = 'form-msg show ' + (ok ? 'ok' : 'err');
@@ -7336,6 +7360,16 @@
       btn.disabled = false;
       btn.textContent = label;
     }
+    if(tsActive()){
+      var tsToken = '';
+      try{ tsToken = window.turnstile.getResponse(tsWidgetId) || ''; }catch(e){}
+      if(!tsToken){
+        done();
+        show('Please complete the verification above and try again.', false);
+        return;
+      }
+      payload['cf-turnstile-response'] = tsToken;
+    }
     fetch('https://app.trumaso.com/api/trial-request', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -7359,6 +7393,19 @@
         }, function(){
           done();
           show('Please check the details you entered and try again.', false);
+        });
+        return;
+      }
+      if(res.status === 403){
+        res.json().then(function(data){
+          done();
+          tsReset();
+          var m = (data && data.message) || 'Verification failed — please complete the verification and try again.';
+          show(m, false);
+        }, function(){
+          done();
+          tsReset();
+          show('Verification failed — please complete the verification and try again.', false);
         });
         return;
       }
