@@ -1664,6 +1664,9 @@
       .eld-drawn svg{width:100%;height:100%;display:block}
       .eld-foot{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--navy);color:#fff;padding:11px 16px;font-weight:700;font-size:.95rem}
       .eld-foot .num{font-family:var(--mono);font-weight:600;font-size:.82rem;color:#c3d2e4}
+      .eld-foot>span:first-child{letter-spacing:-.03em;white-space:nowrap}
+      .eld-foot>span:last-child{white-space:nowrap}
+      @media (max-width:560px){.eld-foot{font-size:.8rem;padding:11px 10px;gap:8px}.eld-foot .num{font-size:.7rem}.eld-miles-word{display:none}}
       .eld-marker{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:5}
       .eld-marker .em-chip{position:absolute;left:0;top:-30px;transform:translateX(-50%);background:#fff;border:1px solid #c8cdd2;border-radius:999px;padding:1px 7px;font-family:var(--mono);font-size:9.5px;font-weight:600;white-space:nowrap;box-shadow:0 1px 4px rgba(15,42,74,.25)}
       .eld-marker .em-glyph{position:absolute;left:0;top:0;width:36px;height:20px;margin:-10px 0 0 -18px;transform-origin:50% 50%;filter:drop-shadow(0 1px 2px rgba(15,42,74,.35))}
@@ -2231,12 +2234,12 @@
               </g>
               <g class="trk" transform="translate(180,105)">
                 <circle class="pulsing" r="15" fill="rgba(240,81,58,.45)"/>
-                <g class="trk-glyph"><rect x="-17" y="-14" width="20" height="12" rx="1.5" fill="#0f2a4a"/><path d="M4 -2 V-10 H9 L13.5 -5 V-2 Z" fill="#0f2a4a"/><rect x="6" y="-9" width="3.2" height="3.4" fill="#e8eef4"/><circle cx="-10" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/><circle cx="9.5" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/></g>
+                <g class="trk-glyph"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="#0f2a4a"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="#0f2a4a"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#e8eef4"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></g>
                 <text y="-19" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#0f2a4a" text-anchor="middle">TRUCK 101 · I-45 S</text>
               </g>
               <g class="trk" transform="translate(74,128)">
                 <circle class="pulsing" r="13" fill="rgba(240,81,58,.35)"/>
-                <g class="trk-glyph"><rect x="-17" y="-14" width="20" height="12" rx="1.5" fill="#f0513a"/><path d="M4 -2 V-10 H9 L13.5 -5 V-2 Z" fill="#f0513a"/><rect x="6" y="-9" width="3.2" height="3.4" fill="#fdf3d8"/><circle cx="-10" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/><circle cx="9.5" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/></g>
+                <g class="trk-glyph"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="#f0513a"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="#f0513a"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#fdf3d8"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></g>
                 <text y="-17" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#0f2a4a" text-anchor="middle">TRUCK 102</text>
               </g>
             </svg>
@@ -4599,7 +4602,7 @@
           <g font-family="IBM Plex Mono" font-size="11.5" font-weight="600" fill="#0f2a4a"><text x="110" y="34" text-anchor="middle">DALLAS</text><text x="262" y="206" text-anchor="middle">HOUSTON</text></g>
           <g class="trk" transform="translate(180,105)">
             <circle class="pulsing" r="15" fill="rgba(240,81,58,.45)"/>
-            <g class="trk-glyph"><rect x="-17" y="-14" width="20" height="12" rx="1.5" fill="#0f2a4a"/><path d="M4 -2 V-10 H9 L13.5 -5 V-2 Z" fill="#0f2a4a"/><rect x="6" y="-9" width="3.2" height="3.4" fill="#e8eef4"/><circle cx="-10" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/><circle cx="9.5" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/></g>
+            <g class="trk-glyph"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="#0f2a4a"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="#0f2a4a"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#e8eef4"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></g>
             <text y="-19" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" fill="#0f2a4a" text-anchor="middle">TRUCK 101 · I-45 S</text>
           </g>
         </svg>
@@ -4917,35 +4920,39 @@
 <text class="map-gulf" x="452" y="432">Gulf of Mexico</text>
 <g fill="#dfe8d2"><ellipse cx="120" cy="200" rx="52" ry="26"/><ellipse cx="392" cy="96" rx="60" ry="22"/><ellipse cx="238" cy="392" rx="55" ry="20"/><ellipse cx="470" cy="300" rx="34" ry="30"/></g>
 <g stroke="#c4c9c2" stroke-width="1.3" fill="none"><path d="M0,180 L118,190 L208,168"/><path d="M118,252 L205,240 L292,208"/><path d="M74,300 L150,285 L205,240"/><path d="M165,205 L250,190 L322,198"/><path d="M398,332 L420,250 L420,190"/><path d="M250,178 L285,260 L290,300"/><path d="M372,162 L388,202 L398,332"/><path d="M96,268 L150,285 L272,348"/></g>
-<g stroke="#b9beb4" stroke-width="1.4" stroke-linejoin="round" fill="none"><path d="M0,118 H118 V252 L96,268 L74,300 L40,318 H0"/><path d="M118,118 H208 V168 L250,178 L285,168 L330,176 L372,162 L408,172 L420,190 V300 L402,338 L368,352 L330,398 L306,432 L262,392 L205,352 L140,322 L74,300"/><path d="M208,58 H432 V150 L408,172"/><path d="M432,58 H540 V190 L470,168 L420,190"/><path d="M420,190 L470,200 L505,218 V368 L440,352 L402,338"/></g>
+<g stroke="#b9beb4" stroke-width="1.4" stroke-linejoin="round" fill="none"><path d="M0,118 H118 V252 L96,268 L74,300 L40,318 H0"/><path d="M118,118 H208 V168 L250,178 L285,168 L330,176 L372,162 L408,172 L420,190 V300 L402,338 L368,352 L330,398 L306,432 L262,392 L205,352 L140,322 L74,300"/><path d="M208,58 H432 V150 L408,172"/><path d="M432,58 H486 V150 L470,168 L420,190"/><path d="M492,58 H540 V96 L512,88 L494,92 Z"/><path d="M494,92 L512,88 L540,96 V148 L512,156 L490,148 Z"/><path d="M420,190 L470,200 L505,218 V368 L440,352 L402,338"/></g>
 <g fill="none" stroke-linecap="round">
-<g stroke="#ffffff" stroke-width="7"><path id="dr10" d="M70,295 L168,314 L272,348 L338,344 L398,332"/><path id="dr35" d="M330,118 L328,155 L322,198 L306,240 L290,300 L272,348"/><path id="dr45" d="M322,198 L356,258 L398,332"/><path id="dr40" d="M170,140 L250,126 L330,118 L404,124 L472,138"/><path id="dr20" d="M292,208 L322,198 L388,202 L455,215"/></g>
-<g stroke="#f9b04e" stroke-width="4"><path d="M70,295 L168,314 L272,348 L338,344 L398,332"/><path d="M330,118 L328,155 L322,198 L306,240 L290,300 L272,348"/><path d="M322,198 L356,258 L398,332"/></g>
-<g stroke="#fcd34d" stroke-width="4"><path d="M170,140 L250,126 L330,118 L404,124 L472,138"/><path d="M292,208 L322,198 L388,202 L455,215"/></g>
+<g stroke="#ffffff" stroke-width="7"><path id="dr10" d="M70,295 L168,314 L272,348 L338,344 L398,332"/><path id="dr35" d="M330,118 L328,155 L322,198 L306,240 L290,300 L272,348"/><path id="dr45" d="M322,198 L356,258 L398,332"/><path id="dr40" d="M170,140 L250,126 L330,118 L404,124 L462,140"/><path id="dr20" d="M292,208 L322,198 L388,202 L455,215"/><path id="dr10nm" d="M70,295 L56,278 L40,262"/><path id="dr40ky" d="M322,198 L395,168 L462,140 L492,152 L522,118 L516,68"/></g>
+<g stroke="#f9b04e" stroke-width="4"><path d="M70,295 L168,314 L272,348 L338,344 L398,332"/><path d="M330,118 L328,155 L322,198 L306,240 L290,300 L272,348"/><path d="M322,198 L356,258 L398,332"/><path d="M70,295 L56,278 L40,262"/></g>
+<g stroke="#fcd34d" stroke-width="4"><path d="M170,140 L250,126 L330,118 L404,124 L462,140"/><path d="M292,208 L322,198 L388,202 L455,215"/><path d="M322,198 L395,168 L462,140 L492,152 L522,118 L516,68"/></g>
 </g>
 <text class="map-state" x="228" y="268">TEXAS</text>
 <text class="map-state" x="262" y="98">OKLAHOMA</text>
 <text class="map-state" x="18" y="208">NEW MEXICO</text>
-<text class="map-state" x="466" y="106">ARKANSAS</text>
+<text class="map-state" x="458" y="106">ARKANSAS</text>
+<text class="map-state" x="495" y="80" text-anchor="middle">KENTUCKY</text>
+<text class="map-state" x="488" y="134" text-anchor="middle">TENNESSEE</text>
 <text class="map-state" x="440" y="292">LOUISIANA</text>
-<g fill="#ffffff" stroke="#7a8288" stroke-width="1.2"><circle cx="70" cy="295" r="3"/><circle cx="150" cy="285" r="3"/><circle cx="165" cy="205" r="3"/><circle cx="170" cy="140" r="3"/><circle cx="292" cy="208" r="3"/><circle cx="322" cy="198" r="3"/><circle cx="290" cy="300" r="3"/><circle cx="272" cy="348" r="3"/><circle cx="398" cy="332" r="3"/><circle cx="330" cy="118" r="3"/><circle cx="472" cy="138" r="3"/><circle cx="455" cy="215" r="3"/><circle cx="388" cy="202" r="3"/></g>
-<g class="map-city"><text x="70" y="314" text-anchor="middle">El Paso</text><text x="158" y="282">Midland</text><text x="157" y="209" text-anchor="end">Lubbock</text><text x="178" y="137">Amarillo</text><text x="286" y="226" text-anchor="end">Fort Worth</text><text x="330" y="192">Dallas</text><text x="282" y="297" text-anchor="end">Austin</text><text x="264" y="352" text-anchor="end">San Antonio</text><text x="406" y="326">Houston</text><text x="338" y="112">Oklahoma City</text><text x="464" y="132" text-anchor="end">Little Rock</text><text x="455" y="234" text-anchor="middle">Shreveport</text><text x="388" y="190" text-anchor="middle">Tyler</text></g>
+<g fill="#ffffff" stroke="#7a8288" stroke-width="1.2"><circle cx="70" cy="295" r="3"/><circle cx="150" cy="285" r="3"/><circle cx="165" cy="205" r="3"/><circle cx="170" cy="140" r="3"/><circle cx="292" cy="208" r="3"/><circle cx="322" cy="198" r="3"/><circle cx="290" cy="300" r="3"/><circle cx="272" cy="348" r="3"/><circle cx="398" cy="332" r="3"/><circle cx="330" cy="118" r="3"/><circle cx="462" cy="140" r="3"/><circle cx="492" cy="152" r="3"/><circle cx="522" cy="118" r="3"/><circle cx="516" cy="68" r="3"/><circle cx="455" cy="215" r="3"/><circle cx="388" cy="202" r="3"/><circle cx="40" cy="262" r="3"/></g>
+<g class="map-city"><text x="70" y="314" text-anchor="middle">El Paso</text><text x="158" y="282">Midland</text><text x="157" y="209" text-anchor="end">Lubbock</text><text x="178" y="137">Amarillo</text><text x="286" y="226" text-anchor="end">Fort Worth</text><text x="330" y="192">Dallas</text><text x="282" y="297" text-anchor="end">Austin</text><text x="264" y="352" text-anchor="end">San Antonio</text><text x="406" y="326">Houston</text><text x="338" y="112">Oklahoma City</text><text x="455" y="134" text-anchor="end">Little Rock</text><text x="494" y="169" text-anchor="middle">Memphis</text><text x="537" y="110" text-anchor="end">Nashville</text><text x="510" y="60" text-anchor="end">Louisville</text><text x="455" y="234" text-anchor="middle">Shreveport</text><text x="388" y="190" text-anchor="middle">Tyler</text><text x="42" y="250" text-anchor="middle">Las Cruces</text></g>
 <g transform="translate(298,258)"><path d="M-11,-10 h22 v9 c0,7 -5,11 -11,14 c-6,-3 -11,-7 -11,-14 z" fill="#3b5b84" stroke="#ffffff" stroke-width="1.4"/><path d="M-11,-10 h22 v6 h-22 z" fill="#bf3b2e"/><text y="8" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">35</text></g>
 <g transform="translate(368,262)"><path d="M-11,-10 h22 v9 c0,7 -5,11 -11,14 c-6,-3 -11,-7 -11,-14 z" fill="#3b5b84" stroke="#ffffff" stroke-width="1.4"/><path d="M-11,-10 h22 v6 h-22 z" fill="#bf3b2e"/><text y="8" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">45</text></g>
 <g transform="translate(222,324)"><path d="M-11,-10 h22 v9 c0,7 -5,11 -11,14 c-6,-3 -11,-7 -11,-14 z" fill="#3b5b84" stroke="#ffffff" stroke-width="1.4"/><path d="M-11,-10 h22 v6 h-22 z" fill="#bf3b2e"/><text y="8" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">10</text></g>
 <g transform="translate(252,100)"><path d="M-11,-10 h22 v9 c0,7 -5,11 -11,14 c-6,-3 -11,-7 -11,-14 z" fill="#3b5b84" stroke="#ffffff" stroke-width="1.4"/><path d="M-11,-10 h22 v6 h-22 z" fill="#bf3b2e"/><text y="8" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">40</text></g>
 <g transform="translate(424,232)"><path d="M-11,-10 h22 v9 c0,7 -5,11 -11,14 c-6,-3 -11,-7 -11,-14 z" fill="#3b5b84" stroke="#ffffff" stroke-width="1.4"/><path d="M-11,-10 h22 v6 h-22 z" fill="#bf3b2e"/><text y="8" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">20</text></g>
-<g class="dtruck" data-path="dr40" data-phase="0.05" data-dur="30"><g class="dtruck-chip"><rect x="-38.0" y="-38" width="76" height="14" rx="7" stroke="#cf8507"/><text x="0" y="-27.5" fill="#cf8507">105 · Amarillo</text></g><g class="dtruck-glyph"><rect x="-17" y="-14" width="20" height="12" rx="1.5" fill="#cf8507"/><path d="M4 -2 V-10 H9 L13.5 -5 V-2 Z" fill="#cf8507"/><rect x="6" y="-9" width="3.2" height="3.4" fill="#fdf3d8"/><circle cx="-10" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/><circle cx="9.5" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/></g></g>
-<g class="dtruck" data-path="dr45" data-phase="0.35" data-dur="26"><g class="dtruck-chip"><rect x="-41.0" y="-38" width="82" height="14" rx="7" stroke="#f0513a"/><text x="0" y="-27.5" fill="#f0513a">102 · Fort Worth</text></g><g class="dtruck-glyph"><rect x="-17" y="-14" width="20" height="12" rx="1.5" fill="#f0513a"/><path d="M4 -2 V-10 H9 L13.5 -5 V-2 Z" fill="#f0513a"/><rect x="6" y="-9" width="3.2" height="3.4" fill="#fdeae6"/><circle cx="-10" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/><circle cx="9.5" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/></g></g>
-<g class="dtruck" data-path="dr35" data-phase="0.15" data-dur="28"><g class="dtruck-chip"><rect x="-32.0" y="-38" width="64" height="14" rx="7" stroke="#0f2a4a"/><text x="0" y="-27.5" fill="#0f2a4a">101 · Dallas</text></g><g class="dtruck-glyph"><rect x="-17" y="-14" width="20" height="12" rx="1.5" fill="#0f2a4a"/><path d="M4 -2 V-10 H9 L13.5 -5 V-2 Z" fill="#0f2a4a"/><rect x="6" y="-9" width="3.2" height="3.4" fill="#d9e9f5"/><circle cx="-10" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/><circle cx="9.5" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/></g></g>
-<g class="dtruck" data-path="dr20" data-phase="0.45" data-dur="24"><g class="dtruck-chip"><rect x="-29.0" y="-38" width="58" height="14" rx="7" stroke="#2e7d32"/><text x="0" y="-27.5" fill="#2e7d32">106 · Tyler</text></g><g class="dtruck-glyph"><rect x="-17" y="-14" width="20" height="12" rx="1.5" fill="#2e7d32"/><path d="M4 -2 V-10 H9 L13.5 -5 V-2 Z" fill="#2e7d32"/><rect x="6" y="-9" width="3.2" height="3.4" fill="#e2f1e1"/><circle cx="-10" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/><circle cx="9.5" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/></g></g>
-<g class="dtruck" data-path="dr10" data-phase="0.55" data-dur="32"><g class="dtruck-chip"><rect x="-34.0" y="-38" width="68" height="14" rx="7" stroke="#0e7c7b"/><text x="0" y="-27.5" fill="#0e7c7b">104 · Houston</text></g><g class="dtruck-glyph"><rect x="-17" y="-14" width="20" height="12" rx="1.5" fill="#0e7c7b"/><path d="M4 -2 V-10 H9 L13.5 -5 V-2 Z" fill="#0e7c7b"/><rect x="6" y="-9" width="3.2" height="3.4" fill="#dcf2f1"/><circle cx="-10" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/><circle cx="9.5" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/></g></g>
-<g class="dtruck-idle" transform="translate(414,352)"><circle class="idle-pulse" cx="0" cy="-6" r="12" fill="none" stroke="#9890ab" stroke-width="1.6"/><g class="dtruck-chip"><rect x="-27.0" y="-38" width="54" height="14" rx="7" stroke="#6f6884"/><text x="0" y="-27.5" fill="#6f6884">103 · Idle</text></g><g transform="scale(-1,1)"><rect x="-17" y="-14" width="20" height="12" rx="1.5" fill="#a49cb8"/><path d="M4 -2 V-10 H9 L13.5 -5 V-2 Z" fill="#a49cb8"/><rect x="6" y="-9" width="3.2" height="3.4" fill="#e8e6ef"/><circle cx="-10" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/><circle cx="9.5" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/></g></g>
-<g class="dtruck-idle" transform="translate(92,308)"><circle class="idle-pulse" cx="0" cy="-6" r="12" fill="none" stroke="#8b98a0" stroke-width="1.6"/><g class="dtruck-chip"><rect x="-27.0" y="-38" width="54" height="14" rx="7" stroke="#5d6b74"/><text x="0" y="-27.5" fill="#5d6b74">107 · Idle</text></g><g transform="rotate(11)"><rect x="-17" y="-14" width="20" height="12" rx="1.5" fill="#9aa7ae"/><path d="M4 -2 V-10 H9 L13.5 -5 V-2 Z" fill="#9aa7ae"/><rect x="6" y="-9" width="3.2" height="3.4" fill="#e6ecef"/><circle cx="-10" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/><circle cx="9.5" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/></g></g>
+<g class="dtruck" data-path="dr40" data-phase="0.05" data-dur="30"><g class="dtruck-chip"><rect x="-38.0" y="-38" width="76" height="14" rx="7" stroke="#cf8507"/><text x="0" y="-27.5" fill="#cf8507">105 · Amarillo</text></g><g class="dtruck-glyph"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="#cf8507"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="#cf8507"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#fdf3d8"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></g></g>
+<g class="dtruck" data-path="dr45" data-phase="0.35" data-dur="26"><g class="dtruck-chip"><rect x="-41.0" y="-38" width="82" height="14" rx="7" stroke="#f0513a"/><text x="0" y="-27.5" fill="#f0513a">102 · Fort Worth</text></g><g class="dtruck-glyph"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="#f0513a"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="#f0513a"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#fdeae6"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></g></g>
+<g class="dtruck" data-path="dr35" data-phase="0.15" data-dur="28"><g class="dtruck-chip"><rect x="-32.0" y="-38" width="64" height="14" rx="7" stroke="#0f2a4a"/><text x="0" y="-27.5" fill="#0f2a4a">101 · Dallas</text></g><g class="dtruck-glyph"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="#0f2a4a"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="#0f2a4a"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#d9e9f5"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></g></g>
+<g class="dtruck" data-path="dr20" data-phase="0.45" data-dur="24"><g class="dtruck-chip"><rect x="-29.0" y="-38" width="58" height="14" rx="7" stroke="#2e7d32"/><text x="0" y="-27.5" fill="#2e7d32">106 · Tyler</text></g><g class="dtruck-glyph"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="#2e7d32"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="#2e7d32"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#e2f1e1"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></g></g>
+<g class="dtruck" data-path="dr10" data-phase="0.55" data-dur="32"><g class="dtruck-chip"><rect x="-34.0" y="-38" width="68" height="14" rx="7" stroke="#0e7c7b"/><text x="0" y="-27.5" fill="#0e7c7b">104 · Houston</text></g><g class="dtruck-glyph"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="#0e7c7b"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="#0e7c7b"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#dcf2f1"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></g></g>
+<g class="dtruck" data-path="dr10nm" data-phase="0.1" data-dur="30" data-jur="NM" data-cross="0.45" data-label-tx="108 · El Paso" data-label-jur="108 · New Mexico"><g class="dtruck-chip"><rect x="-45" y="-38" width="90" height="14" rx="7" stroke="#6a4c93"/><text x="0" y="-27.5" fill="#6a4c93">108 · El Paso</text></g><g class="dtruck-glyph"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="#6a4c93"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="#6a4c93"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#e9e2f4"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></g></g>
+<g class="dtruck" data-path="dr40ky" data-phase="0.3" data-dur="34" data-jur="KY" data-cross="0.92" data-label-tx="109 · Dallas" data-label-jur="109 · Kentucky"><g class="dtruck-chip"><rect x="-40" y="-38" width="80" height="14" rx="7" stroke="#3949ab"/><text x="0" y="-27.5" fill="#3949ab">109 · Dallas</text></g><g class="dtruck-glyph"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="#3949ab"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="#3949ab"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#dde3f5"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></g></g>
+<g class="dtruck-idle" transform="translate(414,352)"><circle class="idle-pulse" cx="0" cy="0" r="12" fill="none" stroke="#9890ab" stroke-width="1.6"/><g class="dtruck-chip"><rect x="-27.0" y="-38" width="54" height="14" rx="7" stroke="#6f6884"/><text x="0" y="-27.5" fill="#6f6884">103 · Idle</text></g><g transform="scale(-1,1)"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="#a49cb8"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="#a49cb8"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#e8e6ef"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></g></g>
+<g class="dtruck-idle" transform="translate(92,308)"><circle class="idle-pulse" cx="0" cy="0" r="12" fill="none" stroke="#8b98a0" stroke-width="1.6"/><g class="dtruck-chip"><rect x="-27.0" y="-38" width="54" height="14" rx="7" stroke="#5d6b74"/><text x="0" y="-27.5" fill="#5d6b74">107 · Idle</text></g><g transform="rotate(11)"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="#9aa7ae"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="#9aa7ae"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#e6ecef"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></g></g>
 </svg>
                 </div>
               </div>
-              <div class="eld-foot"><span>Jurisdiction miles</span><span class="num">Feeding IFTA</span></div>
+              <div class="eld-foot"><span>IFTA <span class="eld-miles-word">miles </span>· TX <span class="num" id="eld-tx">1,248</span> · NM <span class="num" id="eld-nm">0</span> · KY <span class="num" id="eld-ky">0</span></span><span class="num">Feeding IFTA</span></div>
             </div>
           </div>
         </div>
@@ -8442,6 +8449,27 @@
     if(watchdog) clearTimeout(watchdog);
     wrap.classList.remove('eld-live');
   }
+  /* ----- shared IFTA jurisdiction-miles counter (panel footer) -----
+     One counter, driven by whichever map is visible: the drawn fallback
+     reports mode 'drawn', the real Google Map reports 'live'. Calls from
+     the hidden animation are ignored, so the two never double-drive it.
+     Miles are odometer-style: they accumulate in both travel directions. */
+  var iftaMode='drawn';
+  var iftaMiles={TX:1248, NM:0, KY:0};
+  var iftaShown={TX:1248, NM:0, KY:0};
+  var eldTxEl=document.getElementById('eld-tx');
+  var eldNmEl=document.getElementById('eld-nm');
+  var eldKyEl=document.getElementById('eld-ky');
+  function iftaAdd(mode, jur, miles){
+    if(mode!==iftaMode) return;
+    if(jur!=='TX'&&jur!=='NM'&&jur!=='KY') return;
+    if(!(miles>0)) return;
+    iftaMiles[jur]+=miles;
+    var tx=Math.floor(iftaMiles.TX), nm=Math.floor(iftaMiles.NM), ky=Math.floor(iftaMiles.KY);
+    if(tx!==iftaShown.TX){ iftaShown.TX=tx; if(eldTxEl) eldTxEl.textContent=tx.toLocaleString('en-US'); }
+    if(nm!==iftaShown.NM){ iftaShown.NM=nm; if(eldNmEl) eldNmEl.textContent=nm.toLocaleString('en-US'); }
+    if(ky!==iftaShown.KY){ iftaShown.KY=ky; if(eldKyEl) eldKyEl.textContent=ky.toLocaleString('en-US'); }
+  }
   /* ----- drawn fallback trucks: travel their SVG paths, faced ----- */
   (function(){
     var trucks=wrap.querySelectorAll('.dtruck');
@@ -8453,13 +8481,30 @@
       var t=trucks[i], path=document.getElementById(t.getAttribute('data-path'));
       if(!path) continue;
       items.push({el:t, glyph:t.querySelector('.dtruck-glyph'), path:path, len:path.getTotalLength(),
-        phase:parseFloat(t.getAttribute('data-phase')||'0'), dur:parseFloat(t.getAttribute('data-dur')||'26')*1000});
+        phase:parseFloat(t.getAttribute('data-phase')||'0'), dur:parseFloat(t.getAttribute('data-dur')||'26')*1000,
+        chipText:t.querySelector('.dtruck-chip text'),
+        jurFrac:t.hasAttribute('data-cross')?parseFloat(t.getAttribute('data-cross')):null,
+        jurCode:t.getAttribute('data-jur')||'NM',
+        labelTx:t.getAttribute('data-label-tx'), labelJur:t.getAttribute('data-label-jur'),
+        _lastD:undefined, _jur:'TX'});
     }
     function place(it, now){
       var u = REDUCED ? it.phase : ((now/it.dur + it.phase) % 2);
       var tt = u<1 ? u : 2-u;                       /* ping-pong */
       var dir = u<1 ? 1 : -1;
       var d = tt*it.len;
+      /* IFTA: miles from this truck's own route progress — 2.3 mi per SVG
+         unit (the drawn map's average route scale), both directions. */
+      if(it._lastD===undefined){ it._lastD=d; }
+      else{
+        var dmi=Math.abs(d-it._lastD)*2.3; it._lastD=d;
+        var djur=(it.jurFrac!=null && tt>=it.jurFrac)?it.jurCode:'TX';
+        iftaAdd('drawn', djur, dmi);
+        if(it.jurFrac!=null && it._jur!==djur){
+          it._jur=djur;
+          if(it.chipText) it.chipText.textContent=(djur!=='TX'?it.labelJur:it.labelTx);
+        }
+      }
       var p = it.path.getPointAtLength(d);
       var p2 = it.path.getPointAtLength(Math.max(0, Math.min(it.len, d + dir*2)));
       it.el.setAttribute('transform','translate('+p.x.toFixed(1)+','+p.y.toFixed(1)+')');
@@ -8477,22 +8522,25 @@
     i45:{color:'#f0513a', label:'102 · Fort Worth', pts:[[32.7767,-96.797],[32.33,-96.63],[32.095,-96.469],[31.256,-95.978],[30.723,-95.551],[29.7604,-95.3698]]},
     i10:{color:'#0e7c7b', label:'104 · Houston', pts:[[31.7619,-106.485],[31.46,-104.5],[30.89,-102.87],[30.35,-100.4],[30.05,-99.14],[29.8,-98.9],[29.4241,-98.4936],[29.68,-97.0],[29.6,-96.3],[29.78,-95.9],[29.7604,-95.3698]]},
     i40:{color:'#cf8507', label:'105 · Amarillo', pts:[[35.1988,-101.8313],[35.22,-100.4],[35.15,-98.6],[35.4676,-97.5164],[35.38,-96.0],[35.386,-94.398],[35.05,-93.4],[34.7465,-92.2896]]},
-    i20:{color:'#2e7d32', label:'106 · Tyler', pts:[[32.7555,-97.3308],[32.7767,-96.797],[32.3513,-95.3011],[32.46,-94.5],[32.5252,-93.7502]]}
+    i20:{color:'#2e7d32', label:'106 · Tyler', pts:[[32.7555,-97.3308],[32.7767,-96.797],[32.3513,-95.3011],[32.46,-94.5],[32.5252,-93.7502]]},
+    i10nm:{color:'#6a4c93', label:'108 · El Paso', labelJur:'108 · New Mexico', jur:'NM', crossIdx:2, pts:[[31.04,-104.83],[31.7619,-106.485],[32.0,-106.6],[32.3123,-106.7783]]},
+    i40ky:{color:'#3949ab', label:'109 · Dallas', labelJur:'109 · Kentucky', jur:'KY', crossIdx:4, pts:[[32.7767,-96.797],[34.7465,-92.2896],[35.1495,-90.049],[36.1627,-86.7816],[36.72,-86.57],[38.2527,-85.7585]]}
   };
   function glyphSVG(color){
-    return '<svg width="36" height="20" viewBox="-18 -15 36 20"><rect x="-17" y="-14" width="20" height="12" rx="1.5" fill="'+color+'"/><path d="M4 -2 V-10 H9 L13.5 -5 V-2 Z" fill="'+color+'"/><rect x="6" y="-9" width="3.2" height="3.4" fill="#e8eef4"/><circle cx="-10" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/><circle cx="9.5" cy="0" r="2.6" fill="#20303f" stroke="#fff" stroke-width=".7"/></svg>';
+    return '<svg width="36" height="20" viewBox="-18 -10 36 20"><rect x="-17" y="-6" width="19" height="12" rx="1.5" fill="'+color+'"/><path d="M3 -5.5 H10 Q14 -5.5 14 -1.5 V1.5 Q14 5.5 10 5.5 H3 Z" fill="'+color+'"/><rect x="9.6" y="-4.4" width="2.8" height="8.8" rx="1" fill="#e8eef4"/><rect x="-14.5" y="-7.3" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="-14.5" y="5.4" width="4.5" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="-7.1" width="4.2" height="1.9" rx="0.9" fill="#20303f"/><rect x="8.8" y="5.2" width="4.2" height="1.9" rx="0.9" fill="#20303f"/></svg>';
   }
   window.__eldMapInit=function(){
     try{
       var g=window.google; if(!g||!g.maps){ fallback(); return; }
-      var center={lat:31.2,lng:-99.3};
+      var center={lat:32.3,lng:-96.4};
       var map=new g.maps.Map(document.getElementById('eld-gmap'),{
-        center:center, zoom:6, mapTypeId:'roadmap',
+        center:center, zoom:5, mapTypeId:'roadmap',
         disableDefaultUI:true, gestureHandling:'none', scrollwheel:false,
         draggable:false, keyboardShortcuts:false, disableDoubleClickZoom:true
       });
       var goLive=function(){
         if(settled) return; settled=true;
+        iftaMode='live';
         if(watchdog) clearTimeout(watchdog);
         wrap.classList.add('eld-live');
         startTrucks(g,map);
@@ -8521,7 +8569,8 @@
       html+='<span class="em-chip" style="color:'+this.color+'">'+this.label+'</span>';
       html+='<span class="em-glyph">'+glyphSVG(this.color)+'</span>';
       d.innerHTML=html; this.div=d;
-      this.getPanes().overlayLayer.appendChild(d);
+      d.style.zIndex='999';
+      this.getPanes().floatPane.appendChild(d);
       this.applyFace(this.faceAng);
     };
     TruckOverlay.prototype.applyFace=function(ang){
@@ -8535,6 +8584,12 @@
       this.div.style.left=pt.x+'px'; this.div.style.top=pt.y+'px';
     };
     TruckOverlay.prototype.onRemove=function(){ if(this.div&&this.div.parentNode) this.div.parentNode.removeChild(this.div); this.div=null; };
+    function haversineMi(a,b){
+      var R=3958.8, dLat=(b[0]-a[0])*Math.PI/180, dLng=(b[1]-a[1])*Math.PI/180;
+      var la1=a[0]*Math.PI/180, la2=b[0]*Math.PI/180;
+      var h=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(la1)*Math.cos(la2)*Math.sin(dLng/2)*Math.sin(dLng/2);
+      return 2*R*Math.asin(Math.sqrt(h));
+    }
     var movers=[];
     Object.keys(ROUTES).forEach(function(k, idx){
       var r=ROUTES[k];
@@ -8547,7 +8602,15 @@
         var dx=(r.pts[i][1]-r.pts[i-1][1])*Math.cos(r.pts[i][0]*Math.PI/180), dy=r.pts[i][0]-r.pts[i-1][0];
         cum.push(cum[i-1]+Math.sqrt(dx*dx+dy*dy));
       }
+      /* real road miles for this route, for the IFTA counter */
+      var totalMiles=0;
+      for(var j=1;j<r.pts.length;j++) totalMiles+=haversineMi(r.pts[j-1],r.pts[j]);
       var ov=new TruckOverlay(latlngs[0], r.color, r.label, {pts:r.pts, cum:cum, total:cum[cum.length-1]}, idx*0.17+0.08, 34000+idx*5000, false, 0);
+      ov.milesPerUnit=totalMiles/(cum[cum.length-1]||1);
+      ov.crossCum=(typeof r.crossIdx==='number')?cum[r.crossIdx]:null;
+      ov.jurCode=r.jur||null;
+      ov.labelTx=r.label; ov.labelJur=r.labelJur||r.label;
+      ov._lastTarget=undefined; ov._jur='TX';
       ov.setMap(map); movers.push(ov);
     });
     /* idle trucks */
@@ -8561,6 +8624,18 @@
     }
     function positionTruck(ov, u, map){
       var rt=ov.route; var tt=u<1?u:2-u; var dir=u<1?1:-1; var target=tt*rt.total;
+      /* IFTA: miles from this truck's own route progress, both directions;
+         past the route's crossing point they land in New Mexico. */
+      if(ov._lastTarget===undefined){ ov._lastTarget=target; }
+      else{
+        var dDelta=Math.abs(target-ov._lastTarget); ov._lastTarget=target;
+        var jur=(ov.jurCode!=null && ov.crossCum!=null && target>=ov.crossCum)?ov.jurCode:'TX';
+        iftaAdd('live', jur, dDelta*(ov.milesPerUnit||0));
+        if(ov.crossCum!=null && ov._jur!==jur){
+          ov._jur=jur;
+          if(ov.div){ var chip=ov.div.querySelector('.em-chip'); if(chip) chip.textContent=(jur!=='TX'?ov.labelJur:ov.labelTx); }
+        }
+      }
       var i=1; while(i<rt.cum.length-1 && rt.cum[i]<target) i++;
       var segLen=rt.cum[i]-rt.cum[i-1]||1, f=(target-rt.cum[i-1])/segLen;
       var a=rt.pts[i-1], b=rt.pts[i];
