@@ -173,7 +173,7 @@
          961px the shared single-column accordion rules above apply as before. */
       @media (min-width:961px){
         .dd[data-menu="solutions"]{position:static}
-        .dd-panel.dd-wide{grid-template-columns:repeat(3,1fr);width:min(920px,calc(100vw - 32px));top:calc(100% - 20px)}
+        .dd-panel.dd-wide{grid-template-columns:repeat(3,1fr);width:min(1180px,calc(100vw - 32px));top:calc(100% - 20px)}
         /* Desktop top-level nav stays plain text: no coral underline under
            the current section's button and no tint box on the last-visited
            link. The phone menu (≤960px) keeps its stronger visited
@@ -181,6 +181,17 @@
         nav.main .dd.has-current>.dd-btn{box-shadow:none}
         nav.main>a.was-active{background:none;box-shadow:none}
       }
+      /* Solutions panel only: icon-tile rows — a 58px pale tile at the left of
+         each entry, bold name and description stacked beside it; the footer
+         strip becomes a flex row with the Pricing link at the right. */
+      .dd[data-menu="solutions"] .dd-panel a{display:flex;align-items:flex-start;gap:14px;padding:.85rem .8rem}
+      .dd[data-menu="solutions"] .dd-panel a .ic{flex:none;width:58px;height:58px;margin-top:0;border-radius:13px;background:var(--pale);border:1px solid transparent;display:grid;place-items:center;color:var(--navy)}
+      .dd[data-menu="solutions"] .dd-panel a .ic svg{width:27px;height:27px;display:block}
+      .dd[data-menu="solutions"] .dd-panel a .tx{min-width:0}
+      .dd[data-menu="solutions"] .dd-panel a b{font-size:1.04rem;line-height:1.25}
+      .dd[data-menu="solutions"] .dd-panel a .tx>span{font-size:.88rem;line-height:1.45;margin-top:3px}
+      .dd[data-menu="solutions"] .dd-side{display:flex;align-items:center;justify-content:space-between;gap:14px 22px;flex-wrap:wrap}
+      .dd[data-menu="solutions"] .dd-side .sol-pricing{flex:none;font-weight:800;color:var(--navy);font-size:.95rem}
       .head-cta{display:flex;gap:9px;flex:none;align-items:center}
       .menu-btn{display:none;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:.45rem .7rem;font-weight:700;color:var(--navy);cursor:pointer;font-family:var(--sans)}
 
@@ -1403,22 +1414,16 @@
           <div class="dd" data-menu="solutions">
             <button class="dd-btn" type="button">Solutions <span class="car">▾</span></button>
             <div class="dd-panel dd-wide">
-              <a href="#/profitability" data-nav="profitability"><b>Load Profitability</b><span>Profit-ranked loads &amp; Break-Even Floor</span></a>
-              <a href="#/dispatch" data-nav="dispatch"><b>Dispatch</b><span>One board for trucks, drivers &amp; loads</span></a>
-              <a href="#/invoicing" data-nav="invoicing"><b>Invoicing &amp; Factoring</b><span>Bill fast, factor safely</span></a>
-              <a href="#/driver-app" data-nav="driver-app"><b>Driver App</b><span>Loads, pay &amp; paperwork from the cab</span></a>
-              <a href="#/ifta" data-nav="ifta"><b>IFTA &amp; Compliance</b><span>Jurisdiction miles &amp; weight-distance</span></a>
-              <a href="#/ai-calling" data-nav="ai-calling"><b>AI Agent Calling</b><span>Answers every call, handles check calls 24/7</span></a>
-              <a href="#/morning-brief" data-nav="morning-brief"><b>Morning Brief</b><span>Your whole operation, briefed at 6 AM</span></a>
-              <a href="#/fuel-finder" data-nav="fuel-finder"><b>Fuel Finder</b><span>Cheapest diesel on the route — live prices</span></a>
-              <a href="#/analytics" data-nav="analytics"><b>Analytics &amp; Lane Intelligence</b><span>Your history, priced: lane rates &amp; reports</span></a>
-              <a href="#/compliance" data-nav="compliance"><b>Compliance &amp; Safety</b><span>Checklists, renewals &amp; the weight guardrail</span></a>
-              <a href="#/maintenance" data-nav="maintenance"><b>Preventive Maintenance</b><span>Service schedules by miles &amp; days</span></a>
-              <a href="#/hr-payroll" data-nav="hr-payroll"><b>HR &amp; Payroll</b><span>People, onboarding, timesheets &amp; pay runs</span></a>
-              <a href="#/esign-letters" data-nav="esign-letters"><b>E-Signatures &amp; Letters</b><span>Offers signed online, letters on letterhead</span></a>
-              <a href="#/tracking" data-nav="tracking"><b>Customer Tracking</b><span>A live tracking link for every load</span></a>
-              <a href="#/pricing" data-nav="solutions-pricing"><b>Pricing</b><span>Free up to 2 trucks · per-truck plans</span></a>
-              <div class="dd-side"><b>Start with the board.</b> Every solution runs off the same profit-ranked load board — see it on the <a href="#/profitability" style="display:inline;padding:0;color:var(--blue);font-weight:700">Load Profitability</a> page.</div>
+              <a href="#/dispatch" data-nav="dispatch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><span class="tx"><b>Trucking Dispatch Software</b><span>Dispatch board &amp; DAT loads, every load profit-ranked with its Break-Even Floor</span></span></a>
+              <a href="#/ai-calling" data-nav="ai-calling"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="tx"><b>TruMASO AI Agent</b><span>Answers every call 24/7, makes outbound calls, CSAT scored on every conversation</span></span></a>
+              <a href="#/integrations/eld" data-nav="sol-eld-fuel"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="15" y1="22" y2="22"/><line x1="4" x2="14" y1="9" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg></span><span class="tx"><b>ELD + Fuel Features</b><span>All ELD devices configured, live tracking, fuel cards, cheapest fuel &amp; fuel advice on every route</span></span></a>
+              <a href="#/driver-app" data-nav="driver-app"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></svg></span><span class="tx"><b>Driver App &amp; Settlements</b><span>Loads, pay, settlements &amp; documents from the cab</span></span></a>
+              <a href="#/invoicing" data-nav="invoicing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15.2 12.1c-.6-.6-1.4-.9-2.3-.9-1.4 0-2.5.9-2.5 2 0 2.8 5 1.6 5 4 0 1.1-1.1 2-2.5 2-.9 0-1.8-.4-2.4-1"/><path d="M12.9 9.4v9.8"/></svg></span><span class="tx"><b>Trucking Invoicing &amp; Factoring</b><span>Instant invoicing, factor safely, a live tracking link for every customer</span></span></a>
+              <a href="#/hr-payroll" data-nav="hr-payroll"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="tx"><b>HR &amp; Payroll Software</b><span>Onboarding, timesheets, leave, pay runs &amp; e-signed letters — Gusto &amp; QuickBooks connected</span></span></a>
+              <a href="#/integrations/ai" data-nav="sol-ai-assistant"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span><span class="tx"><b>AI Assistant &amp; Automation</b><span>Ask your numbers anything; receipts &amp; documents read and filed automatically</span></span></a>
+              <a href="#/ifta" data-nav="ifta"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="tx"><b>IFTA, Compliance &amp; Maintenance</b><span>IFTA &amp; weight-distance, safety checklists, renewals &amp; service schedules</span></span></a>
+              <a href="#/morning-brief" data-nav="morning-brief"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-5 3.5 3L19 7"/><path d="M15 7h4v4"/></svg></span><span class="tx"><b>Morning Brief &amp; Lane Intelligence</b><span>Your 6 AM brief, lane rates, Cash Radar &amp; reports for decisions</span></span></a>
+              <div class="dd-side"><span><b>Start with the board.</b> Every solution runs off the same profit-ranked load board — see it on the <a href="#/profitability" style="display:inline;padding:0;color:var(--blue);font-weight:700">Load Profitability</a> page.</span><a class="sol-pricing" href="#/pricing" data-nav="solutions-pricing">Pricing →</a></div>
             </div>
           </div>
           <div class="dd" data-menu="who">
