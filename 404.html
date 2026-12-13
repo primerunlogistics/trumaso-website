@@ -375,6 +375,58 @@
       ul.ticks.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 30px;margin-top:28px}
       @media (max-width:1020px){ul.ticks.tgrid{grid-template-columns:repeat(2,1fr)}}
       @media (max-width:560px){ul.ticks.tgrid{grid-template-columns:1fr}}
+      /* Integrations feature bands (QuickBooks / Invoice Payments / Gusto /
+         AI Agent): full-width bands at hero scale — big headline, one of the
+         site's own product cards enlarged beside it, the section's ticks in
+         the 4-across grid below. Alternating white / navy; on navy the copy
+         inverts and the card stays light. Scoped to .featband throughout,
+         so the .intsec sections keep their existing treatment. */
+      .featband{padding:64px 0;scroll-margin-top:96px;background:#fff}
+      .featband.dark{background:var(--navy)}
+      .fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+      .fb-grid>*{min-width:0}
+      .fb-grid.flip>.fb-txt{order:2}
+      .fb-grid.flip>.fb-vis{order:1}
+      .featband h2.fb-h{font-size:clamp(2rem,4vw,2.75rem);font-weight:900;line-height:1.12;color:var(--navy);margin-top:16px}
+      .featband .fb-lede{font-size:1.13rem;color:var(--ink-soft);margin-top:16px;max-width:56ch}
+      .featband .fb-note{font-size:.92rem;color:var(--ink-soft);margin-top:12px;max-width:56ch}
+      .featband .fb-note b{color:var(--navy)}
+      .featband .fb-btn{margin-top:26px}
+      .featband .fb-btn + .fb-note{margin-top:22px}
+      /* the section's product card at hero scale: larger type, deeper rows */
+      .featband .mock-head{padding:14px 20px}
+      .featband .mock-head .t{font-size:.85rem}
+      .featband .impbar{padding:9px 20px;font-size:.78rem}
+      .featband .ledger .lhead{padding:1.05rem 1.4rem}
+      .featband .ledger .lhead b{font-size:1.18rem}
+      .featband .ledger .lrow{padding:.88rem 1.4rem;font-size:1.03rem}
+      .featband ul.ticks.tgrid{margin-top:48px;gap:14px 34px}
+      /* navy band: white copy, pale eyebrow pill (the trial-hero treatment),
+         coral checkmarks; bold lead-ins go white, fine print pale blue */
+      .featband.dark h2.fb-h{color:#fff}
+      .featband.dark .fb-lede{color:#dbe5f1}
+      .featband.dark .fb-note{color:#a9bed6}
+      .featband.dark .fb-note b{color:#fff}
+      .featband.dark .eyebrow{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#ffb3a6}
+      .featband.dark ul.ticks li{color:#dbe5f1}
+      .featband.dark ul.ticks li b{color:#fff}
+      .featband.dark ul.ticks li::before{border-left-color:var(--coral);border-bottom-color:var(--coral)}
+      @media (max-width:960px){
+        .featband{padding:52px 0}
+        .fb-grid{grid-template-columns:1fr}
+        .fb-grid.flip>.fb-txt{order:1}
+        .fb-grid.flip>.fb-vis{order:2}
+      }
+      /* The integrations .band is split around the full-width feature bands;
+         the bands supply the vertical rhythm at the seams, so a segment that
+         hands off to (or resumes from) a feature band sits flush on that side. */
+      .band-open{padding-bottom:0}
+      .band-close{padding-top:0}
+      .band-close .intsec:first-child{margin-top:0}
+      /* Pricing page intro, trimmed: tighter hero padding/margins on this
+         page only, so the billing toggle and tier cards start higher. */
+      #page-pricing .phero{padding:14px 0 8px}
+      #page-pricing .phero .page-back{margin-bottom:2px}
       .tagchip{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.32rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft);background:var(--pale-3);white-space:nowrap}
       .tagchip.live{color:var(--green);border-color:#bcd8ba;background:var(--green-soft)}
 
@@ -4422,7 +4474,7 @@
       <p class="lede">Every company on TruMASO connects its <b style="color:var(--navy)">own</b> ELD, factoring, bank, accounting, load-board and AI-agent accounts. Your DAT login pulls your loads. Your factor sees your invoices. Your mail sends from your domain. Nothing is shared, pooled or resold — companies are isolated from each other by design.</p>
     </div>
   </div>
-  <div class="band band-white">
+  <div class="band band-white band-open">
     <div class="wrap">
       <svg viewBox="0 0 900 216" width="100%" style="max-width:900px" role="img" aria-label="Diagram: DAT, your ELD (any provider), fuel prices, the AI voice agent, OTR factoring, QuickBooks, your bank and mailbox, and the AI Assistant all connect into TruMASO in the center.">
         <g font-family="IBM Plex Mono" font-size="12.5" font-weight="600">
@@ -4540,16 +4592,21 @@
         </div>
       </div>
 
-      <div class="intsec" id="int-quickbooks">
-        <span class="eyebrow blue">Accounting</span>
-        <h2 class="big mt-s">Cut your accounting work in half by <span class="u-coral">connecting TruMASO with QuickBooks</span>.</h2>
-        <div class="split mt-m" style="align-items:start">
-          <div class="txt">
-            <p>Your invoices, contacts and payments live in both places at once — entered once in TruMASO, kept in step with your own QuickBooks Online account.</p>
-            <p><b>What flows:</b> Invoices, contacts and approved expense reimbursements flow from TruMASO into QuickBooks; payment status flows back the other way.</p>
-            <p><b>What you'll need:</b> Your own QuickBooks Online account. Setup is guided in TruMASO — you sign in with your own Intuit credentials and connect your company.</p>
-          </div>
-          <div class="vis">
+    </div>
+  </div>
+
+  <div class="featband" id="int-quickbooks">
+    <div class="wrap">
+      <div class="fb-grid">
+        <div class="fb-txt">
+          <span class="eyebrow blue">Accounting</span>
+          <h2 class="fb-h">The board and the books, <span class="u-coral">one set of numbers</span>.</h2>
+          <p class="fb-lede">Your invoices, contacts and payments live in both places at once — entered once in TruMASO, kept in step with your own QuickBooks Online account.</p>
+          <a class="btn btn-coral fb-btn" href="#/trial">Learn more</a>
+          <p class="fb-note"><b>What flows:</b> Invoices, contacts and approved expense reimbursements flow from TruMASO into QuickBooks; payment status flows back the other way.</p>
+          <p class="fb-note"><b>What you'll need:</b> Your own QuickBooks Online account. Setup is guided in TruMASO — you sign in with your own Intuit credentials and connect your company.</p>
+        </div>
+        <div class="fb-vis">
             <div class="mock">
               <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">QUICKBOOKS — CONNECTION</span></div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Guided setup — connect your QuickBooks Online…</span></div>
@@ -4569,18 +4626,21 @@
           <li><b>Reimbursements pushed for repayment</b> — approved expense claims are pushed into QuickBooks to be repaid, with the reference kept on the claim</li>
           <li><b>Your account, connected in minutes</b> — you sign in with your own Intuit credentials and connect your own QuickBooks company, and you can disconnect it the same way</li>
         </ul>
-      </div>
+    </div>
+  </div>
 
-      <div class="intsec" id="int-payments">
-        <span class="eyebrow blue">Invoice payments</span>
-        <h2 class="big mt-s">Every invoice, its <span class="u-coral">payment status</span>, live on your board.</h2>
-        <div class="split mt-m" style="align-items:start">
-          <div class="txt">
-            <p>You shouldn't have to open your accounting app to learn whether a load has been paid. TruMASO brings the answer to the board where the work happens.</p>
-            <p><b>What flows:</b> Payment status flows from your QuickBooks into TruMASO as it changes; the invoicing and factoring workflow itself stays in TruMASO.</p>
-            <p><b>What you'll need:</b> Your QuickBooks connection (above) for the status feed — and your factoring account for the factoring side.</p>
-          </div>
-          <div class="vis">
+  <div class="featband dark" id="int-payments">
+    <div class="wrap">
+      <div class="fb-grid flip">
+        <div class="fb-txt">
+          <span class="eyebrow blue">Invoice payments</span>
+          <h2 class="fb-h">Every invoice, its <span class="u-coral">payment status</span>, live on your board.</h2>
+          <p class="fb-lede">You shouldn't have to open your accounting app to learn whether a load has been paid. TruMASO brings the answer to the board where the work happens.</p>
+          <a class="btn btn-coral fb-btn" href="#/integrations/quickbooks">Learn more</a>
+          <p class="fb-note"><b>What flows:</b> Payment status flows from your QuickBooks into TruMASO as it changes; the invoicing and factoring workflow itself stays in TruMASO.</p>
+          <p class="fb-note"><b>What you'll need:</b> Your QuickBooks connection (above) for the status feed — and your factoring account for the factoring side.</p>
+        </div>
+        <div class="fb-vis">
             <div class="mock">
               <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">INVOICE PAYMENTS — LIVE STATUS</span></div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Payment status, straight from your QuickBooks…</span></div>
@@ -4599,18 +4659,21 @@
           <li><b>Overdue surfaces itself</b> — unpaid and overdue amounts roll up into Cash Radar, so nothing ages quietly in a drawer</li>
           <li><b>Bill fast, factor safely</b> — the invoice goes out from the delivered load, and the factoring packet goes to OTR Solutions from the same screen</li>
         </ul>
-      </div>
+    </div>
+  </div>
 
-      <div class="intsec" id="int-gusto">
-        <span class="eyebrow blue">Payroll</span>
-        <h2 class="big mt-s">Payroll <span class="u-coral">prepared here</span>, processed by Gusto.</h2>
-        <div class="split mt-m" style="align-items:start">
-          <div class="txt">
-            <p>TruMASO already holds the hours, the leave and the driver settlements. It prepares the payroll from them — Gusto runs it, pays your people and files the taxes.</p>
-            <p><b>What flows:</b> Hours, leave and settlements flow from TruMASO into your Gusto as a prepared payroll; the finished payroll, its pay statements and its totals flow back.</p>
-            <p><b>What you'll need:</b> Your own Gusto account, connected per company. Salaries and 1099 payments are processed by your Gusto — TruMASO prepares, Gusto pays.</p>
-          </div>
-          <div class="vis">
+  <div class="featband" id="int-gusto">
+    <div class="wrap">
+      <div class="fb-grid">
+        <div class="fb-txt">
+          <span class="eyebrow blue">Payroll</span>
+          <h2 class="fb-h">Payroll <span class="u-coral">prepared here</span>, processed by Gusto.</h2>
+          <p class="fb-lede">TruMASO already holds the hours, the leave and the driver settlements. It prepares the payroll from them — Gusto runs it, pays your people and files the taxes.</p>
+          <a class="btn btn-coral fb-btn" href="#/trial">Learn more</a>
+          <p class="fb-note"><b>What flows:</b> Hours, leave and settlements flow from TruMASO into your Gusto as a prepared payroll; the finished payroll, its pay statements and its totals flow back.</p>
+          <p class="fb-note"><b>What you'll need:</b> Your own Gusto account, connected per company. Salaries and 1099 payments are processed by your Gusto — TruMASO prepares, Gusto pays.</p>
+        </div>
+        <div class="fb-vis">
             <div class="mock">
               <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">PAYROLL — PREPARED FOR GUSTO</span></div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Preparing from timesheets, leave &amp; settlements…</span></div>
@@ -4629,8 +4692,11 @@
           <li><b>Statements come back</b> — when Gusto finishes, the payroll returns as pay statements for your people and lands in your P&amp;L</li>
           <li><b>Your Gusto, your fees</b> — payroll runs on your own Gusto account; Gusto's fees are yours, and TruMASO adds nothing on top</li>
         </ul>
-      </div>
+    </div>
+  </div>
 
+  <div class="band band-white band-open band-close">
+    <div class="wrap">
       <div class="intsec" id="int-bank-fuel">
         <div class="split" style="align-items:start">
           <div class="txt">
@@ -4722,16 +4788,21 @@
         </div>
       </div>
 
-      <div class="intsec" id="int-ai">
-        <span class="eyebrow blue">AI Agent · Voice</span>
-        <h2 class="big mt-s">An AI agent that <span class="u-coral">answers every call</span> — and makes them too.</h2>
-        <div class="split mt-m" style="align-items:start">
-          <div class="txt">
-            <p>Your own AI agent on your own phone number, working from your live board — answering brokers, drivers and customers, and calling out when dispatch needs it to.</p>
-            <p><b>What flows:</b> Calls arrive on your own number and are answered in TruMASO; the agent speaks from your live board and your company knowledge base, and every call is transcribed and logged.</p>
-            <p><b>What you'll need:</b> A number for the voice agent, connected per company (the Voice Agent is an add-on) — port your existing number in, or take a new one.</p>
-          </div>
-          <div class="vis">
+    </div>
+  </div>
+
+  <div class="featband dark" id="int-ai">
+    <div class="wrap">
+      <div class="fb-grid flip">
+        <div class="fb-txt">
+          <span class="eyebrow blue">AI Agent · Voice</span>
+          <h2 class="fb-h">An AI agent that <span class="u-coral">answers every call</span> — and makes them too.</h2>
+          <p class="fb-lede">Your own AI agent on your own phone number, working from your live board — answering brokers, drivers and customers, and calling out when dispatch needs it to.</p>
+          <a class="btn btn-coral fb-btn" href="#/ai-calling">Learn more</a>
+          <p class="fb-note"><b>What flows:</b> Calls arrive on your own number and are answered in TruMASO; the agent speaks from your live board and your company knowledge base, and every call is transcribed and logged.</p>
+          <p class="fb-note"><b>What you'll need:</b> A number for the voice agent, connected per company (the Voice Agent is an add-on) — port your existing number in, or take a new one.</p>
+        </div>
+        <div class="fb-vis">
             <div class="mock">
               <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">AI AGENT — LIVE CALL</span></div>
               <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Answering a check call on your number…</span></div>
@@ -4750,8 +4821,11 @@
           <li><b>CSAT on every conversation</b> — each call is scored and transcribed, and the transcript sits on the load for your office to open</li>
           <li><b>Your number, your rules</b> — it runs on your own number, ported in or new, and it never books a load, quotes a rate or commits your company</li>
         </ul>
-      </div>
+    </div>
+  </div>
 
+  <div class="band band-white band-close">
+    <div class="wrap">
       <div class="rows mt-l">
         <div class="rowitem"><h3>Motive &amp; Samsara — ELD</h3><p>The same live locations, mileage and HOS context from your Motive or Samsara account, connected per company.</p><span class="tagchip">Connect yours</span></div>
         <div class="rowitem"><h3>More load boards</h3><p>Truckstop, 123Loadboard, C.H. Robinson, Uber Freight and Amazon Relay connect per company, API-first, as your accounts allow.</p><span class="tagchip">Connect yours</span></div>
@@ -4772,7 +4846,7 @@
     <div class="wrap">
       <a class="page-back" href="#/home" data-back-menu="resources"><span class="page-back-arrow" aria-hidden="true">←</span> Resources</a>
       <span class="eyebrow">Pricing</span>
-      <p class="lede" style="margin-top:16px">Most TMS vendors make you sit through a demo to learn what they cost. We think that's backwards. Here's the whole model, printed in full: four tiers — pick the one that matches how you run, and change it any time — a real free tier, and a 15-day trial of Gold. Your bill changes when you buy a truck, not when freight gets good.</p>
+      <p class="lede" style="margin-top:8px">Four tiers, printed in full — pick the one that matches how you run, and change it any time.</p>
     </div>
   </div>
   <div class="band band-white">
