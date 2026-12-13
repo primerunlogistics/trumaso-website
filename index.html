@@ -369,6 +369,12 @@
       .intsec .txt>p{color:var(--ink-soft);margin-top:14px}
       .intsec .txt>p b{color:var(--navy)}
       .intsec h2 .tagchip{vertical-align:middle;margin-left:10px}
+      /* Integrations feature sections: big headline, coral-underlined key phrase, 4-up tick grid */
+      .intsec h2.big{font-size:clamp(1.85rem,3.4vw,2.6rem);font-weight:900;line-height:1.14;color:var(--navy)}
+      .u-coral{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:7px}
+      ul.ticks.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 30px;margin-top:28px}
+      @media (max-width:1020px){ul.ticks.tgrid{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:560px){ul.ticks.tgrid{grid-template-columns:1fr}}
       .tagchip{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.32rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft);background:var(--pale-3);white-space:nowrap}
       .tagchip.live{color:var(--green);border-color:#bcd8ba;background:var(--green-soft)}
 
@@ -1373,6 +1379,7 @@
           <div class="dd" data-menu="integrations">
             <button class="dd-btn" type="button">Integrations <span class="car">▾</span></button>
             <div class="dd-panel">
+              <a href="#/integrations/ai" data-nav="integrations/ai"><b>TruMASO AI Agent</b><span>Answers every call 24/7, makes outbound calls, CSAT scored</span></a>
               <a href="#/integrations/dat" data-nav="integrations/dat"><b>DAT</b><span>Load boards, pulled in &amp; costed</span></a>
               <a href="#/integrations/eld" data-nav="integrations/eld"><b>Geotab · Motive · Samsara</b><span>ELD &amp; live truck locations</span></a>
               <a href="#/integrations/factoring" data-nav="integrations/factoring"><b>OTR Solutions</b><span>Factoring approval before you book</span></a>
@@ -4425,14 +4432,16 @@
           <text x="486" y="114" fill="#ffffff" text-anchor="middle" font-size="16">TruMASO</text>
           <g fill="#edf1f7" stroke="#d3dce8">
             <rect x="2" y="10" width="200" height="36" rx="8"/><rect x="2" y="84" width="200" height="36" rx="8"/><rect x="2" y="158" width="200" height="36" rx="8"/>
-            <rect x="698" y="10" width="200" height="36" rx="8"/><rect x="698" y="84" width="200" height="36" rx="8"/><rect x="698" y="158" width="200" height="36" rx="8"/>
+            <rect x="698" y="84" width="200" height="36" rx="8"/>
             <rect x="306" y="170" width="136" height="30" rx="8"/><rect x="458" y="170" width="136" height="30" rx="8"/>
           </g>
           <g fill="#0f2a4a" text-anchor="middle">
             <text x="102" y="33">DAT</text><text x="102" y="107">YOUR ELD — ANY PROVIDER</text><text x="102" y="181">FUEL PRICES</text>
-            <text x="798" y="33">AI AGENT · VOICE</text><text x="798" y="107">OTR FACTORING</text><text x="798" y="181">QUICKBOOKS</text>
+            <text x="798" y="107">OTR FACTORING</text>
             <text x="374" y="189" font-size="11">BANK · MAILBOX</text><text x="526" y="189" font-size="11">AI ASSISTANT</text>
           </g>
+          <a href="#/integrations/ai"><rect x="698" y="10" width="200" height="36" rx="8" fill="#edf1f7" stroke="#d3dce8"/><text x="798" y="33" fill="#0f2a4a" text-anchor="middle">AI AGENT · VOICE</text></a>
+          <a href="#/integrations/quickbooks"><rect x="698" y="158" width="200" height="36" rx="8" fill="#edf1f7" stroke="#d3dce8"/><text x="798" y="181" fill="#0f2a4a" text-anchor="middle">QUICKBOOKS</text></a>
           <g stroke="#f0513a" stroke-width="1.6">
             <line x1="202" y1="28" x2="330" y2="95"/><line x1="202" y1="102" x2="330" y2="108"/><line x1="202" y1="176" x2="330" y2="121"/>
             <line x1="698" y1="28" x2="570" y2="95"/><line x1="698" y1="102" x2="570" y2="108"/><line x1="698" y1="176" x2="570" y2="121"/>
@@ -4532,18 +4541,12 @@
       </div>
 
       <div class="intsec" id="int-quickbooks">
-        <div class="split" style="align-items:start">
+        <span class="eyebrow blue">Accounting</span>
+        <h2 class="big mt-s">Cut your accounting work in half by <span class="u-coral">connecting TruMASO with QuickBooks</span>.</h2>
+        <div class="split mt-m" style="align-items:start">
           <div class="txt">
-            <span class="eyebrow blue">Accounting</span>
-            <h2 class="mt-s">QuickBooks — accounting <span class="tagchip">Connect yours</span></h2>
-            <p>The books and the board as one set of numbers — set up once, with your own QuickBooks Online account.</p>
-            <ul class="ticks">
-              <li><b>Invoices carried over</b> — invoices raised in TruMASO are carried into QuickBooks, entered once instead of twice</li>
-              <li><b>Contacts matched</b> — broker and customer contacts stay the same records on both sides</li>
-              <li><b>Payments lined up</b> — payment status against an invoice lines up on both sides, so dispatch and the books agree</li>
-              <li><b>Month-end without re-typing</b> — the board is the source of the work; QuickBooks stays the ledger of record</li>
-            </ul>
-            <p><b>What flows:</b> When it's set up: invoices and contacts flow from TruMASO into QuickBooks, and payment status flows back the other way.</p>
+            <p>Your invoices, contacts and payments live in both places at once — entered once in TruMASO, kept in step with your own QuickBooks Online account.</p>
+            <p><b>What flows:</b> Invoices, contacts and approved expense reimbursements flow from TruMASO into QuickBooks; payment status flows back the other way.</p>
             <p><b>What you'll need:</b> Your own QuickBooks Online account. Setup is guided in TruMASO — you sign in with your own Intuit credentials and connect your company.</p>
           </div>
           <div class="vis">
@@ -4554,11 +4557,78 @@
                 <div class="lhead"><b>What connects</b><span class="tagchip">Connect yours</span></div>
                 <div class="lrow"><span>Invoices</span><span class="num">TruMASO → QuickBooks</span></div>
                 <div class="lrow"><span>Contacts</span><span class="num">TruMASO → QuickBooks</span></div>
+                <div class="lrow"><span>Expense reimbursements</span><span class="num">TruMASO → QuickBooks</span></div>
                 <div class="lrow total"><span>Payment status</span><span class="num">QuickBooks → TruMASO</span></div>
               </div>
             </div>
           </div>
         </div>
+        <ul class="ticks tgrid">
+          <li><b>No double entry</b> — invoices and contacts raised in TruMASO sync into QuickBooks automatically, so nobody types the same bill twice</li>
+          <li><b>Payment status comes home</b> — Paid and Partially paid status from QuickBooks shows against the invoice on your board, with no second app to open</li>
+          <li><b>Reimbursements pushed for repayment</b> — approved expense claims are pushed into QuickBooks to be repaid, with the reference kept on the claim</li>
+          <li><b>Your account, connected in minutes</b> — you sign in with your own Intuit credentials and connect your own QuickBooks company, and you can disconnect it the same way</li>
+        </ul>
+      </div>
+
+      <div class="intsec" id="int-payments">
+        <span class="eyebrow blue">Invoice payments</span>
+        <h2 class="big mt-s">Every invoice, its <span class="u-coral">payment status</span>, live on your board.</h2>
+        <div class="split mt-m" style="align-items:start">
+          <div class="txt">
+            <p>You shouldn't have to open your accounting app to learn whether a load has been paid. TruMASO brings the answer to the board where the work happens.</p>
+            <p><b>What flows:</b> Payment status flows from your QuickBooks into TruMASO as it changes; the invoicing and factoring workflow itself stays in TruMASO.</p>
+            <p><b>What you'll need:</b> Your QuickBooks connection (above) for the status feed — and your factoring account for the factoring side.</p>
+          </div>
+          <div class="vis">
+            <div class="mock">
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">INVOICE PAYMENTS — LIVE STATUS</span></div>
+              <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Payment status, straight from your QuickBooks…</span></div>
+              <div class="ledger" style="border:0;box-shadow:none">
+                <div class="lhead"><b>Invoices this week</b></div>
+                <div class="lrow"><span>Invoice #1042</span><span class="num">Paid</span></div>
+                <div class="lrow"><span>Invoice #1043</span><span class="num">Partially paid</span></div>
+                <div class="lrow total"><span>Overdue</span><span class="num">Surfaced in Cash Radar</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ul class="ticks tgrid">
+          <li><b>Paid, Partially paid, Sent — at a glance</b> — every invoice carries its QuickBooks payment status right on your board</li>
+          <li><b>Two statuses, side by side</b> — your factoring status stays yours; the QuickBooks status displays alongside it and never overwrites it</li>
+          <li><b>Overdue surfaces itself</b> — unpaid and overdue amounts roll up into Cash Radar, so nothing ages quietly in a drawer</li>
+          <li><b>Bill fast, factor safely</b> — the invoice goes out from the delivered load, and the factoring packet goes to OTR Solutions from the same screen</li>
+        </ul>
+      </div>
+
+      <div class="intsec" id="int-gusto">
+        <span class="eyebrow blue">Payroll</span>
+        <h2 class="big mt-s">Payroll <span class="u-coral">prepared here</span>, processed by Gusto.</h2>
+        <div class="split mt-m" style="align-items:start">
+          <div class="txt">
+            <p>TruMASO already holds the hours, the leave and the driver settlements. It prepares the payroll from them — Gusto runs it, pays your people and files the taxes.</p>
+            <p><b>What flows:</b> Hours, leave and settlements flow from TruMASO into your Gusto as a prepared payroll; the finished payroll, its pay statements and its totals flow back.</p>
+            <p><b>What you'll need:</b> Your own Gusto account, connected per company. Salaries and 1099 payments are processed by your Gusto — TruMASO prepares, Gusto pays.</p>
+          </div>
+          <div class="vis">
+            <div class="mock">
+              <div class="mock-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">PAYROLL — PREPARED FOR GUSTO</span></div>
+              <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Preparing from timesheets, leave &amp; settlements…</span></div>
+              <div class="ledger" style="border:0;box-shadow:none">
+                <div class="lhead"><b>This pay run</b></div>
+                <div class="lrow"><span>Timesheets &amp; approved leave</span><span class="num">Prepared</span></div>
+                <div class="lrow"><span>Driver settlements</span><span class="num">Prepared</span></div>
+                <div class="lrow total"><span>Processing &amp; payment</span><span class="num">Your Gusto</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ul class="ticks tgrid">
+          <li><b>No re-typing</b> — approved timesheets, approved leave and driver settlements flow into a prepared Gusto payroll, ready to review</li>
+          <li><b>W-2 and 1099 alike</b> — salaried and hourly staff on W-2, drivers and contractors on 1099, all in the same run</li>
+          <li><b>Statements come back</b> — when Gusto finishes, the payroll returns as pay statements for your people and lands in your P&amp;L</li>
+          <li><b>Your Gusto, your fees</b> — payroll runs on your own Gusto account; Gusto's fees are yours, and TruMASO adds nothing on top</li>
+        </ul>
       </div>
 
       <div class="intsec" id="int-bank-fuel">
@@ -4653,19 +4723,13 @@
       </div>
 
       <div class="intsec" id="int-ai">
-        <div class="split" style="align-items:start">
+        <span class="eyebrow blue">AI Agent · Voice</span>
+        <h2 class="big mt-s">An AI agent that <span class="u-coral">answers every call</span> — and makes them too.</h2>
+        <div class="split mt-m" style="align-items:start">
           <div class="txt">
-            <span class="eyebrow blue">AI agents</span>
-            <h2 class="mt-s">AI Agent Calling &amp; Assistant <span class="tagchip live">Live</span></h2>
-            <p>Your own AI agent on your own phone number, and an assistant inside TruMASO that answers from your company's numbers — both working from your live board, not a script.</p>
-            <ul class="ticks">
-              <li><b>Check calls answered by voice</b> — the AI agent answers your number, reads the load's live position off your board and answers the broker — day or night, no ringing out</li>
-              <li><b>Messages taken, never commitments</b> — the agent never books a load, quotes a rate or commits your company; anything real becomes a message for your office</li>
-              <li><b>An assistant that knows your numbers</b> — ask the AI Assistant about a load, a lane or a truck and it answers from your company's own data</li>
-              <li><b>Receipts scanned for you</b> — AI receipt scanning reads fuel and expense receipts and fills the record, so the office stops typing them in</li>
-            </ul>
-            <p><b>What flows:</b> Calls arrive on your own Telnyx number and are answered in TruMASO; the agent speaks from your live board and your company knowledge base, and every call is transcribed and logged. Assistant answers are computed from your company's data only — never another company's.</p>
-            <p><b>What you'll need:</b> A Telnyx number for the voice agent, connected per company (the Voice Agent is an add-on). The AI Assistant and receipt scanning are part of your plan — nothing extra to connect.</p>
+            <p>Your own AI agent on your own phone number, working from your live board — answering brokers, drivers and customers, and calling out when dispatch needs it to.</p>
+            <p><b>What flows:</b> Calls arrive on your own number and are answered in TruMASO; the agent speaks from your live board and your company knowledge base, and every call is transcribed and logged.</p>
+            <p><b>What you'll need:</b> A number for the voice agent, connected per company (the Voice Agent is an add-on) — port your existing number in, or take a new one.</p>
           </div>
           <div class="vis">
             <div class="mock">
@@ -4680,6 +4744,12 @@
             </div>
           </div>
         </div>
+        <ul class="ticks tgrid">
+          <li><b>Every call answered, 24/7</b> — inbound calls are answered day or night, and check calls are answered from the load's live position on your board</li>
+          <li><b>It calls out, too</b> — outbound calls for dispatch follow-ups and check calls, placed on your number, in your company's voice</li>
+          <li><b>CSAT on every conversation</b> — each call is scored and transcribed, and the transcript sits on the load for your office to open</li>
+          <li><b>Your number, your rules</b> — it runs on your own number, ported in or new, and it never books a load, quotes a rate or commits your company</li>
+        </ul>
       </div>
 
       <div class="rows mt-l">
