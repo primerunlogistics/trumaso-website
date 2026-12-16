@@ -226,7 +226,7 @@
       .hero-note{margin-top:14px;font-size:.86rem;color:var(--ink-mute)}
 
       /* film band — the One Platform promo in its own wide feature
-         section below the hero: heading, description and Start free
+         section above the hero: heading, description and Start free
          line above a full-content-width 16:9 player in the site's card
          treatment (12px radius, line border, deep soft shadow), navy
          bed behind the picture, and one small round speaker button in
@@ -1824,7 +1824,24 @@
 
 <!-- ============================= HOME ============================= -->
 <section class="page" id="page-home">
-  <!-- 1. HERO -->
+  <!-- 1. FILM -->
+  <div class="film-band">
+    <div class="wrap">
+      <div class="film-head">
+        <h2>One platform for your whole company.</h2>
+        <p class="lede">Fully automated. AI-enabled. Loads, dispatch, compliance, accounting and payroll — everything runs in one place, with the profit shown before you book and an AI voice agent answering your phone around the clock. No juggling systems. No guesswork.</p>
+        <p class="film-start">Start free — the Gold tier for 15 days, free forever for fleets up to 2 trucks, no card to start. <a class="btn btn-coral btn-sm" href="#/trial">Start free</a></p>
+      </div>
+      <div class="film-frame">
+        <video id="film-video" src="videos/one-platform.mp4" poster="videos/one-platform-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-label="TruMASO One Platform promo video"></video>
+        <button type="button" class="film-sound" id="film-video-sound" aria-label="Watch with sound — restart the video from the beginning with sound on">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.4 6.7 6.9H3.4v6.2h3.3L11 16.6V3.4z" fill="currentColor" stroke="none"/><path d="M13.9 7.1a4.1 4.1 0 0 1 0 5.8"/><path d="M16.1 4.9a7.2 7.2 0 0 1 0 10.2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. HERO -->
   <div class="hero">
     <div class="wrap">
       <div class="hero-grid">
@@ -1893,23 +1910,6 @@
           </div>
           <p class="small" style="margin-top:30px">The board above runs on clearly-labelled sample data. Your board shows your trucks, your fuel price, your drivers' pay basis.</p>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. FILM — WATCH TRUMASO IN ACTION -->
-  <div class="film-band">
-    <div class="wrap">
-      <div class="film-head">
-        <h2>Watch TruMASO in action</h2>
-        <p class="lede">One short film, the whole platform: load evaluation that shows the profit before you book, dispatch and fleet management, compliance, accounting, expenses, invoicing and live P&amp;L, HR, timesheets and payroll — and the AI Voice Agent that answers your phone.</p>
-        <p class="film-start">Start free — the Gold tier for 15 days, free forever for fleets up to 2 trucks, no card to start. <a class="btn btn-coral btn-sm" href="#/trial">Start free</a></p>
-      </div>
-      <div class="film-frame">
-        <video id="film-video" src="videos/one-platform.mp4" poster="videos/one-platform-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-label="TruMASO One Platform promo video"></video>
-        <button type="button" class="film-sound" id="film-video-sound" aria-label="Watch with sound — restart the video from the beginning with sound on">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.4 6.7 6.9H3.4v6.2h3.3L11 16.6V3.4z" fill="currentColor" stroke="none"/><path d="M13.9 7.1a4.1 4.1 0 0 1 0 5.8"/><path d="M16.1 4.9a7.2 7.2 0 0 1 0 10.2"/></svg>
-        </button>
       </div>
     </div>
   </div>
