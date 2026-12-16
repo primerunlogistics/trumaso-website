@@ -225,6 +225,21 @@
       .hero-ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;align-items:center}
       .hero-note{margin-top:14px;font-size:.86rem;color:var(--ink-mute)}
 
+      /* hero video — the One Platform promo in the hero's visual column:
+         a 16:9 frame in the site's card treatment (12px radius, line
+         border, deep soft shadow), navy bed behind the picture, and one
+         coral "Watch with sound" pill overlaid bottom-right until the
+         viewer turns the sound on and the native controls take over */
+      .hero-video-frame{position:relative;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-lg);background:var(--navy);overflow:hidden;aspect-ratio:16/9}
+      .hero-video-frame video{display:block;width:100%;height:100%;object-fit:cover;background:var(--navy);cursor:pointer}
+      .hero-video-frame video[controls]{cursor:default}
+      .hero-video-sound{position:absolute;right:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;border:1px solid var(--coral-deep);border-radius:999px;padding:.55rem .95rem;font-family:var(--sans);font-weight:700;font-size:.88rem;line-height:1.15;cursor:pointer;box-shadow:var(--shadow);min-height:2.6rem}
+      .hero-video-sound:hover{background:#e0442c}
+      .hero-video-sound:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+      .hero-video-sound svg{flex:none;display:block}
+      .hero-video-sound[hidden]{display:none}
+      @media (max-width:560px){ .hero-video-sound{right:10px;bottom:10px;font-size:.84rem;padding:.5rem .85rem} }
+
       /* product UI mock cards */
       .mock{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
       .mock-head{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
@@ -1816,59 +1831,15 @@
           <p class="hero-note">The Gold tier for 15 days · free forever for fleets up to 2 trucks · no card to start</p>
         </div>
         <div>
-          <div class="stack hero-vis">
-            <div class="mock" id="hero-board" role="group" aria-label="TruMASO load board showing loads ranked by profit tier: Dallas to Houston rated Excellent with net plus $1,582, Fort Worth to San Antonio Good, Dallas to Memphis Average, Irving to Oklahoma City a Loss, and Plano to Little Rock marked call for rate. Floating callouts show the Break-Even Floor of $489 and a Houston Destination Outlook of Strong.">
-              <div class="mock-head">
-                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="t">LOADS — RANKED BY PROFIT</span>
-                <span class="chip on">All tiers</span>
-                <span class="chip">Dry van</span>
-                
-              </div>
-              <div class="impbar" aria-hidden="true"><span class="impdot"></span><span class="imp-status">Auto-import on · Load boards connected</span></div>
-              <div class="brow-list">
-              <div class="brow" data-tier="ex" data-equip="dryvan">
-                <span class="lid">#890</span>
-                <span class="lane">Dallas, TX <span class="arr">→</span> Houston, TX</span>
-                <span class="gross">$2,850<small class="pos">net +$1,582</small></span>
-                <span class="tier tier-ex">Excellent</span>
-                <span class="meta">Dry van · 302 mi incl. deadhead · lands: Houston — Strong</span>
-              </div>
-              <div class="brow" data-tier="good" data-equip="dryvan">
-                <span class="lid">#891</span>
-                <span class="lane">Fort Worth, TX <span class="arr">→</span> San Antonio, TX</span>
-                <span class="gross">$890<small class="pos">net +$258</small></span>
-                <span class="tier tier-good">Good</span>
-                <span class="meta">Dry van · 312 mi incl. deadhead · lands: San Antonio — Strong</span>
-              </div>
-              <div class="brow" data-tier="avg" data-equip="dryvan">
-                <span class="lid">#892</span>
-                <span class="lane">Dallas, TX <span class="arr">→</span> Memphis, TN</span>
-                <span class="gross">$915<small class="pos">net +$92</small></span>
-                <span class="tier tier-avg">Average</span>
-                <span class="meta">Dry van · 481 mi incl. deadhead · lands: Memphis — Thin</span>
-              </div>
-              <div class="brow" data-tier="loss" data-equip="dryvan">
-                <span class="lid">#893</span>
-                <span class="lane">Irving, TX <span class="arr">→</span> Oklahoma City, OK</span>
-                <span class="gross">$310<small class="neg">net −$24</small></span>
-                <span class="tier tier-loss">Loss</span>
-                <span class="meta">Dry van · 214 mi incl. deadhead · under the $346 floor</span>
-              </div>
-              <div class="brow" data-tier="call" data-equip="dryvan">
-                <span class="lid">#894</span>
-                <span class="lane">Plano, TX <span class="arr">→</span> Little Rock, AR</span>
-                <span class="gross">—<small>no rate posted</small></span>
-                <span class="tier tier-call">Call for rate</span>
-                <span class="meta">Dry van · floor $521 — know it before you quote</span>
-              </div>
-              </div>
-              <div class="board-foot"><span>Sorted by profit inside each tier — biggest money first.</span><span>Floor = break-even rate</span></div>
+          <div class="hero-video">
+            <div class="hero-video-frame">
+              <video id="hero-video" src="videos/one-platform.mp4" poster="videos/one-platform-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-label="TruMASO One Platform promo video"></video>
+              <button type="button" class="hero-video-sound" id="hero-video-sound" aria-label="Watch with sound — restart the TruMASO One Platform video from the beginning with sound on">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.4 6.7 6.9H3.4v6.2h3.3L11 16.6V3.4z" fill="currentColor" stroke="none"/><path d="M13.9 7.1a4.1 4.1 0 0 1 0 5.8"/><path d="M16.1 4.9a7.2 7.2 0 0 1 0 10.2"/></svg>
+                Watch with sound
+              </button>
             </div>
-            <span class="pill" style="bottom:4px;left:-20px">Break-Even Floor <span class="num js-floorval">$489</span> <small>· $1.62/mi</small></span>
-            <span class="pill" style="bottom:4px;right:34px"><span class="dot" style="background:var(--coral)"></span>Destination Outlook — Houston <span class="num" style="color:var(--green)">STRONG</span></span>
           </div>
-          <p class="small" style="margin-top:30px">The board above runs on clearly-labelled sample data. Your board shows your trucks, your fuel price, your drivers' pay basis.</p>
         </div>
       </div>
     </div>
@@ -9112,6 +9083,33 @@
     io.observe(wrap);
   } else { loadAPI(); }
 })();
+</script>
+<script>
+  /* ---------- Hero video: silent preview → watch with sound ---------- */
+  (function(){
+    var video = document.getElementById('hero-video');
+    var btn = document.getElementById('hero-video-sound');
+    if(!video || !btn) return;
+    var activated = false;
+    function activate(){
+      if(activated) return;
+      activated = true;
+      video.muted = false;
+      video.controls = true;
+      btn.hidden = true;
+      try{ video.currentTime = 0; }catch(e){}
+      var p = video.play();
+      if(p && p.catch) p.catch(function(){});
+    }
+    btn.addEventListener('click', activate);
+    video.addEventListener('click', function(){ if(!activated) activate(); });
+    /* the autoplay attribute starts the muted preview in most browsers;
+       nudge it for the ones that wait for a script */
+    if(video.paused){
+      var pp = video.play();
+      if(pp && pp.catch) pp.catch(function(){});
+    }
+  })();
 </script>
 </body>
 </html>
